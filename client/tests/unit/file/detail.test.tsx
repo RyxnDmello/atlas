@@ -319,7 +319,7 @@ test("lease guard rejects late metadata even without QueryProvider cancellation"
 const render = async (path: string, data?: unknown, failure?: FileFailure) => {
   const h = await setup();
   Object.assign(useAuthStore.getInitialState(), useAuthStore.getState());
-  const selected = path.split("/").at(-1)?.toLowerCase() ?? file.id;
+  const selected = path.split("/").at(-2)?.toLowerCase() ?? file.id;
 
   if (data) {
     h.cache.setQueryData(fileKey(selected), data);
@@ -362,7 +362,7 @@ test.each([null, id])(
   async (parent) => {
     const selected = "25bca73f-3610-443c-9f74-8c2c2f91a54c";
     const { html, requests, router } = await render(
-      `/drive/file/${selected.toUpperCase()}`,
+      `/drive/file/${selected.toUpperCase()}/chat`,
       {
         ...file,
         id: selected,
@@ -374,7 +374,7 @@ test.each([null, id])(
     expect(router.state.matches.map((match) => match.routeId)).toEqual([
       "__root__",
       "/drive",
-      "/drive/file/$id",
+      "/drive/file/$id/chat",
     ]);
     expect(html).toContain(`href="${parent ? `/drive/${parent}` : "/drive"}"`);
     expect(html).toContain("&lt;script&gt;");
@@ -394,7 +394,7 @@ test.each([null, id])(
 test.each(["processing", "deleting"])(
   "%s metadata is visible with refresh and no Ask form",
   async (status) => {
-    const { html } = await render(`/drive/file/${file.id}`, {
+    const { html } = await render(`/drive/file/${file.id}/chat`, {
       ...file,
       status,
     });
@@ -408,16 +408,16 @@ test.each(["processing", "deleting"])(
 );
 
 test("loading, invalid path, safe 404 and recoverable errors withhold private names", async () => {
-  expect((await render(`/drive/file/${file.id}`)).html).toContain(
+  expect((await render(`/drive/file/${file.id}/chat`)).html).toContain(
     "Loading file",
   );
-  const invalid = await render("/drive/file/not-a-uuid", file);
+  const invalid = await render("/drive/file/not-a-uuid/chat", file);
   expect(invalid.requests).toHaveLength(0);
   expect(invalid.html).not.toContain(file.name);
 
   for (const code of ["FILE_NOT_FOUND", "FOREIGN_PRIVATE_DIAGNOSTIC"]) {
     const { html } = await render(
-      `/drive/file/${file.id}`,
+      `/drive/file/${file.id}/chat`,
       file,
       new FileFailure(404, code),
     );
@@ -428,7 +428,7 @@ test("loading, invalid path, safe 404 and recoverable errors withhold private na
   }
 
   const { html } = await render(
-    `/drive/file/${file.id}`,
+    `/drive/file/${file.id}/chat`,
     file,
     new FileFailure(503, "PRIVATE_TRACE"),
   );

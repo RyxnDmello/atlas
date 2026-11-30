@@ -5,8 +5,8 @@ import httpx
 import socket
 import uvicorn
 import argparse
-from uuid import uuid4
 from typing import Literal
+from uuid import UUID, uuid4
 from threading import Thread
 from unittest.mock import patch
 from time import monotonic, sleep
@@ -16,9 +16,10 @@ from contextlib import closing, contextmanager
 from qdrant_client import QdrantClient
 from qdrant_client.http.models import FieldCondition, Filter, MatchValue
 
-from app.core.runtime import storage
 from app.core.constants import constants
+from app.core.runtime import postgres, storage
 
+from app.models.postgres import File
 from app.pipeline.generation.prompt import FALLBACK
 
 from app.main import app
@@ -101,7 +102,7 @@ def stream(http: httpx.Client, file: str, question: str, case: str) -> tuple[str
         assert answer.strip() and citations
         for citation in citations:
             assert set(citation) == {
-                "index", "page", "heading", "section", "excerpt",
+                "index", "file_id", "file_name", "chunk_index", "page", "heading", "section", "excerpt",
             }
             assert isinstance(citation["index"], int)
             assert citation["excerpt"]
@@ -153,7 +154,7 @@ def check(base: str, file: str, other: str, unindexed: str, headers: dict[str, s
 
 
 def provenance(observed: dict[str, list[dict]]) -> None:
-    """Privately compare all five citation fields to actual stored payloads in the owned app."""
+    """Privately compare all eight citation fields to actual stored payloads in the owned app."""
     services = storage()
 
     for file, citations in observed.items():
@@ -168,10 +169,15 @@ def provenance(observed: dict[str, list[dict]]) -> None:
             for point in points if point.payload is not None
         }
 
+        with postgres().session() as session:
+            canonical = session.get(File, UUID(file))
+            assert canonical is not None
+            name = canonical.name
+
         for citation in citations:
-            payload = sources[citation["index"]]
+            payload = sources[citation["chunk_index"]]
             assert citation == dict(
-                index=payload["chunk_index"], page=payload["page"],
+                index=citation["index"], file_id=file, file_name=name, chunk_index=payload["chunk_index"], page=payload["page"],
                 heading=payload["heading"], section=payload["section"],
                 excerpt=payload["display_text"],
             )

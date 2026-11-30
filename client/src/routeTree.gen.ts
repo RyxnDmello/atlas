@@ -16,7 +16,7 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as DriveIndexRouteImport } from './routes/drive/index'
 import { Route as DriveIdRouteImport } from './routes/drive/$id'
-import { Route as DriveFileIdRouteImport } from './routes/drive/file/$id'
+import { Route as DriveFileIdChatRouteRouteImport } from './routes/drive/file/$id/chat/route'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,9 +53,9 @@ const DriveIdRoute = DriveIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => DriveRouteRoute,
 } as any)
-const DriveFileIdRoute = DriveFileIdRouteImport.update({
-  id: '/file/$id',
-  path: '/file/$id',
+const DriveFileIdChatRouteRoute = DriveFileIdChatRouteRouteImport.update({
+  id: '/file/$id/chat',
+  path: '/file/$id/chat',
   getParentRoute: () => DriveRouteRoute,
 } as any)
 
@@ -67,7 +67,7 @@ export interface FileRoutesByFullPath {
   '/verify': typeof VerifyRoute
   '/drive/$id': typeof DriveIdRoute
   '/drive/': typeof DriveIndexRoute
-  '/drive/file/$id': typeof DriveFileIdRoute
+  '/drive/file/$id/chat': typeof DriveFileIdChatRouteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -76,7 +76,7 @@ export interface FileRoutesByTo {
   '/verify': typeof VerifyRoute
   '/drive/$id': typeof DriveIdRoute
   '/drive': typeof DriveIndexRoute
-  '/drive/file/$id': typeof DriveFileIdRoute
+  '/drive/file/$id/chat': typeof DriveFileIdChatRouteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -87,7 +87,7 @@ export interface FileRoutesById {
   '/verify': typeof VerifyRoute
   '/drive/$id': typeof DriveIdRoute
   '/drive/': typeof DriveIndexRoute
-  '/drive/file/$id': typeof DriveFileIdRoute
+  '/drive/file/$id/chat': typeof DriveFileIdChatRouteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -99,7 +99,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/drive/$id'
     | '/drive/'
-    | '/drive/file/$id'
+    | '/drive/file/$id/chat'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -108,7 +108,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/drive/$id'
     | '/drive'
-    | '/drive/file/$id'
+    | '/drive/file/$id/chat'
   id:
     | '__root__'
     | '/'
@@ -118,7 +118,7 @@ export interface FileRouteTypes {
     | '/verify'
     | '/drive/$id'
     | '/drive/'
-    | '/drive/file/$id'
+    | '/drive/file/$id/chat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -180,11 +180,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DriveIdRouteImport
       parentRoute: typeof DriveRouteRoute
     }
-    '/drive/file/$id': {
-      id: '/drive/file/$id'
-      path: '/file/$id'
-      fullPath: '/drive/file/$id'
-      preLoaderRoute: typeof DriveFileIdRouteImport
+    '/drive/file/$id/chat': {
+      id: '/drive/file/$id/chat'
+      path: '/file/$id/chat'
+      fullPath: '/drive/file/$id/chat'
+      preLoaderRoute: typeof DriveFileIdChatRouteRouteImport
       parentRoute: typeof DriveRouteRoute
     }
   }
@@ -193,13 +193,13 @@ declare module '@tanstack/react-router' {
 interface DriveRouteRouteChildren {
   DriveIdRoute: typeof DriveIdRoute
   DriveIndexRoute: typeof DriveIndexRoute
-  DriveFileIdRoute: typeof DriveFileIdRoute
+  DriveFileIdChatRouteRoute: typeof DriveFileIdChatRouteRoute
 }
 
 const DriveRouteRouteChildren: DriveRouteRouteChildren = {
   DriveIdRoute: DriveIdRoute,
   DriveIndexRoute: DriveIndexRoute,
-  DriveFileIdRoute: DriveFileIdRoute,
+  DriveFileIdChatRouteRoute: DriveFileIdChatRouteRoute,
 }
 
 const DriveRouteRouteWithChildren = DriveRouteRoute._addFileChildren(

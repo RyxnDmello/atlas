@@ -31,6 +31,9 @@ const event = (name: string, data: unknown) =>
 
 const citation = {
   index: 0,
+  file_id: "25bca73f-3610-443c-9f74-8c2c2f91a54c",
+  file_name: "Synthetic <file>.md",
+  chunk_index: 7,
   page: null,
   heading: "Policy",
   section: null,
@@ -178,6 +181,35 @@ const invalid: [string, string][] = [
   ["unknown event", event("mystery", {})],
   ["invalid JSON", "event: answer\ndata: {\n\n"],
   [
+    "legacy five-field citation",
+    answer +
+      event("citations", {
+        citations: [
+          {
+            index: 0,
+            page: null,
+            heading: null,
+            section: null,
+            excerpt: "Legacy",
+          },
+        ],
+      }) +
+      done,
+  ],
+  [
+    "invalid canonical UUID",
+    answer +
+      event("citations", {
+        citations: [
+          {
+            ...citation,
+            file_id: "invalid",
+          },
+        ],
+      }) +
+      done,
+  ],
+  [
     "invalid answer",
     event("answer", {
       text: 1,
@@ -201,6 +233,9 @@ const invalid: [string, string][] = [
       citations: [
         {
           index: 0,
+          file_id: "25bca73f-3610-443c-9f74-8c2c2f91a54c",
+          file_name: "Synthetic <file>.md",
+          chunk_index: 7,
           excerpt: "",
         },
       ],
@@ -557,6 +592,9 @@ test("teardown reset aborts a live reader, clears partial text and permits a new
 test("preserves backend citation nullable and integer semantics, including empty excerpts", async () => {
   const value = {
     index: 7,
+    file_id: "25bca73f-3610-443c-9f74-8c2c2f91a54c",
+    file_name: "Synthetic <file>.md",
+    chunk_index: 7,
     page: -2,
     heading: null,
     section: "",

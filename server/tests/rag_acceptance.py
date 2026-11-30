@@ -60,10 +60,14 @@ def acceptance(database: Database, client: Client | TestClient, storage: Storage
                     item.file_id == identifier for item in results)
                 assert all(f"Owner {owner}" in item.text for item in results)
                 if generation:
-                    citation = results[0].chunk_index
+                    citation = 0
 
                     class Provider:
                         """Deterministic test-only provider with actual retrieval and trusted citations."""
+
+                        def preflight(self, prompt, chunks):
+                            """Mock counting for deterministic acceptance; no provider parity claim."""
+                            pass
 
                         def stream_generate(self, prompt, chunks):
                             if isinstance(database.engine.pool, QueuePool):

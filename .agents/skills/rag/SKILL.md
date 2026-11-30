@@ -13,7 +13,7 @@ Detailed RAG pipeline contract for Atlas. Inherit these instructions in order:
 4. Current approved **PLAN/AMENDMENT** and targeted source/tests; read [Client AGENTS](../../../client/AGENTS.md) for cross-boundary work.
 
 - **VERIFIED:** PHASE_01/02 single-file ingestion, retrieval, generation and native SSE.
-- **BUILDING:** PHASE_03_PLAN_01; Amendment 01's internal resolver and Amendment 02's authorized multi-file retrieval/evaluation are `VERIFIED` through applicable local, packaged, separately approved real-store/BGE-M3/capacity and exact cleanup/preservation evidence. Final numeric policy requires user decision. Public Folder Ask, unified citations and later Project RAG remain `PENDING`; see [CONTEXT](../../../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md).
+- **BUILDING:** PHASE_03_PLAN_01; Amendments 01–03 are `VERIFIED` for internal folder resolution, authorized multi-file retrieval/evaluation, canonical immutable source binding/shared grounding, unified File Ask citations and client compatibility. Applicable local, packaged, real-store/HTTP/browser and exact preservation evidence is in [CONTEXT](../../../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md). Earlier generation acceptance was deterministic. Amendment 04 Folder API/File route runtime checks passed and 12,000 input-token default is approved; two bounded live samples matched count/Interactions usage. Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; Folder UI/Project RAG remain pending.
 - Statuses: `PENDING`, `BUILDING`, `IMPLEMENTED`, `VERIFIED`. Decisions: `LOCKED`, `PROVISIONAL`, `OPEN`, `SUPERSEDED`.
 - Follow approved contracts; do not infer implementation authorization from this document.
 - Canonical ownership, hierarchy, readiness and Project membership belong to PostgreSQL/server code, **not** this skill or Qdrant.
@@ -49,7 +49,7 @@ flowchart TD
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1e2e', 'primaryColor': '#45475a', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#89b4fa', 'lineColor': '#a6adc8', 'secondaryColor': '#313244', 'tertiaryColor': '#181825', 'fontFamily': 'Inter, sans-serif'}}}%%
 flowchart TD
     File["File Ask — VERIFIED"] --> Exact["PostgreSQL owner/ready → exact file filter"]
-    Folder["Folder Ask — PENDING"] --> Scope["PostgreSQL eligible file UUID set"]
+    Folder["Folder Ask API — BUILDING; UI pending"] --> Scope["PostgreSQL eligible file UUID set"]
     Project["Project Ask — PENDING"] --> Scope
     Scope --> Multi["Qdrant permitted-ID filter"]
     Exact --> Validate["Validate retrieved provenance"]
@@ -58,7 +58,8 @@ flowchart TD
     Ground --> Parse["Citation marker parsing"]
     Parse --> SSE["Native SSE + trusted citations"]
     class File,Exact verified;
-    class Folder,Project,Scope,Multi planned;
+    class Folder,Project planned;
+    class Scope,Multi verified;
     class Validate,Ground,Parse,SSE service;
     classDef client fill:#2b3046,stroke:#89b4fa,stroke-width:1px,color:#cdd6f4;
     classDef service fill:#2c3642,stroke:#94e2d5,stroke-width:1px,color:#cdd6f4;
@@ -69,7 +70,7 @@ flowchart TD
     classDef denied fill:#39303d,stroke:#f38ba8,stroke-width:1px,color:#cdd6f4;
 ```
 
-**Maturity legend:** File Ask is `VERIFIED`; Folder/Project retrieval via a multi-file scope is `PENDING` despite the shared conceptual flow.
+**Maturity legend:** File Ask and internal direct-folder resolution, multi-file retrieval and shared grounding are `VERIFIED`; public Folder API is `VERIFIED`; runtime checks passed, accepted default-bridge preservation exception; Project Ask remains `PENDING`.
 
 ### Core Invariants
 
@@ -384,7 +385,7 @@ The returned top-level `id` is the canonical identity used for `/files/{file_id}
 
 Historical Phase 1 returned `id`, `name`, `type`, `total`, and `chunks` from `/documents/upload`. That verified history remains in Phase 1 evidence; ingestion and stored vector payloads remain unchanged by PLAN_01. The later public citation DTO migration is an explicit exception.
 
-### PHASE_03 Filter Compatibility — `PENDING`
+### PHASE_03 Filter Compatibility — Internal `VERIFIED`; Public Integration `VERIFIED`; accepted default-bridge preservation exception
 
 | Contract                  | Verified File Ask          | Planned Folder/Project Ask         |
 | ------------------------- | -------------------------- | ---------------------------------- |
@@ -434,7 +435,7 @@ Verified internal `RetrievedChunk` preserves the validated stored payload plus r
 - Retrieval is read-only: do not mutate vectors, points, payloads or collection configuration.
 - Qdrant payload data MUST NOT replace canonical PostgreSQL metadata or identity authorization.
 
-### PHASE_03 Authorized Multi-File Retrieval — Internal `VERIFIED`; Public Integration `PENDING`
+### PHASE_03 Authorized Multi-File Retrieval — Internal `VERIFIED`; Public Integration `VERIFIED`; accepted default-bridge preservation exception
 
 **Approved direction:** An internal retrieval operation consumes an already-resolved, owned, ready file set. Folder Ask and later Project Ask share the operation; only their PostgreSQL resolvers differ.
 
@@ -459,15 +460,15 @@ Authenticated user + folder/project UUID
 
 ### Ranking, Resource Limits & Tuning
 
-| Policy                                                                 | State / Requirement                                                                                                                                                                      |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Single-file default `top_k=5`, range `1–20`                            | `VERIFIED` / unchanged                                                                                                                                                                   |
-| Multi-file ranking                                                     | One global relevance ordering across eligible files; approved direction, `PENDING`                                                                                                       |
-| Folder comparison                                                      | Measure `k=5`, `8`, `12` on the same labeled corpus                                                                                                                                      |
-| Folder production default `k=8`                                        | `PROVISIONAL` hypothesis; not a locked setting                                                                                                                                           |
-| File-count-proportional k                                              | Not approved                                                                                                                                                                             |
-| Per-file quotas, diversification, score thresholds, adaptive retrieval | Deferred pending evidence/approval                                                                                                                                                       |
-| Eligible-file, latency and context budgets                             | `100` eligible files and ~`12,000` assembled context tokens are `PROVISIONAL` benchmark candidates, not production limits; latency/threshold selection requires measurement and approval |
+| Policy                                                                 | State / Requirement                                                                                                                                                                               |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Single-file default `top_k=5`, range `1–20`                            | `VERIFIED` / unchanged                                                                                                                                                                            |
+| Multi-file ranking                                                     | One global relevance ordering across eligible files; internal `VERIFIED`, Folder API VERIFIED; accepted default-bridge preservation exception; Project pending                                    |
+| Folder comparison                                                      | Measure `k=5`, `8`, `12` on the same labeled corpus                                                                                                                                               |
+| Folder production default `k=12`                                       | Approved 2026-11-28; server-controlled global 12                                                                                                                                                  |
+| File-count-proportional k                                              | Not approved                                                                                                                                                                                      |
+| Per-file quotas, diversification, score thresholds, adaptive retrieval | Deferred pending evidence/approval                                                                                                                                                                |
+| Eligible-file, latency and context budgets                             | 100 eligible files is approved (101 => 409 before embedding); 12,000 input-token default approved 2026-11-29; live sample parity recorded; latency/threshold selection requires evidence/approval |
 
 - `top_k` limits **retrieved chunks in total**, not chunks per eligible file and not the number of searchable files.
 - File-count benchmark targets: 10, 50, 100 and 250 ready files; measure source resolution, Qdrant filtering, p50/p95 latency, context volume and answer quality.
@@ -506,22 +507,24 @@ Authenticated user + folder/project UUID
 
 ### Verified File Ask Data Flow
 
-This diagram describes the **verified Phase 2 implementation**. PLAN_01 deliberately migrates File Ask to the unified DTO and request-local source indexes; the new representation is `PENDING`.
+This diagram describes the **verified Amendment 03 File Ask/shared grounding implementation**. Canonical authorization and validated retrieval bind immutable ranked sources before provider construction; Folder API is VERIFIED; runtime checks passed, accepted default-bridge preservation exception; Project integration remains pending.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1e2e', 'primaryColor': '#45475a', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#89b4fa', 'lineColor': '#a6adc8', 'secondaryColor': '#313244', 'tertiaryColor': '#181825', 'fontFamily': 'Inter, sans-serif'}}}%%
 flowchart TD
-    Chunks["Ordered trusted RetrievedChunks"] --> Prompt["prompt.build"]
-    Chunks --> Lookup["Trusted chunk_index lookup"]
+    Scope["Authorized canonical UUID/name snapshot"] --> Bind["bind: validate all ranked RetrievedChunks"]
+    Chunks["Ordered RetrievedChunks"] --> Bind
+    Bind --> Prompt["prompt.build: immutable sources"]
+    Bind --> Lookup["Request-local index to trusted Source"]
     Prompt --> LLM["LLMProvider.stream_generate"]
     LLM --> Parser["CitationParser"]
     Parser --> Text["Clean provisional answer"]
     Parser --> Ref["Model citation references"]
     Ref --> Validate["Validate against trusted lookup"]
     Lookup --> Validate
-    Validate --> DTO["Historical five-field File Citation DTO"]
+    Validate --> DTO["Unified eight-field Citation DTO"]
     DTO --> SSE["Native SSE transport"]
-    class Chunks,Prompt,Lookup,LLM,Parser,Text,Ref,Validate,DTO,SSE service;
+    class Scope,Chunks,Bind,Prompt,Lookup,LLM,Parser,Text,Ref,Validate,DTO,SSE service;
     classDef client fill:#2b3046,stroke:#89b4fa,stroke-width:1px,color:#cdd6f4;
     classDef service fill:#2c3642,stroke:#94e2d5,stroke-width:1px,color:#cdd6f4;
     classDef storage fill:#332e46,stroke:#cba6f7,stroke-width:1px,color:#cdd6f4;
@@ -531,10 +534,11 @@ flowchart TD
     classDef denied fill:#39303d,stroke:#f38ba8,stroke-width:1px,color:#cdd6f4;
 ```
 
-- Verified prompt builder: `prompt.build(question, chunks)`; preserve retrieval order.
+- Verified binding: `bind(scope, chunks) -> tuple[Source, ...]`; immutable entries pair contextualized text and trusted frozen Citation. File Ask captures UUID/name in the single owner/ready read via `ready_source`; no post-gate filename lookup.
+- Verified prompt builder: `prompt.build(question, sources, scope=AskScope.FILE)`; preserve retrieval order and select the exact File/Folder fallback server-side.
 - Source content is the verbatim contextualized `text`, within collision-checked untrusted source delimiters; source instructions do not become higher-priority instructions.
 - The model is told to answer only from supplied context, not invent missing evidence, use the canonical fallback when unsupported, and cite supplied source references.
-- Historically, File Ask prompt source indexes equal file-local `chunk_index` and the verified parser rejects mixed-file or duplicate-index inputs. PLAN_01 supersedes both assumptions for File/Folder Ask by assigning unique request-local indexes while preserving stored `chunk_index` separately.
+- Historically, File Ask prompt source indexes equaled file-local `chunk_index` and the file-only parser rejected mixed-file or duplicate-index inputs. PLAN_01 supersedes both assumptions for File/Folder Ask by assigning unique request-local indexes while preserving stored `chunk_index` separately.
 
 ### Canonical File Fallback — `VERIFIED`
 
@@ -550,7 +554,7 @@ I don't have enough information in this file to answer that.
 - No fallback can conceal a provider, parser, transport or provenance failure.
 - Folder Ask has an approved separate exact fallback (below); the existing File Ask fallback sentence MUST remain unchanged.
 
-### Canonical Folder Fallback — `LOCKED` Contract, `PENDING` Implementation
+### Canonical Folder Fallback — Internal Grounding `VERIFIED`; Public Integration `VERIFIED`; accepted default-bridge preservation exception
 
 Exact folder-scoped answer:
 
@@ -575,7 +579,7 @@ Existing parser contracts:
 
 - Recognizes markers split at arbitrary streamed delta boundaries and removes them from user-visible answer text.
 - Rejects malformed reserved markers, unfinished reserved markers and unknown indexes.
-- Rejects duplicate source indexes and **mixed-file input in the verified file-only path**.
+- Requires contiguous request-local source indexes and rejects duplicate `(file_id, chunk_index)` identities. Mixed-file sources and equal original indexes across distinct files are valid; File Ask still authorizes exactly one file.
 - Accepts leading-zero numeric references; deduplicates citations in first-reference order.
 - Retains incomplete, non-reserved bracket text literally.
 - Bounds its retained prefix/numeric state; never buffers the whole answer just to parse markers.
@@ -583,7 +587,7 @@ Existing parser contracts:
 
 ### Historical File Citation DTO — `VERIFIED`, `SUPERSEDED` For PLAN_01
 
-The existing public `Citation` has **exactly five fields**:
+The historical Phase 2 public `Citation` had **exactly five fields**:
 
 | Field     | Verified Atlas Source    |
 | --------- | ------------------------ |
@@ -597,9 +601,9 @@ The existing public `Citation` has **exactly five fields**:
 - Never adopt model-authored page, heading, section, excerpt, file UUID or confidence values.
 - **Approved supersession:** PLAN_01 intentionally migrates File Ask and Folder Ask to the same eight-field DTO and request-local index representation. Do not preserve or reintroduce the five-field public response after the coordinated migration; preserve this section as historical evidence.
 
-### PHASE_03 Multi-File Source Mapping — `PENDING`
+### PHASE_03 Multi-File Source Mapping — Internal/File Ask `VERIFIED`
 
-The same `chunk_index` can occur in different files. **All** File, Folder and later Project Ask requests use unique request-local source indexes, mapped to validated canonical origin. The planned migration is `PENDING` until implemented and accepted.
+The same `chunk_index` can occur in different files. **All** File, Folder and later Project Ask requests use unique request-local source indexes, mapped to validated canonical origin. Amendment 03 verified this mapping for File Ask and internal multi-file generation; Folder API is VERIFIED; runtime checks passed, accepted default-bridge preservation exception; Project integration remains pending.
 
 | Request-Local Source Index | Canonical File | Original Chunk Index |
 | -------------------------- | -------------- | -------------------- |
@@ -615,7 +619,7 @@ The same `chunk_index` can occur in different files. **All** File, Folder and la
 - Reuse the verified marker parsing grammar and streaming safety properties across all Ask scopes; prefer a shared implementation compatible with the unified DTO over parallel schema/parser paths.
 - No model-authored provenance and no global file-level `chunk_index` assumptions.
 
-### Unified Citation DTO — `LOCKED` Design, `PENDING` Implementation
+### Unified Citation DTO — `LOCKED`; File Ask/Internal Grounding `VERIFIED`
 
 One public citation representation applies to **File, Folder and later Project Ask**. It intentionally supersedes the Phase 2 five-field File Ask response; coordinate the schema, parser/prompt source mapping, SSE serialization, client validation/rendering and tests within PLAN_01.
 
@@ -643,11 +647,11 @@ One public citation representation applies to **File, Folder and later Project A
 }
 ```
 
-_The example is synthetic; no eight-field response is implemented or verified yet._
+_The values are synthetic; the eight-field response is implemented and verified for File Ask. Folder endpoint is VERIFIED; runtime checks passed, with an accepted Amendment 04 default-bridge preservation exception. Project endpoints remain pending._
 
 - Construct provenance from validated chunk payload and canonical PostgreSQL source metadata, never from provider/model output or browser-supplied source labels.
 - One file may have many request-local sources; identical original `chunk_index` values across different files MUST NOT collide.
-- Emit only indexes actually present in grounded context. Unknown, malformed, duplicate-source or incomplete markers fail safely.
+- Emit only indexes actually present in grounded context. Unknown, malformed or incomplete markers fail safely. Duplicate source identities are rejected before generation; repeated valid model references are deduplicated.
 - Keep the native `answer` → `citations` → `done` or terminal `error` lifecycle; the event names and File Ask endpoint do not change.
 - Citation membership proves _which retrieved source was referenced_, **not** that the answer logically follows from it.
 
@@ -656,7 +660,7 @@ _The example is synthetic; no eight-field response is implemented or verified ye
 Internal abstraction:
 
 ```text
-GroundedStream(provider, question, chunks)
+GroundedStream(provider, question, sources, scope=AskScope.FILE)
 ```
 
 - Snapshots inputs, consumes the provider stream once and yields clean **provisional** deltas.
@@ -667,7 +671,7 @@ GroundedStream(provider, question, chunks)
 - Prompt/source boundary handling limits instruction confusion but does not guarantee prompt-injection immunity.
 - Provider is transport-agnostic; no source retrieval, provenance construction or SSE formatting inside it.
 
-### Native Public Transport — `VERIFIED` File Ask, `PENDING` Folder Ask
+### Native Public Transport — File Ask `VERIFIED` baseline, Folder Ask `VERIFIED`; accepted default-bridge preservation exception
 
 | Event       | Verified File Ask Behavior                                                                   |
 | ----------- | -------------------------------------------------------------------------------------------- |
@@ -677,7 +681,7 @@ GroundedStream(provider, question, chunks)
 | `error`     | Sanitized failure after stream commitment; no citations or `done`                            |
 
 - File endpoint: `POST /files/{file_id}/ask`, native FastAPI SSE.
-- Folder endpoint: `POST /folders/{folder_id}/ask` is approved but `PENDING`; preserve the established event lifecycle.
+- Folder endpoint: `POST /folders/{folder_id}/ask` is `VERIFIED` under Amendment 04; real runtime checks passed, with an accepted default-bridge preservation exception. Preserve the established event lifecycle.
 - Auth/ownership/readiness and retrieval occur before SSE commitment where existing architecture allows pre-stream HTTP failure.
 - Empty results bypass the provider; partial/invalid generation can never be marked completed.
 - Native synchronous SSE iteration and request-scoped cleanup remain the verified server ownership model; do not substitute a new transport without approval.
@@ -792,7 +796,7 @@ Do not invent a justification. Resolve it explicitly when needed.
 
 - Fixed global top-k can underrepresent a file needed for a cross-document question.
 - Multi-file retrieval increases candidate breadth but does not guarantee better answer quality.
-- Very large eligible scopes require bounded file-set, query/filter, latency and context budgets; exact values are `OPEN`.
+- Folder scopes are bounded at 100 files/global k=12; 12,000 input-token default is approved; sample provider parity is recorded. Never silently truncate scope or context.
 - No implicit file-count scaling, score-threshold cutoff, per-file quotas, hybrid retrieval or reranker without approval.
 - Request-start authorization permits an already-authorized Ask to continue after source deletion begins; Qdrant cleanup can still race retrieval and reduce or remove matches. New requests exclude committed `deleting`/deleted sources.
 - Entire-drive Ask, user-selectable folder depth and persistent chat history/multi-turn context are excluded from PLAN_01.
@@ -806,31 +810,31 @@ Do not invent a justification. Resolve it explicitly when needed.
 
 **Decision state** is distinct from the **implementation status** of the associated feature.
 
-| Decision / Contract                                                           | State                                                                                   | Implementation Context                                  |
-| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Docling standard pipeline, OCR and HybridChunker                              | `LOCKED`                                                                                | `VERIFIED`                                              |
-| BGE-M3 dense-only, 1024 dimensions and cosine                                 | `LOCKED`                                                                                | `VERIFIED`                                              |
-| Qdrant `file_id`, `text`/`display_text` payload                               | `LOCKED`                                                                                | `VERIFIED`                                              |
-| File Ask `top_k=5`, `1–20` and exact-file filter                              | `LOCKED`                                                                                | `VERIFIED`                                              |
-| Exact File fallback, `[[cite:N]]` grammar and native SSE                      | `LOCKED`                                                                                | `VERIFIED`; preserve during citation migration          |
-| Legacy five-field File citation DTO and file-local source indexes             | `SUPERSEDED` for PLAN_01                                                                | Phase 2 `VERIFIED` history; unified migration `PENDING` |
-| Unified eight-field citation DTO and request-local indexes for all Ask scopes | `LOCKED`                                                                                | `PENDING`; File + Folder in PLAN_01, Project later      |
-| Folder Ask: immediate owned, ready child files                                | Approved / `LOCKED` scope                                                               | `PENDING`                                               |
-| Reusable server-authorized multi-file retrieval                               | `LOCKED`; immutable AuthorizedFileScope / retrieve_scoped                               | `VERIFIED` internally; public integration `PENDING`     |
-| Request-local source mapping for File/Folder/Project                          | `LOCKED`                                                                                | `PENDING` implementation                                |
-| Exact Folder fallback sentence                                                | `LOCKED`                                                                                | `PENDING` implementation                                |
-| Folder default `top_k=8`                                                      | `PROVISIONAL`; compare `5/8/12`                                                         | `PENDING`                                               |
-| Scope/context limits                                                          | `PROVISIONAL`: 100 eligible files, ~12,000 prompt tokens; final values require approval | `PENDING`                                               |
-| Oversized scope failure                                                       | `LOCKED` principle; proposed 409/application code                                       | `PENDING`                                               |
-| In-flight deletion: request-start authorization, no repeated readiness gate   | `LOCKED`                                                                                | `PENDING` for Folder Ask; existing lifecycle preserved  |
-| Project schema, membership API and recursive resolver                         | Later PLAN, not SKILL-owned                                                             | `PENDING`                                               |
-| Hybrid, sparse retrieval, reranking and Redis caching                         | Deferred, approval required                                                             | Not in PLAN_01                                          |
-| Qdrant alternatives and long-term overflow policy                             | `OPEN` interview rationale                                                              | No invented decision                                    |
+| Decision / Contract                                                           | State                                                           | Implementation Context                                                                                                           |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Docling standard pipeline, OCR and HybridChunker                              | `LOCKED`                                                        | `VERIFIED`                                                                                                                       |
+| BGE-M3 dense-only, 1024 dimensions and cosine                                 | `LOCKED`                                                        | `VERIFIED`                                                                                                                       |
+| Qdrant `file_id`, `text`/`display_text` payload                               | `LOCKED`                                                        | `VERIFIED`                                                                                                                       |
+| File Ask `top_k=5`, `1–20` and exact-file filter                              | `LOCKED`                                                        | `VERIFIED`                                                                                                                       |
+| Exact File fallback, `[[cite:N]]` grammar and native SSE                      | `LOCKED`                                                        | `VERIFIED`; preserve during citation migration                                                                                   |
+| Legacy five-field File citation DTO and file-local source indexes             | `SUPERSEDED` for PLAN_01                                        | Phase 2 `VERIFIED` history; superseded by verified Amendment 03                                                                  |
+| Unified eight-field citation DTO and request-local indexes for all Ask scopes | `LOCKED`                                                        | `VERIFIED` for File Ask/internal grounding; Folder API VERIFIED; accepted default-bridge preservation exception; Project pending |
+| Folder Ask: immediate owned, ready child files                                | Approved / `LOCKED` scope                                       | `VERIFIED`; runtime passed, accepted default-bridge preservation exception                                                       |
+| Reusable server-authorized multi-file retrieval                               | `LOCKED`; immutable AuthorizedFileScope / retrieve_scoped       | `VERIFIED` internally; Folder API VERIFIED; accepted default-bridge preservation exception; Project pending                      |
+| Request-local source mapping for File/Folder/Project                          | `LOCKED`                                                        | `VERIFIED` for internal/File Ask; Folder API VERIFIED; runtime passed, accepted default-bridge preservation exception            |
+| Exact Folder fallback sentence                                                | `LOCKED`                                                        | Internal grounding `VERIFIED`; public Folder API VERIFIED; runtime passed, accepted default-bridge preservation exception        |
+| Folder default `top_k=12`                                                     | Approved 2026-11-28; fixed global 12                            | `VERIFIED`; runtime passed, accepted default-bridge preservation exception                                                       |
+| Scope/context limits                                                          | Approved max 100 files; exact Gemini input-token default 12,000 | Runtime checks passed; accepted default-bridge preservation exception                                                            |
+| Oversized scope failure                                                       | `LOCKED`; internal 409/FOLDER_SCOPE_LIMIT_EXCEEDED              | Internal resolver `VERIFIED`; Folder API VERIFIED; accepted default-bridge preservation exception; Project pending               |
+| In-flight deletion: request-start authorization, no repeated readiness gate   | `LOCKED`                                                        | Runtime rename/deleting/cleanup snapshot checks passed; lifecycle preserved                                                      |
+| Project schema, membership API and recursive resolver                         | Later PLAN, not SKILL-owned                                     | `PENDING`                                                                                                                        |
+| Hybrid, sparse retrieval, reranking and Redis caching                         | Deferred, approval required                                     | Not in PLAN_01                                                                                                                   |
+| Qdrant alternatives and long-term overflow policy                             | `OPEN` interview rationale                                      | No invented decision                                                                                                             |
 
 - `LOCKED` decisions may change only with user authorization and explicit supersession/verification.
 - `PROVISIONAL` is not an implementation mandate; `OPEN` blocks the affected contract.
 - Do not silently choose architecture through tests, helper signatures, arbitrary constants or documentation examples.
-- New scope capability MUST preserve File Ask endpoint, auth, filtering, fallback and SSE; the explicitly approved citation DTO/index migration is the sole intentional File Ask public response supersession.
+- New scope capability MUST preserve File Ask endpoint, auth, filtering, fallback and SSE; the approved citation DTO/index migration and Amendment 04 pre-stream input-budget errors are explicit extensions. The 12,000 default approval and model-count sample evidence are recorded; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception.
 - No Folder/Project RAG implementation starts from this skill alone: require an approved PLAN, focused AMENDMENT and authorized verification stage.
 - No speculative Project schema, additional collections, provider switch, reindexing, folder deletion, movement, sharing or persistent originals in PLAN_01.
 
@@ -847,7 +851,7 @@ Do not invent a justification. Resolve it explicitly when needed.
 - Stage 01 implements only an approved AMENDMENT, runs relevant local/deterministic checks, records results and **STOPS for human review**.
 - Stage 02 requires new explicit approval before Docker, real PostgreSQL/Qdrant, browser/provider execution, paid calls or persistent state mutation.
 
-### PLAN_01 RAG Acceptance Matrix — `PENDING`
+### PLAN_01 RAG Acceptance Matrix — Partial `VERIFIED`; PLAN `BUILDING`
 
 | Boundary                      | Required Test Evidence                                                                                                                         |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -875,8 +879,16 @@ Do not invent a justification. Resolve it explicitly when needed.
 6. Approve the eventual production k and scope limits based on measured trade-offs; repeat evaluation after targeted changes.
 
 - Raw cosine similarity is **not** an entailment probability or model confidence.
-- The proposed `k=8` is a hypothesis, not a completed benchmark.
+- Folder k=12/max 100 are user-approved; measured evidence is corpus-specific, not a general accuracy guarantee.
 - Deterministic generation tests prove system behavior, not fresh live Gemini availability; label each evidence boundary correctly.
 - Record actual commands, failures, cleanup, unrun checks and approval in PLAN CONTEXT/MANUAL; never manufacture acceptance records.
 
 ---
+
+## Amendment 04 — Shared Input Preflight `VERIFIED`; accepted default-bridge preservation exception
+
+- Folder API orchestration uses direct owned-ready scope (max 100), one filtered global k=12 query, immutable source binding and shared native SSE. File default 5/range 1–20 and exact-file filter remain.
+- `generation/input.py::assemble` is the sole final-string assembler. `GeminiFlashProvider.preflight` calls installed SDK `models.count_tokens(model=..., contents=...)` with the same model/string used by Interactions, before SSE or generation. A successful count authorizes only that exact input/model once.
+- `GEMINI_MAX_INPUT_TOKENS` defaults to approved 12,000; schema, Compose/example and private `.env` agree. Blank/absent override uses the default. Invalid/missing/unsupported/failed counts still reject sanitized GENERATION_FAILED; no uncapped bypass. Empty/no-hit scopes skip provider/count.
+- User approved overflow: HTTP 413, `GENERATION_INPUT_LIMIT_EXCEEDED`, `This question requires more source context than Atlas supports.` No source clipping, truncation, reordered context, BGE-token or byte heuristic. Output-token budget remains independent.
+- Deterministic guard tests and actual HTTP cover below/equal/above 12,000. Cached SDK 3.4.0/configured gemini-3.8-flash counts matched actual Interactions input usage on two measured synthetic samples (248 and 11,578), not a universal parity guarantee. Six counts/two capped generations consumed the provider allowance. Amendment is VERIFIED with an accepted default-bridge preservation exception.

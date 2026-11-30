@@ -47,11 +47,11 @@ Deliver authenticated Drive, File Ask, Folder Ask and later Projects workflows t
 - **Drive — Verified**
   - Root and nested folders, direct-child browsing, canonical file upload/edit/delete and metadata.
   - Protected routes, session restoration, owner-safe cache and refresh behavior.
-- **File Ask — Verified Baseline; Planned Route & Citation Migration**
+- **File Ask — Verified Unified Citations; Planned Route Migration**
   - Preserve the verified endpoint, request validation, exact-file retrieval, fallback and SSE lifecycle.
-  - PLAN_01 deliberately supersedes the five-field File Ask citation DTO with the unified eight-field DTO and request-local indexes.
+  - Amendment 03 verified the unified eight-field File Ask DTO and request-local indexes, superseding the historical five-field response.
   - Move the browser destination from `/drive/file/:id` to `/drive/file/:id/chat`.
-  - Preserve old deep links through a deliberate redirect.
+  - Remove the old `/drive/file/:id` route without redirect or alias; ordinary not-found handling applies (Amendment 04 supersession).
 - **Folder Ask — PHASE_03_PLAN_01**
   - Show an Ask field at the bottom of `/drive/:id`.
   - Submit the question to `/drive/:id/chat`; show it immediately and stream the answer.
@@ -99,11 +99,12 @@ Use the root file's four statuses for every PHASE, PLAN, AMENDMENT and capabilit
 | --------------------------------------- | ------------------------------------------------- | ---------- |
 | PHASE_01 — MVP Core RAG                 | Historical single-file Next.js UI                 | `VERIFIED` |
 | PHASE_02 — Authenticated Personal Drive | Canonical Vite SPA, Drive and File Ask            | `VERIFIED` |
-| PHASE_03 — Folder & Project RAG         | New chat routes, Folder Ask and later Projects UI | `PENDING`  |
+| PHASE_03 — Folder & Project RAG         | New chat routes, Folder Ask and later Projects UI | `BUILDING` |
 
 ### Development Destination
 
-- **Active direction:** PHASE_03; **first milestone:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`PENDING`).
+- **Active direction:** PHASE_03; **first milestone:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`BUILDING`).
+- **Verified client boundary:** Amendment 03 unified eight-field File Ask validation/rendering, escaped canonical filename/original chunk details and focused production-browser/session isolation acceptance; see [CONTEXT](../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02). Amendment 04 sole File chat route passed 36 production-browser checks; the default-bridge preservation exception is accepted and documented. Later Folder UI/chat remain outstanding.
 - **PLAN_01 client scope:** File chat route migration; Folder page Ask field; Folder chat destination; unified citation validation/rendering for File and Folder Ask; session-safe navigation.
 - **Future:** `PHASE_03_PLAN_02` Project domain APIs (server-owned), `PLAN_03` Project RAG (server-owned), `PLAN_04` Projects UI and PHASE acceptance—all `PENDING`.
 - **Baseline:** Phase 2 and PLANs 01–04 are `VERIFIED`; the Next.js client and `/dashboard` are retired.
@@ -112,7 +113,7 @@ Use the root file's four statuses for every PHASE, PLAN, AMENDMENT and capabilit
 ### Integration Gate
 
 - Backend contracts precede client integration; never invent Project or Folder Ask DTOs from UI assumptions.
-- PLAN_01 changes File Ask routing and deliberately migrates its citation schema/index mapping; preserve all other verified File Ask contracts.
+- PLAN_01 still requires File Ask routing changes; Amendment 03 verified its citation schema/index migration. Preserve all other verified File Ask contracts.
 - Stage 01 implementation stops for review; real browser/backend or Docker work needs new Stage 02 approval.
 
 ---
@@ -257,14 +258,14 @@ flowchart TD
     Composer --> FolderChat["/drive/:id/chat"]
     FolderChat --> FolderSSE["Folder Ask POST-SSE"]
     FileLink["Select file"] --> FileChat["/drive/file/:id/chat"]
-    OldLink["Old /drive/file/:id"] --> Redirect["History-replace redirect"]
-    Redirect --> FileChat
+    OldLink["Removed /drive/file/:id"] --> Missing["Ordinary not-found"]
     FileChat --> FileSSE["Existing file Ask POST-SSE"]
     FolderSSE --> Cite["Unified eight-field citations"]
     FileSSE --> Cite
     class Drive,FileLink,OldLink client;
-    class Composer,FolderChat,FileChat,Redirect,FolderSSE,Cite planned;
+    class Composer,FolderChat,FileChat,FolderSSE,Cite planned;
     class FileSSE verified;
+    class Missing denied;
     classDef client fill:#2b3046,stroke:#89b4fa,stroke-width:1px,color:#cdd6f4;
     classDef service fill:#2c3642,stroke:#94e2d5,stroke-width:1px,color:#cdd6f4;
     classDef storage fill:#332e46,stroke:#cba6f7,stroke-width:1px,color:#cdd6f4;
@@ -278,7 +279,7 @@ flowchart TD
 - **No implicit replay:** direct chat load, reload, Back/Forward or auth restoration must not automatically resubmit a consumed question.
 - **Chat-style UI:** visual sequence of questions/answers; no persistent conversation table or model memory is approved.
 - **Shared sources:** render trusted file identity/name and excerpt for both Ask scopes only after validated completion; never trust model-authored metadata.
-- **Pending implementation:** no new route, schema, transport, or API is represented as verified here.
+- **File route runtime checks passed:** Sole nested source route `drive/file/$id/chat/route.tsx`, generated links, deep-link/reload/history, readiness, streamed citations, account switching and public logout flow passed production-SPA acceptance. No automatic Ask replay; Folder composer/chat remain PENDING. Amendment 04 is VERIFIED with an accepted default-bridge preservation exception.
 
 ---
 
@@ -297,7 +298,10 @@ client/
 │   │   │   ├── route.tsx
 │   │   │   ├── index.tsx
 │   │   │   ├── $id.tsx                 # current folder page
-│   │   │   └── file/$id.tsx            # current file detail + Ask
+│   │   │   └── file/
+│   │   │       └── $id/
+│   │   │           └── chat/
+│   │   │               └── route.tsx   # canonical file detail + Ask
 │   ├── routeTree.gen.ts               # generated; never hand-edit
 │   ├── components/{Drive,Folder,File,Ask,Citations,Common,ui}/
 │   ├── hooks/{auth,drive,folder,file,ask}/
@@ -313,13 +317,12 @@ client/
 
 ### Planned Route Ownership
 
-| Browser Route          | Function                                                | State                                                                      |
-| ---------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `/drive`               | Logical root and direct children                        | `VERIFIED`                                                                 |
-| `/drive/:id`           | Folder browsing; new Ask composer at bottom             | Existing page `VERIFIED`; composer `PENDING`                               |
-| `/drive/:id/chat`      | Folder chat destination and stream                      | `PENDING`                                                                  |
-| `/drive/file/:id/chat` | File chat destination; unified citation migration       | Route and citation migration `PENDING`; prior File Ask baseline `VERIFIED` |
-| `/drive/file/:id`      | Compatibility history-replace redirect to new file chat | Redirect `PENDING`; existing route `VERIFIED`                              |
+| Browser Route          | Function                                          | State                                                                           |
+| ---------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `/drive`               | Logical root and direct children                  | `VERIFIED`                                                                      |
+| `/drive/:id`           | Folder browsing; new Ask composer at bottom       | Existing page `VERIFIED`; composer `PENDING`                                    |
+| `/drive/:id/chat`      | Folder chat destination and stream                | `PENDING`                                                                       |
+| `/drive/file/:id/chat` | File chat destination; unified citation migration | Runtime checks passed; Amendment accepted default-bridge preservation exception |
 
 - Keep TanStack Router filename conventions; do not invent the exact file tree before inspecting the installed router plugin.
 - `src/routes/` owns route declarations and page composition, not HTTP/auth/retrieval logic.
@@ -571,7 +574,7 @@ Write nonempty object literals across multiple lines, one property per line, inc
 
 **Status: `PENDING` — do not claim these routes or Folder Ask are implemented.**
 
-- **File route:** `/drive/file/:id/chat`; redirect old `/drive/file/:id` with history replacement. Preserve File Ask endpoint, default `top_k=5`, range `1–20`, fallback and SSE lifecycle; migrate its citation DTO and source indexes deliberately.
+- **File route:** `/drive/file/:id/chat`; remove old `/drive/file/:id` without redirect/alias; use ordinary not-found handling. Preserve File Ask endpoint, default `top_k=5`, range `1–20`, fallback and SSE lifecycle; migrate its citation DTO and source indexes deliberately.
 - **Folder page:** keep `/drive/:id` and its CRUD/listing; place Ask composer at the bottom. Submitting navigates to `/drive/:id/chat` with a one-time ephemeral question handoff.
 - **Folder chat:** display submitted question before SSE begins. Native POST to `POST /folders/{folder_id}/ask`; no file-list/owner/depth parameters supplied by the browser.
 - **Question handoff:** ephemeral, one-time and scoped to the authenticated folder/session. No replay on reload, direct deep link, Back/Forward or auth restoration; no URL/query or durable storage of question text. Direct chat links open an empty composer. The destination initiates exactly one request per explicit submission.
@@ -583,7 +586,7 @@ Write nonempty object literals across multiple lines, one property per line, inc
 
 ### Unified Citation Validation & Display
 
-**Contract: `LOCKED`; implementation: `PENDING`.** See the [RAG SKILL](../.agents/skills/rag/SKILL.md) for the authoritative schema and mapping rules.
+**Contract: `LOCKED`; File Ask validation/rendering: `VERIFIED`; Folder/Project integration: `PENDING`.** See the [RAG SKILL](../.agents/skills/rag/SKILL.md) for the authoritative schema and mapping rules.
 
 - Use one shared runtime-validated citation schema for File, Folder and later Project Ask: `index`, `file_id`, `file_name`, `chunk_index`, `page`, `heading`, `section`, `excerpt`.
 - `index` is a non-negative request-local source reference, not the original chunk position; `chunk_index` is the non-negative per-file chunk position.
@@ -596,7 +599,7 @@ Write nonempty object literals across multiple lines, one property per line, inc
 - Preserve the exact File Ask fallback: `I don't have enough information in this file to answer that.`
 - Folder Ask fallback: `I don't have enough information in this folder to answer that.`
 - Successful fallback includes empty citations and terminal `done`; authorization, dependency and oversized-scope errors remain errors.
-- Render structured pre-stream scope-limit failures using the approved server contract; do not silently narrow the scope, retry or present fallback. Final numerical limits remain `PROVISIONAL`.
+- Render structured pre-stream scope-limit failures using the approved server contract; do not silently narrow the scope, retry or present fallback. Folder API k=12/max 100 are approved. The approved server input-token default is 12,000; approved overflow is 413 `GENERATION_INPUT_LIMIT_EXCEEDED`.
 - User-selected folder file subsets remain deferred; do not scaffold selection UI during PLAN_01.
 
 ### Authentication Transport Boundary
@@ -719,7 +722,7 @@ Inherit root verification and Stage 01/02 approval boundaries.
 
 ### PHASE_03_PLAN_01 Acceptance Boundaries
 
-- **Routes:** direct deep links, reload, back/forward, old-file-route redirect and valid/malformed UUIDs under built `dist/` history-fallback hosting.
+- **Routes:** direct deep links, reload, back/forward, old-file-route removal/not-found and valid/malformed UUIDs under built `dist/` history-fallback hosting.
 - **Folder handoff:** user question appears before streaming; one-time submission; no duplicate/replayed POST after reload or route replacement.
 - **SSE:** fragmented deltas, error/malformed events, clean provisional text, final citation validation and abort cleanup.
 - **Privacy:** logout, account switch, stale folder/file ID, pending auth restoration and late stream/network responses cannot publish another scope's content.

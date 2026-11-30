@@ -51,6 +51,9 @@ const complete =
     citations: [
       {
         index: 7,
+        file_id: "25bca73f-3610-443c-9f74-8c2c2f91a54c",
+        file_name: "Synthetic <file>.md",
+        chunk_index: 7,
         page: null,
         heading: null,
         section: null,

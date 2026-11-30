@@ -1,22 +1,31 @@
 # PHASE_03_PLAN_01 — Single-Level Folder RAG
 
-| Field                  | PLAN Contract                                                                                                              |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| PHASE                  | [PHASE_03 — Folder & Project RAG](../PHASE_03.md)                                                                          |
-| PLAN                   | `PHASE_03_PLAN_01 — Single-Level Folder RAG`                                                                               |
-| PLAN Status            | `BUILDING` — Amendment 01 internal resolver `VERIFIED`; remaining workstreams outstanding                                  |
-| Verified Prerequisites | PHASE_01 single-file RAG; PHASE_02 authenticated Drive and React/Vite SPA                                                  |
-| Primary Outcome        | End-to-end Folder Ask for immediate owned `ready` files, plus unified File/Folder citations and approved file-chat routing |
-| Canonical Authority    | PostgreSQL identity, folder ownership, file location and readiness                                                         |
-| Retrieval Authority    | Server-resolved UUID scope; existing BGE-M3/Qdrant dense pipeline; Atlas-trusted provenance                                |
-| Delivery Model         | Six cohesive capability workstreams; actual AMENDMENT IDs assigned chronologically when authorized                         |
-| Execution Gate         | Approved focused AMENDMENT; Stage 01 local checks; separate approval for Stage 02/live checks                              |
+| Field                  | PLAN Contract                                                                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| PHASE                  | [PHASE_03 — Folder & Project RAG](../PHASE_03.md)                                                                                          |
+| PLAN                   | `PHASE_03_PLAN_01 — Single-Level Folder RAG`                                                                                               |
+| PLAN Status            | `BUILDING` — Amendments 01–03 verified; Amendment 04 runtime passed, accepted default-bridge preservation exception; Folder UI outstanding |
+| Verified Prerequisites | PHASE_01 single-file RAG; PHASE_02 authenticated Drive and React/Vite SPA                                                                  |
+| Primary Outcome        | End-to-end Folder Ask for immediate owned `ready` files, plus unified File/Folder citations and approved file-chat routing                 |
+| Canonical Authority    | PostgreSQL identity, folder ownership, file location and readiness                                                                         |
+| Retrieval Authority    | Server-resolved UUID scope; existing BGE-M3/Qdrant dense pipeline; Atlas-trusted provenance                                                |
+| Delivery Model         | Six cohesive capability workstreams; actual AMENDMENT IDs assigned chronologically when authorized                                         |
+| Execution Gate         | Approved focused AMENDMENT; Stage 01 local checks; separate approval for Stage 02/live checks                                              |
 
 - **Role:** This PLAN defines the finished PLAN_01 contracts, delivery boundaries, requirements and acceptance. It is not an execution record or an implementation authorization.
 - **Instructions:** [Root AGENTS](../../../AGENTS.md) · [Server AGENTS](../../../server/AGENTS.md) · [Client AGENTS](../../../client/AGENTS.md) · [RAG SKILL](../../../.agents/skills/rag/SKILL.md).
 - **Later PLANS:** Project entities/membership, recursive Project RAG and Projects UI remain `PENDING`; this PLAN provides only a reusable multi-file RAG foundation.
 - **Evidence:** Actual implementation, decisions, checks, failures and reproduction belong to Codex-owned `PHASE_03_PLAN_01_CONTEXT.md` and `PHASE_03_PLAN_01_MANUAL.md`, created at their proper lifecycle stages.
-- **Amendment 02:** `VERIFIED`; internal authorized multi-file retrieval has local, packaged, real-store, cached BGE-M3 semantic/capacity and exact cleanup/preservation evidence. Numeric-policy approval, public API, citations and browser workstreams remain incomplete; PLAN_01 / PHASE_03 remain `BUILDING`.
+- **Amendment 02:** `VERIFIED`; internal authorized multi-file retrieval has local, packaged, real-store, cached BGE-M3 semantic/capacity and exact cleanup/preservation evidence. At that completion public Folder Ask/new routes remained pending. Amendment 04 API/File route/token policy passed runtime checks; the preservation exception is accepted; full PLAN integrated acceptance remains outstanding; PLAN_01 / PHASE_03 remain `BUILDING`.
+- **Amendment 03:** `VERIFIED`; canonical source binding, request-local grounding, unified eight-field File Ask citations and client compatibility passed applicable local, packaged, real-store/HTTP/browser and preservation acceptance. Generation was deterministic; at that completion public Folder Ask/new routes were pending; Amendment 04 runtime checks passed for the Folder API and File route; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. See [CONTEXT](PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02).
+
+### Amendment 04 — `VERIFIED`, Stage 02 accepted preservation exception (2026-11-29)
+
+- Public `POST /folders/{folder_id}/ask` and sole File browser route `/drive/file/:id/chat` passed packaged, actual HTTP and production-SPA acceptance. Old File route is removed without alias/redirect. Folder composer, `/drive/:id/chat` and Projects remain PENDING; PLAN/PHASE remain BUILDING.
+- Folder global k=12/max 100, strict question-only request, direct owned-ready snapshot, complete MatchAny, trusted eight-field citations and native SSE passed runtime checks. File default 5/range 1–20 and exact-file filter remain.
+- User approved **12,000 input tokens as default**, including private `.env`. Schema, example and Compose agree. Shared exact-string/model preflight rejects excess before SSE/generation with 413 `GENERATION_INPUT_LIMIT_EXCEEDED` / `This question requires more source context than Atlas supports.` Count failure remains sanitized 502; no truncation or heuristic.
+- Cached SDK 3.4.0/configured `gemini-3.8-flash`: six stable counts (248, 4,628, 11,578 twice each); two bounded Interactions calls reported exactly matching input usage on the small/large samples. Sample parity is observed evidence, not a universal future guarantee. No further provider calls were made.
+- Stage 02: 241 packaged backend tests, 431 client tests, 169 instrumented actual HTTP assertions, 36 production-browser assertions and 12 normal-container checks passed. Normal rebuilt server image/container retained; original stopped states restored. PostgreSQL/Qdrant exact cleanup, original images/cache and application resources preserved. **Literal default Docker bridge identity comparison remains FAILED (ID/creation time only), cause unestablished. The exception is accepted under user-delegated judgment and the approved closure plan: Atlas uses its unchanged separate network. A23 is accepted with this exception; Amendment 04 is VERIFIED.** CONTEXT/MANUAL contain exact evidence, qualifiers and failures.
 
 ---
 
@@ -31,7 +40,7 @@
 - **Grounding:** Retrieved chunks are validated, attributed to trusted file metadata and cited through collision-free request-local indexes.
 - **Folder API:** `POST /folders/{folder_id}/ask` returns native SSE grounded answers, exact folder fallback or explicit errors.
 - **Unified citations:** File and Folder Ask use the approved eight-field DTO; the same contract is reusable by later Project Ask.
-- **File route:** `/drive/file/:id/chat` becomes the destination; `/drive/file/:id` redirects without breaking direct links.
+- **File route:** `/drive/file/:id/chat` becomes the destination; `/drive/file/:id` is removed without redirect/alias and uses ordinary not-found handling.
 - **Folder routes:** `/drive/:id` retains browsing and gains a bottom Ask composer; `/drive/:id/chat` displays the submitted question and streams its answer.
 - **Reliability:** Cancellation, session isolation, error fidelity, deletion races, resource bounds and no-replay navigation have tested behavior.
 - **Acceptance:** Current packaged server, actual PostgreSQL/Qdrant, built SPA/browser and two-owner end-to-end evidence support `VERIFIED`, after the required independent approval gates.
@@ -90,7 +99,7 @@ The prepared root/client/server AGENTS and RAG skill contain earlier proposed co
 - Existing file fallback, approved folder fallback, and native POST-SSE error/success lifecycle.
 - Public `POST /folders/{folder_id}/ask`, including privacy-safe ownership errors and bounded resource behavior.
 - File Ask citation migration and client compatibility, without changing its endpoint, original file eligibility or normal query policy.
-- Browser `/drive/file/:id/chat`, redirect from the old file route, `/drive/:id` bottom composer and `/drive/:id/chat`.
+- Browser `/drive/file/:id/chat`, removal of the old file route without redirect, `/drive/:id` bottom composer and `/drive/:id/chat`.
 - Account/route-safe transient questions, stream cleanup, malformed event handling and no automatic submission replay.
 - Controlled retrieval-quality evaluation and measured selection of production limits, followed by independently authorized integrated acceptance.
 
@@ -131,7 +140,8 @@ flowchart TD
     Scope -.->|empty| Fallback["Canonical Folder Fallback"]
     class Browser client;
     class API,Owner service;
-    class Scope,Filter,Verify,Sources,Gemini,SSE planned;
+    class Scope,Filter,Verify,Sources,Gemini verified;
+    class SSE planned;
     class PG storage;
     class Deny denied;
     class Fallback caution;
@@ -144,7 +154,7 @@ flowchart TD
     classDef denied fill:#39303d,stroke:#f38ba8,stroke-width:1px,color:#cdd6f4;
 ```
 
-_Legend: the canonical Drive and single-file pipeline are `VERIFIED`; Folder Ask and shared multi-file machinery are `PENDING`. The diagram shows successful retrieval, denial and empty-scope paths._
+_Legend: canonical Drive, File Ask and internal scope/retrieval/grounding helpers are `VERIFIED`. Public Folder API is `VERIFIED`; runtime acceptance passed, accepted default-bridge preservation exception; its browser integration remains `PENDING`; the diagram shows their intended composition._
 
 ### Responsibility Map
 
@@ -267,7 +277,7 @@ The following **eight fields** are the planned public representation for **every
 }
 ```
 
-_The sample uses synthetic values; the new shape is `PENDING`, not current API output._
+_The sample uses synthetic values; this citation shape is verified current File Ask output. Folder API is `VERIFIED`; runtime checks passed, accepted default-bridge preservation exception._
 
 ### Request-Local Source Identity
 
@@ -336,15 +346,15 @@ The proposed public request body for PLAN_01 is **question-only**; retrieval dep
 
 ### Error & Transport Boundary
 
-| Condition                                             | Expected Response                                                                               |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Missing/invalid bearer credential                     | Established safe auth failure; no vector access                                                 |
-| Folder absent or owned by someone else                | Same privacy-safe 404, before retrieval                                                         |
-| Invalid UUID or malformed question                    | Established validated error, before retrieval                                                   |
-| Eligible scope above final approved limit             | Explicit structured pre-stream failure; proposed HTTP `409`, code `FOLDER_SCOPE_LIMIT_EXCEEDED` |
-| Embedding or Qdrant preparation fails                 | Sanitized pre-stream pipeline failure, no successful SSE                                        |
-| Gemini, parser or transport fails after stream starts | Terminal SSE `error`, never `citations` + `done` as false success                               |
-| Valid but insufficient information                    | Successful exact fallback, empty citations, completed `done`                                    |
+| Condition                                             | Expected Response                                                             |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Missing/invalid bearer credential                     | Established safe auth failure; no vector access                               |
+| Folder absent or owned by someone else                | Same privacy-safe 404, before retrieval                                       |
+| Invalid UUID or malformed question                    | Established validated error, before retrieval                                 |
+| Eligible scope above final approved limit             | Explicit structured pre-stream HTTP `409`, code `FOLDER_SCOPE_LIMIT_EXCEEDED` |
+| Embedding or Qdrant preparation fails                 | Sanitized pre-stream pipeline failure, no successful SSE                      |
+| Gemini, parser or transport fails after stream starts | Terminal SSE `error`, never `citations` + `done` as false success             |
+| Valid but insufficient information                    | Successful exact fallback, empty citations, completed `done`                  |
 
 - Reuse the existing application error envelope and native FastAPI `EventSourceResponse`/`ServerSentEvent`; do not invent a parallel transport.
 - Resolve authorization, eligible scope and retrieval before committing to SSE so preparatory failures can remain proper HTTP errors where existing request-scoped semantics allow.
@@ -364,7 +374,6 @@ The proposed public request body for PLAN_01 is **question-only**; retrieval dep
 | `/drive/:id`           | Existing direct-child folder browsing, management and bottom Ask composer             |
 | `/drive/:id/chat`      | Folder chat-style view; show transferred question immediately, then POST-SSE response |
 | `/drive/file/:id/chat` | File chat-style destination; preserve metadata/readiness and File Ask                 |
-| `/drive/file/:id`      | Redirect to new file chat via history replacement; preserve old deep links            |
 
 - Reuse the verified TanStack Router file-based routing and production Vite SPA history fallback.
 - Preserve canonical file read `GET /files/{file_id}`; the browser route change does not change the backend File Ask URL.
@@ -443,16 +452,16 @@ _The handoff is ephemeral, not a persistent conversation or URL-carried question
 
 ### Fixed Global Retrieval Policy
 
-| Parameter                                            | PLAN_01 Policy                                                      | State               |
-| ---------------------------------------------------- | ------------------------------------------------------------------- | ------------------- |
-| File Ask default                                     | `top_k=5`, current validated `1–20`                                 | `LOCKED` baseline   |
-| Folder ranking                                       | One global top-k across the full eligible file set                  | `LOCKED` strategy   |
-| Folder evaluated k                                   | Compare `5`, `8`, `12` on same corpus/questions                     | Approved evaluation |
-| Folder initial favorite                              | `k=8`; use only as hypothesis before approval                       | `PROVISIONAL`       |
-| Eligible-file ceiling                                | `100` as benchmark candidate; no first-N truncation                 | `PROVISIONAL`       |
-| Generation context budget                            | Approximately `12,000` assembled prompt tokens as evaluation target | `PROVISIONAL`       |
-| Public user-supplied file selection                  | Not in PLAN_01                                                      | Deferred            |
-| Hybrid, reranking, per-file quotas, score thresholds | Not authorized without a measured need                              | Deferred            |
+| Parameter                                            | PLAN_01 Policy                                                 | State               |
+| ---------------------------------------------------- | -------------------------------------------------------------- | ------------------- |
+| File Ask default                                     | `top_k=5`, current validated `1–20`                            | `LOCKED` baseline   |
+| Folder ranking                                       | One global top-k across the full eligible file set             | `LOCKED` strategy   |
+| Folder evaluated k                                   | Compare `5`, `8`, `12` on same corpus/questions                | Approved evaluation |
+| Folder approved default                              | Fixed global `k=12`, server controlled                         | Approved 2026-11-28 |
+| Eligible-file ceiling                                | `100`; 101 rejects 409 before embedding; no first-N truncation | Approved 2026-11-28 |
+| Generation context budget                            | Exact-model input ceiling defaults to approved `12,000` tokens | Approved 2026-11-29 |
+| Public user-supplied file selection                  | Not in PLAN_01                                                 | Deferred            |
+| Hybrid, reranking, per-file quotas, score thresholds | Not authorized without a measured need                         | Deferred            |
 
 ### Evaluation Plan
 
@@ -460,15 +469,15 @@ _The handoff is ephemeral, not a persistent conversation or URL-carried question
 - Hold indexing, source set and prompt/provider policy constant when comparing k=5/8/12; record corpus and question-set identity.
 - Measure Recall@k, whether all needed files contribute evidence, answer correctness, citation attribution, p50/p95 retrieval latency, assembled context size and provider cost where observable.
 - Measure scope-resolution and Qdrant-filter behavior at approximately 10, 50, 100 and 250 ready files with synthetic fixtures; record the environment and repetitions.
-- Do not equate BGE-M3 stored chunk `token_count` with exact Gemini prompt tokens; measure/estimate the assembled generation context appropriately.
+- Do not equate BGE-M3 stored chunk `token_count`, characters or bytes with Gemini input tokens; count the exact assembled model input via supported provider preflight. Stage 02 observed exact count/Interactions input-usage equality on two configured-model samples; this is not universal parity.
 - Select the smallest k meeting approved relevance/coverage expectations with acceptable latency/context; do not presume eight is optimal.
 - Approve and document the numeric ceiling, context/latency budget and enforcement contract **after** evaluation. Record chosen values and rationale before shipping the affected public API behavior.
 
 ### Resource-Limit Semantics
 
 - Resolve a complete eligible scope or establish its size reliably before retrieval. **Never** silently search an arbitrary first-N subset.
-- Above the approved file ceiling, return an explicit pre-stream resource error, not a misleading fallback; proposed 409/application code is in Section 8.
-- Limit retrieved chunks and provider input independently. If a final prompt cannot fit the approved budget, fail explicitly or use a separately approved deterministic context-selection rule that preserves citation mapping; never silently exceed the limit.
+- Above the approved file ceiling, return an explicit pre-stream resource error, not a misleading fallback; approved 409/application code is in Section 8.
+- Limit retrieved chunks and provider input independently. If a final prompt cannot fit the approved budget, reject before SSE with approved 413 `GENERATION_INPUT_LIMIT_EXCEEDED`; do not truncate/drop/reorder sources or exceed the limit.
 - Changes to Qdrant payload indexes/collection configuration require measured evidence and the normal approval boundary; do not assume an index migration is necessary.
 - Numeric candidates are **not** established production limits until the applicable experiment and user decision are recorded.
 
@@ -478,14 +487,16 @@ _The handoff is ephemeral, not a persistent conversation or URL-carried question
 
 These are **six capability workstreams, not preassigned AMENDMENT numbers or artifacts**. Actual focused AMENDMENT prompts are authored chronologically with user approval.
 
-| Workstream                        | Cohesive Deliverable                                                                                          | Exit Evidence                                                                      |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Canonical Folder Scope            | Owner/ready-gated direct-folder resolver; privacy-safe 404; empty and oversized states                        | Focused domain/auth tests; real PostgreSQL evidence only in approved Stage 02      |
-| Authorized Multi-File Retrieval   | Internal trusted scope helper, pre-ranking UUID filter, payload checks, top-k/resource evaluation             | Retrieval/failure tests; labeled 5/8/12 benchmark results                          |
-| Unified Citation & Grounding      | One eight-field DTO for File/Folder; request-local indexes, parser/prompt integration, exact fallbacks        | File/multi-file citation collision tests; generation, parser, fallback regressions |
-| Folder API & File Route Migration | New Folder Ask endpoint/native SSE and `/drive/file/:id/chat` route + compatibility redirect                  | API/SSE regressions, route redirect and file-chat smoke checks                     |
-| Folder Composer & Chat            | `/drive/:id` bottom composer, `/drive/:id/chat`, one-time handoff, source display and stream isolation        | Browser-state, handoff/no-replay, auth/abort and multi-source rendering tests      |
-| Integrated Acceptance & Closure   | Real PostgreSQL/Qdrant/HTTP/packaged backend/production SPA, two-owner cases, quality/limits and preservation | Full PLAN acceptance ledger, exact cleanup and documented remaining risk           |
+| Workstream                        | Cohesive Deliverable                                                                                            | Exit Evidence                                                                      |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Canonical Folder Scope            | Owner/ready-gated direct-folder resolver; privacy-safe 404; empty and oversized states                          | Focused domain/auth tests; real PostgreSQL evidence only in approved Stage 02      |
+| Authorized Multi-File Retrieval   | Internal trusted scope helper, pre-ranking UUID filter, payload checks, top-k/resource evaluation               | Retrieval/failure tests; labeled 5/8/12 benchmark results                          |
+| Unified Citation & Grounding      | One eight-field DTO for File/Folder; request-local indexes, parser/prompt integration, exact fallbacks          | File/multi-file citation collision tests; generation, parser, fallback regressions |
+| Folder API & File Route Migration | New Folder Ask endpoint/native SSE and `/drive/file/:id/chat` route + removal of the old route without redirect | API/SSE regressions, legacy not-found and file-chat smoke checks                   |
+| Folder Composer & Chat            | `/drive/:id` bottom composer, `/drive/:id/chat`, one-time handoff, source display and stream isolation          | Browser-state, handoff/no-replay, auth/abort and multi-source rendering tests      |
+| Integrated Acceptance & Closure   | Real PostgreSQL/Qdrant/HTTP/packaged backend/production SPA, two-owner cases, quality/limits and preservation   | Full PLAN acceptance ledger, exact cleanup and documented remaining risk           |
+
+- Current workstream maturity: scope/retrieval/grounding VERIFIED through Amendments 01–03; Amendment 04 API/File route/token policy is VERIFIED with an accepted default-bridge preservation exception. Folder composer/chat PENDING; full PLAN closure outstanding.
 
 ### Dependency Rules
 
@@ -509,7 +520,7 @@ These are **six capability workstreams, not preassigned AMENDMENT numbers or art
 
 - Inspect current branch/status/diff, the applicable AGENTS/SKILL, this PLAN, targeted code/tests and current CONTEXT (when it exists).
 - Run focused backend tests for folder authorization, Qdrant filter construction, malformed payloads, source-index collisions and cancellation/fallback cases.
-- Run focused client tests for file redirect, folder composition, no-replay handoff, unified citation validation, SSE parsing and account/route isolation.
+- Run focused client tests for file route removal/not-found, folder composition, no-replay handoff, unified citation validation, SSE parsing and account/route isolation.
 - Preserve prior File Ask regressions: exact-file authorization, bounded `top_k`, canonical fallback, SSE success/error and trusted metadata.
 - Run established relevant Python, Bun, TypeScript, build/static and `git diff --check` checks when the affected AMENDMENT warrants them.
 - Record actual commands/results, failures, unrun requirements and changed paths in Codex-owned CONTEXT/MANUAL; **STOP** for human review.
@@ -552,7 +563,7 @@ These are **six capability workstreams, not preassigned AMENDMENT numbers or art
 - **AC-03 — Empty Folder:** Owned folders with zero eligible ready files bypass embedding/Qdrant/provider and return the exact successful folder fallback with empty citations.
 - **AC-04 — Scoped Dense Search:** Qdrant filters the complete authorized UUID set **before** ranking and returns globally ranked chunks; no global-plus-postfilter shortcut.
 - **AC-05 — Retrieval Integrity:** Malformed payloads, out-of-scope IDs and embedding/Qdrant failures are sanitized errors, never trusted context or false fallback.
-- **AC-06 — Bounded Behavior:** Global k evaluation 5/8/12 is recorded; final numeric scope/context policy is approved and enforced without partial-scope truncation.
+- **AC-06 — Bounded Behavior:** Global k evaluation 5/8/12 is recorded; approved Folder k=12/max 100 are enforced without truncation. Exact-input counting, an explicitly approved production token ceiling and safe pre-stream overflow policy are evidenced before runtime promotion; 12,000 default and sample parity are evidenced in Stage 02; the default-bridge preservation exception is accepted and documented.
 - **AC-07 — Folder Public API:** `POST /folders/{folder_id}/ask` validates inputs and ownership and exposes the established native POST-SSE response/error semantics.
 
 ### Generation, Citations & File Continuity
@@ -566,7 +577,7 @@ These are **six capability workstreams, not preassigned AMENDMENT numbers or art
 
 ### Browser, Lifecycle & Verification
 
-- **AC-14 — File Route Compatibility:** `/drive/file/:id/chat` loads directly; old `/drive/file/:id` redirects safely; metadata/readiness, browser history and production deep links work.
+- **AC-14 — Canonical File Route:** `/drive/file/:id/chat` loads directly; old `/drive/file/:id` is unregistered and uses ordinary not-found handling without redirect/alias; metadata/readiness, browser history and production deep links work.
 - **AC-15 — Folder Composer & Chat:** `/drive/:id` retains browsing and bottom Ask; `/drive/:id/chat` displays the question immediately and streams correctly attributed answers.
 - **AC-16 — One-Time Handoff:** Exactly one request per submission; refresh, direct visit, Back/Forward and auth restoration cannot automatically replay a prior question.
 - **AC-17 — Isolation:** Route/file/folder/account/logout transitions retire in-flight state; no stale answer, question or citation is published to the wrong context.
@@ -618,29 +629,29 @@ These are **six capability workstreams, not preassigned AMENDMENT numbers or art
 
 ### Decision Ledger
 
-| Decision                                                            | State              | PLAN_01 Boundary                                                        |
-| ------------------------------------------------------------------- | ------------------ | ----------------------------------------------------------------------- |
-| Direct-folder, owned `ready` files only                             | `LOCKED`           | No descendants or file selector                                         |
-| Unified eight-field citation DTO for File/Folder/Project            | `LOCKED`           | File citation public schema deliberately superseded                     |
-| Legacy five-field File Ask DTO and separate multi-file DTO proposal | `SUPERSEDED`       | Historical behavior/earlier proposal only; migrate cohesively           |
-| Request-local source indexes and `[[cite:N]]` grammar               | `LOCKED`           | Preserve original `chunk_index` separately                              |
-| File and Folder exact fallback sentences                            | `LOCKED`           | No error-as-fallback                                                    |
-| Server-authorized internal multi-file helper                        | `LOCKED` direction | Exact implementation type chosen without new architecture               |
-| Qdrant permitted-ID filtering before ranking                        | `LOCKED`           | Validate payload scope after query                                      |
-| Fixed global top-k strategy                                         | `LOCKED`           | No per-file quotas or proportional k                                    |
-| Folder default `k=8`                                                | `PROVISIONAL`      | Evaluate 5/8/12 and approve production k                                |
-| Folder eligible file ceiling 100                                    | `PROVISIONAL`      | Measure and approve final limit                                         |
-| Folder prompt context budget ~12,000 tokens                         | `PROVISIONAL`      | Measure actual provider context; approve enforcement                    |
-| Oversized scope explicit structured failure                         | `LOCKED` principle | HTTP 409/code proposed in this PLAN; confirm established error envelope |
-| In-flight deletion: request-start authorization                     | `LOCKED`           | No repeated revalidation or mid-stream revocation guarantee             |
-| Folder Ask browser one-time handoff                                 | `LOCKED`           | Exact implementation mechanism must remain ephemeral/safe               |
-| User-selected folder file subset                                    | Deferred           | Later optional scope narrowing; not in PLAN_01                          |
-| Project schema, Project Ask and recursive references                | Later PLAN         | No speculative implementation here                                      |
-| Broad embedding/provider/reindexing changes                         | Not approved       | Preserve verified baseline                                              |
+| Decision                                                            | State               | PLAN_01 Boundary                                                                |
+| ------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------------------- |
+| Direct-folder, owned `ready` files only                             | `LOCKED`            | No descendants or file selector                                                 |
+| Unified eight-field citation DTO for File/Folder/Project            | `LOCKED`            | File citation public schema deliberately superseded                             |
+| Legacy five-field File Ask DTO and separate multi-file DTO proposal | `SUPERSEDED`        | Historical behavior/earlier proposal only; migrate cohesively                   |
+| Request-local source indexes and `[[cite:N]]` grammar               | `LOCKED`            | Preserve original `chunk_index` separately                                      |
+| File and Folder exact fallback sentences                            | `LOCKED`            | No error-as-fallback                                                            |
+| Server-authorized internal multi-file helper                        | `LOCKED` direction  | Exact implementation type chosen without new architecture                       |
+| Qdrant permitted-ID filtering before ranking                        | `LOCKED`            | Validate payload scope after query                                              |
+| Fixed global top-k strategy                                         | `LOCKED`            | No per-file quotas or proportional k                                            |
+| Folder default `k=12`                                               | Approved            | Fixed global 12; Amendment 02 measured 6/6 cross-file evidence coverage at 12   |
+| Folder eligible file ceiling 100                                    | Approved            | Reject 101 before embedding/query; no truncation                                |
+| Folder prompt context budget 12,000 input tokens                    | Approved 2026-11-29 | Shared File/Folder exact model preflight; observed sample parity; no truncation |
+| Oversized scope explicit structured failure                         | `LOCKED` principle  | HTTP 409/code proposed in this PLAN; confirm established error envelope         |
+| In-flight deletion: request-start authorization                     | `LOCKED`            | No repeated revalidation or mid-stream revocation guarantee                     |
+| Folder Ask browser one-time handoff                                 | `LOCKED`            | Exact implementation mechanism must remain ephemeral/safe                       |
+| User-selected folder file subset                                    | Deferred            | Later optional scope narrowing; not in PLAN_01                                  |
+| Project schema, Project Ask and recursive references                | Later PLAN          | No speculative implementation here                                              |
+| Broad embedding/provider/reindexing changes                         | Not approved        | Preserve verified baseline                                                      |
 
 ### Completion & Handoff
 
-- The PLAN is `BUILDING`: Amendment 01's internal canonical resolver is `VERIFIED` through local, packaged and separately approved real PostgreSQL acceptance with exact cleanup/preservation. The remaining workstreams are `PENDING`; this does not close the PLAN or PHASE.
+- The PLAN is `BUILDING`: Amendments 01–03 verified internal canonical resolution, authorized retrieval/evaluation, shared grounding and unified File Ask citations/client compatibility with applicable local, packaged, real-store/HTTP/browser and exact preservation evidence. Amendment 04 API/File routing and approved 12,000 token policy passed runtime acceptance; the default-bridge preservation exception is accepted; Folder UI/chat and full PLAN closure remain outstanding; this does not close the PLAN or PHASE.
 - After approved Stage 01 work, Codex records results and **STOPS**. Stage 02 requires fresh approval per relevant AMENDMENT.
 - Final PLAN_01 status becomes `VERIFIED` only when all 21 criteria are reconciled with executed acceptance, approved decisions and preserved resources; incomplete gates leave it `IMPLEMENTED` at most once coding is finished.
 - Codex records chronological implementation/failures in CONTEXT and reproducible commands/expected results in MANUAL; neither is prefilled during planning.

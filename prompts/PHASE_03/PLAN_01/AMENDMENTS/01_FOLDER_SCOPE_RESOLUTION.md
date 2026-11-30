@@ -1,7 +1,7 @@
 # Amendment 01 — Canonical Folder Scope Resolution & Authorization
 
-- **Status:** `PENDING` — focused Codex CLI implementation prompt; no code or verification has been executed under this Amendment.
-- **PLAN:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`PENDING`). **PHASE:** `PHASE_03 — Folder & Project RAG` (`PENDING`).
+- **Status:** `VERIFIED` — implementation and separately approved acceptance completed; see [Stage 02 evidence](../PHASE_03_PLAN_01_CONTEXT.md#amendment-01--2026-11-24--stage-02) and [MANUAL](../PHASE_03_PLAN_01_MANUAL.md). PLAN_01 / PHASE_03 remain `BUILDING`.
+- **PLAN:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`BUILDING`). **PHASE:** `PHASE_03 — Folder & Project RAG` (`BUILDING`).
 - **Verified Prerequisites:** PHASE_01 and PHASE_02 are historically `VERIFIED`, including PHASE_02 PLAN_04's final packaged backend, production SPA and two-owner acceptance. Reconfirm the actual local checkout and prerequisite evidence before implementation.
 - **Expected Branch:** `phase-03/plan-01`. This is the intended branch, not an observed local branch. Confirm Phase 2 integration and the approved starting baseline; STOP on a mismatch. No branch creation, switching, merge, staging, commit or push is authorized.
 - **Scope:** One backend-only capability: resolve a real, owner-authorized folder into a bounded, deduplicated snapshot of its immediate owned `ready` file UUIDs and canonical file names. Distinguish unauthorized, empty, oversized and database-failure outcomes. Preserve existing Drive and File Ask behavior.
@@ -12,6 +12,8 @@
 **LOCKED Architecture:** PostgreSQL is the sole canonical identity, ownership, location and readiness authority. Resolve the selected real folder and its direct owned `ready` files in SQL, before any future vector work. Capture an immutable request-local scope; new authorizations exclude committed `deleting` or deleted files, while an already-authorized request may retain its snapshot. No recursive traversal, root Ask, client-supplied file list, Qdrant authorization, or repeated pre-generation readiness gate. The ceiling of 100 eligible files is `PROVISIONAL`; enforce an explicit supplied ceiling without silently truncating, but do not choose a production limit in this Amendment.
 
 **Execution Gate:** Stage 01 implements the narrow internal resolver and executes deterministic local checks, then **STOPS for user review**. Stage 02 is **NOT AUTHORIZED** by this prompt: real PostgreSQL acceptance, packaged runtime execution, Docker operations, persistent fixture creation and cleanup require fresh explicit approval. No provider calls or Qdrant mutations are needed for this Amendment. A local passing suite does not establish `VERIFIED`.
+
+**Checklist reconciliation:** Checked items record acceptance at this Amendment's own completion boundary, not a new execution. Original task instructions and starting-state observations below are retained historically. Later work does not change the original exclusions.
 
 ```text
 CONTEXT
@@ -146,24 +148,24 @@ ACCEPTANCE CRITERIA
 Amendment 01 is VERIFIED only after all applicable Stage 01 checks and freshly authorized Stage 02 real PostgreSQL acceptance pass with preservation evidence. Completed source alone is IMPLEMENTED. PLAN_01 and PHASE_03 remain independently BUILDING until their full scope is delivered and verified.
 
 Authorization and scope:
-- [ ] A01 — Expected branch, current instructions, Phase 2 prerequisites, targeted source/tests and existing user edits reviewed; unsafe mismatches stop work without unauthorized Git or runtime operations.
-- [ ] A02 — One canonical SQL authorization read binds selected Folder UUID and owner, and selects only matching direct ready File UUIDs/names; no unscoped query/postfilter, recursive traversal, root inclusion or N+1 ready lookups.
-- [ ] A03 — Missing and foreign folders produce the same existing FolderNotFoundError; owned empty/non-ready-only folders produce valid empty scopes, never a false 404 or database-error fallback.
-- [ ] A04 — Exact eligible UUID/name membership proven for two owners, direct/root/sibling/descendant/non-ready cases; duplicate names preserve distinct identities, and the independent File.owner_id predicate is tested without violating persistent constraints.
-- [ ] A05 — Returned scope is immutable, deduplicated, detached from the Session and includes only trusted canonical request-time metadata required by the later retrieval consumer.
+- [x] A01 — Expected branch, current instructions, Phase 2 prerequisites, targeted source/tests and existing user edits reviewed; unsafe mismatches stop work without unauthorized Git or runtime operations.
+- [x] A02 — One canonical SQL authorization read binds selected Folder UUID and owner, and selects only matching direct ready File UUIDs/names; no unscoped query/postfilter, recursive traversal, root inclusion or N+1 ready lookups.
+- [x] A03 — Missing and foreign folders produce the same existing FolderNotFoundError; owned empty/non-ready-only folders produce valid empty scopes, never a false 404 or database-error fallback.
+- [x] A04 — Exact eligible UUID/name membership proven for two owners, direct/root/sibling/descendant/non-ready cases; duplicate names preserve distinct identities, and the independent File.owner_id predicate is tested without violating persistent constraints.
+- [x] A05 — Returned scope is immutable, deduplicated, detached from the Session and includes only trusted canonical request-time metadata required by the later retrieval consumer.
 
 Resource, lifecycle and failure behavior:
-- [ ] A06 — Positive explicit ceiling enforced; exactly-at-limit succeeds in full, over-limit fails explicitly, no partial scope; ineligible rows do not count. 100 remains provisional and no production default or unrelated context/token policy is introduced.
-- [ ] A07 — Read-only bounded query and session closure verified; no canonical writes, commits, row locks or external embedding/Qdrant/generation calls. SQLAlchemy failures preserve existing sanitized PostgreSQL errors.
-- [ ] A08 — Already captured scope remains immutable after committed rename/readiness/deleting/removal; fresh resolutions reflect current canonical eligible files. No repeated pre-generation readiness gate or in-flight revocation mechanism added.
-- [ ] A09 — Existing folder listings still include all canonical statuses, normal CRUD and File Ask authorization remain unchanged; 18 public application operations, no new endpoint, no citation/transport/client/schema/dependency/migration changes.
+- [x] A06 — Positive explicit ceiling enforced; exactly-at-limit succeeds in full, over-limit fails explicitly, no partial scope; ineligible rows do not count. 100 remains provisional and no production default or unrelated context/token policy is introduced.
+- [x] A07 — Read-only bounded query and session closure verified; no canonical writes, commits, row locks or external embedding/Qdrant/generation calls. SQLAlchemy failures preserve existing sanitized PostgreSQL errors.
+- [x] A08 — Already captured scope remains immutable after committed rename/readiness/deleting/removal; fresh resolutions reflect current canonical eligible files. No repeated pre-generation readiness gate or in-flight revocation mechanism added.
+- [x] A09 — Existing folder listings still include all canonical statuses, normal CRUD and File Ask authorization remain unchanged; 18 public application operations, no new endpoint, no citation/transport/client/schema/dependency/migration changes.
 
 Evidence and execution gates:
-- [ ] A10 — Actual focused deterministic tests, relevant preserved regressions, source/SQL/diff and new-file checks recorded with precise failures, corrections and blocked commands; mocked/SQLite checks are not real PostgreSQL proof.
-- [ ] A11 — Stage 01 ends at mandatory STOP; no unauthorized Docker, live datastore, model downloads, Qdrant/LLM calls, persistent fixture operations, browser or Git mutations.
-- [ ] A12 — After fresh Stage 02 approval, matching-source execution against real PostgreSQL proves the exact authorization/membership/empty/overflow/lifecycle contract and owner isolation with real constraints and independent committed-session observations.
-- [ ] A13 — Stage 02 fixture ledger, exact approved cleanup and complete pre/post preservation comparisons for touched state/resources recorded; no unrelated resource/data changes, no unapproved destruction, no fabricated pass.
-- [ ] A14 — CONTEXT and MANUAL contain actual execution and reproducibility records; current-state documentation remains truthful; final status correctly separates this Amendment from PLAN_01/PHASE_03. No future Amendment or Project functionality generated.
+- [x] A10 — Actual focused deterministic tests, relevant preserved regressions, source/SQL/diff and new-file checks recorded with precise failures, corrections and blocked commands; mocked/SQLite checks are not real PostgreSQL proof.
+- [x] A11 — Stage 01 ends at mandatory STOP; no unauthorized Docker, live datastore, model downloads, Qdrant/LLM calls, persistent fixture operations, browser or Git mutations.
+- [x] A12 — After fresh Stage 02 approval, matching-source execution against real PostgreSQL proves the exact authorization/membership/empty/overflow/lifecycle contract and owner isolation with real constraints and independent committed-session observations.
+- [x] A13 — Stage 02 fixture ledger, exact approved cleanup and complete pre/post preservation comparisons for touched state/resources recorded; no unrelated resource/data changes, no unapproved destruction, no fabricated pass.
+- [x] A14 — CONTEXT and MANUAL contain actual execution and reproducibility records; current-state documentation remains truthful; final status correctly separates this Amendment from PLAN_01/PHASE_03. No future Amendment or Project functionality generated.
 
 PLAN acceptance evidence allocation (not a closure claim):
 - PLAN_01 AC-01 and AC-02: canonical resource privacy and exact direct scope, at the resolver boundary only. Public HTTP authentication/denial still requires later integration evidence.

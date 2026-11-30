@@ -50,7 +50,7 @@ Deliver secure canonical Drive services and a trusted RAG retrieval/generation p
 - **Canonical Drive — Verified**
   - PostgreSQL users, verifications, sessions, owned folders/files, metadata and `processing`/`ready`/`deleting` states.
   - Transient original upload bytes; Qdrant is a derived vector index.
-- **File Ask — Verified Baseline; Planned Citation Migration**
+- **File Ask — Verified Unified Citations**
   - Preserve `POST /files/{file_id}/ask`, request validation, exact authorized ready-file retrieval, fallback and native SSE.
   - PLAN_01 deliberately supersedes the historical five-field citation DTO and file-local source indexes with one unified eight-field DTO and request-local indexes.
 - **Folder Ask — PHASE_03_PLAN_01**
@@ -104,10 +104,10 @@ Use exactly the root file's four statuses for PHASES, PLANS, AMENDMENTS and capa
 ### Development Destination
 
 - **Active direction:** `PHASE_03`; **first milestone:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`BUILDING`).
-- **Current boundary:** Amendment 01's internal bounded direct-folder resolver and Amendment 02's internal multi-file retrieval/evaluation are `VERIFIED` through applicable local, packaged, separately approved real-store/model/capacity and exact cleanup/preservation evidence; see [CONTEXT](../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md). PLAN_01/PHASE_03 remain `BUILDING`; final numeric policy, public Folder Ask and citation changes remain pending.
+- **Current boundary:** Amendments 01–03 are `VERIFIED` for internal direct-folder resolution, authorized multi-file retrieval/evaluation, immutable source binding and shared grounding, unified eight-field File Ask citations and client compatibility. Local, packaged, separately approved real-store/HTTP/browser and exact preservation evidence is in [CONTEXT](../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md). Generation was deterministic; PLAN_01/PHASE_03 remain `BUILDING`. 12,000 input-token default is approved and runtime checks passed; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. Projects remain PENDING.
 - **PLAN_01 server scope:** owner-checked direct ready-file resolver; bounded internal multi-file retrieval; unified File/Folder citations; `POST /folders/{folder_id}/ask` native SSE.
 - **Future:** `PLAN_02` Project entities/live membership; `PLAN_03` recursive Project RAG; `PLAN_04` browser/PHASE acceptance—all `PENDING`.
-- **Baseline:** PHASE_02 PLANs 01–04 are `VERIFIED`. File Ask remains verified under its historical contract; only its approved citation/index migration and client routing are superseded in PLAN_01.
+- **Baseline:** PHASE_02 PLANs 01–04 are `VERIFIED`. File Ask remains verified with Amendment 03's unified citation/index representation; the historical five-field DTO is superseded. Amendment 04 canonical File chat runtime acceptance passed; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception.
 - **Remote reference:** `phase-02/plan-04` last inspected; inspect actual local Git state before implementation and do not switch branches without approval.
 
 ### Integration Gate
@@ -564,7 +564,7 @@ flowchart LR
 - **PLAN_04 Amendment 02 supersession (`VERIFIED`):** `GET /folders` returns logical-root `FolderListingResponse`; `GET /folders/{folder_id}` returns the owned selected folder and direct children. Both reject every query parameter using `FolderQuery` and shared `ValidationRoute` validation.
 - `GET /files/{file_id}` uses `FileRoute` authentication before UUID parsing, one unlocked SQL SELECT by file ID AND owner, and existing ten-field `FileResponse` for all three statuses. No commit, write, readiness guard, Qdrant or provider access.
 - `GET /drive` and `POST /files/{file_id}/query` are completely unregistered (ordinary framework 404), including OpenAPI. No alias or fallback is allowed; the shared `ValidationRoute` class remains for existing validation callers.
-- The 18 application operations comprise system 2, auth 7, folders 4 and files 5; documentation facilities are excluded. Internal retrieval and public owner/ready-gated Ask/SSE remain intact. Historical PLAN_02 contracts retain their original verification evidence.
+- The 19 application operations comprise system 2, auth 7, folders 5 and files 5; documentation facilities are excluded. Internal retrieval and public owner/ready-gated Ask/SSE remain intact. Historical PLAN_02 contracts retain their original verification evidence.
 - Folders and files are canonical PostgreSQL records owned by one canonical user.
 - Folders are owner-scoped and recursively nestable through a parent-folder relationship.
 - A child folder's parent and a file's optional folder must belong to the same owner; cross-owner placement is invalid.
@@ -658,21 +658,21 @@ If any high-level summary here conflicts with the RAG skill, stop and report the
 
 ### PHASE_03 Planned Scope & Folder Ask API
 
-**Status: `PENDING` — no Folder/Project RAG implementation is claimed.**
+**Public Folder API: `VERIFIED`; runtime checks passed, accepted default-bridge preservation exception. Project Ask: `PENDING`.** Internal scope/retrieval/grounding and unified File citations remain VERIFIED.
 
 - `POST /folders/{folder_id}/ask` is the approved new Folder Ask endpoint. The selected real folder UUID must belong to the authenticated user; missing/foreign folders must share the non-disclosing 404 behavior.
 - Resolve **only** direct `files.folder_id = folder_id`, owner-matching, `status = ready` canonical files. Exclude nested descendants, root, siblings, other users and non-ready files.
-- Pass a **server-resolved** authorized UUID set and canonical request-time source metadata to a reusable internal retrieval operation; never accept arbitrary client-supplied allowed-file lists as authorization. Recommend an immutable request scope; the exact interface belongs to the focused AMENDMENT.
+- Pass a **server-resolved** authorized UUID set and canonical request-time source metadata to a reusable internal retrieval operation; never accept arbitrary client-supplied allowed-file lists as authorization. Reuse the verified immutable `AuthorizedFileScope`/`FileSource` snapshot and `retrieve_scoped` operation.
 - Embed the validated question using existing BGE-M3; apply Qdrant permitted-ID filtering **before ranking**. Validate all returned file IDs and stored payloads against authorized membership.
 - Zero eligible files bypass embedding, Qdrant and Gemini; zero retrieved chunks bypass Gemini. Both use successful fallback with empty citations and `done`. Preserve structured pre-stream HTTP errors and native SSE error/cleanup lifecycle.
 - Use unique request-local numeric source references for **all** Ask scopes; map `[[cite:N]]` to canonical `(file_id, chunk_index)` and trusted metadata. Model text must not author provenance.
 - **Unified Citation DTO (`LOCKED`):** exactly `index`, `file_id`, `file_name`, `chunk_index`, `page`, `heading`, `section`, `excerpt`. Use request-local `index`, canonical PostgreSQL UUID/name snapshot and validated chunk provenance. Preserve nullable metadata and trusted source excerpt as defined in the RAG skill.
-- The five-field File Ask citation DTO and file-local index are historically `VERIFIED` but `SUPERSEDED` for PLAN_01. Coordinate parser/prompt, serialization and client migration; preserve marker grammar and native SSE lifecycle.
+- The five-field File Ask citation DTO and file-local index are historically `VERIFIED` but `SUPERSEDED` for PLAN_01. Amendment 03 verified coordinated parser/prompt, serialization and client migration; preserve marker grammar and native SSE lifecycle.
 - **Fallbacks (`LOCKED`):** File Ask retains `I don't have enough information in this file to answer that.` Folder Ask uses `I don't have enough information in this folder to answer that.` Never convert an authorization, dependency, parser or resource error into fallback.
-- File Ask keeps `top_k=5` and range `1–20`; Folder Ask evaluates fixed global candidate limits k=5, 8, 12, with k=8 still `PROVISIONAL`. Never use file-count-proportional top-k or arbitrary unmeasured thresholds.
-- Bound eligible files, retrieved chunks, context, latency and response size using approved limits; never silently truncate the eligible UUID set. A ceiling of 100 eligible files and ~12,000 assembled prompt tokens are `PROVISIONAL` evaluation candidates, not production limits.
+- File Ask keeps `top_k=5` and range `1–20`; Folder Ask uses approved fixed global k=12 across the complete scope. Never use file-count-proportional top-k or arbitrary unmeasured thresholds.
+- Bound eligible files, retrieved chunks, context, latency and response size using approved limits; never silently truncate the eligible UUID set. The approved Folder ceiling is 100 eligible files; 101 rejects before embedding. The approved default input-token ceiling is 12,000. Count exact final Gemini input/model before SSE for File/Folder; unsupported/failed counts reject safely with GENERATION_FAILED; no unbounded generation.
 - Benchmark scope resolution/filtering at approximately 10/50/100/250 eligible files and compare k=5/8/12 on the same labeled corpus. Record quality, latency and context evidence; approve final limits before shipping. BGE-M3 token counts are not exact Gemini token counts.
-- Oversized scope is an explicit pre-stream structured error, not fallback; HTTP `409` and `FOLDER_SCOPE_LIMIT_EXCEEDED` remain proposed pending confirmation of the established error envelope. Future file-subset selection is deferred.
+- Oversized scope is an explicit pre-stream structured error, not fallback. The internal resolver already uses HTTP-compatible `409` / `FOLDER_SCOPE_LIMIT_EXCEEDED`; public Folder Ask serialization is `VERIFIED`; runtime acceptance passed, with an accepted Amendment 04 default-bridge preservation exception. Future file-subset selection is deferred.
 - **Deletion Consistency (`LOCKED`):** preserve `ready → deleting → Qdrant cleanup → canonical delete`. Authorize once at request start; already-authorized Ask may continue after deletion begins.
 - New File Ask rejects `deleting`/deleted sources; new Folder Ask excludes them, continuing with other eligible files or returning the exact fallback when empty. No mandatory pre-generation revalidation, continuous polling or long-held PostgreSQL locks.
 - Qdrant cleanup racing retrieval may reduce/remove matches; normal empty-result fallback applies, but actual dependency failures stay errors.
@@ -704,6 +704,16 @@ flowchart LR
     classDef caution fill:#38362e,stroke:#f9e2af,stroke-width:1px,color:#cdd6f4;
     classDef denied fill:#39303d,stroke:#f38ba8,stroke-width:1px,color:#cdd6f4;
 ```
+
+---
+
+### Amendment 04 — `VERIFIED`; Stage 02 accepted default-bridge preservation exception
+
+- `POST /folders/{folder_id}/ask` is the fifth folder operation. `AskRoute` authenticates once before parsing/disclosure; `FolderAskRequest` accepts one trimmed nonblank question and forbids extras; `FolderQuery` rejects every query selector.
+- Resolve once with max_files=100; missing/foreign folders share 404; overflow is existing 409. Empty scope bypasses storage/embedding/Qdrant/provider/count; zero hits bypass provider/count. Use `retrieve_scoped(..., 12)` and canonical `bind` before provider creation.
+- File and Folder share the native SSE emitter: answer, trusted eight-field citations, one done; post-commit error has no citations/done. Preserve exact scope fallbacks and request-owned cleanup, including disconnect. File default/range 5/1–20 and exact MatchValue remain unchanged.
+- `GeminiFlashProvider.preflight` counts the exact assembled Unicode input/model before SSE/generation. Default 12,000 is approved and forwarded through Compose/private `.env`; 11,999/12,000/12,001 boundaries passed actual HTTP with deterministic SDK instrumentation. Excess => approved 413 GENERATION_INPUT_LIMIT_EXCEEDED; count failure => sanitized 502. No clipping or heuristic.
+- Cached SDK 3.4.0/configured model live sample counts matched Interactions usage (248/11,578). Runtime checks passed: 241 packaged tests, 169 actual HTTP, 36 production-browser, 12 normal-container checks. Normal accepted image/container retained; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; the literal identity comparison remains FAILED. Folder UI/chat/Projects pending; PLAN/PHASE BUILDING.
 
 ---
 

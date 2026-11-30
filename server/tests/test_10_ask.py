@@ -15,17 +15,19 @@ from app.db.qdrant import store
 from app.core.constants import constants
 
 from app.pipeline.retrieval import retrieve
+from app.pipeline.generation.sources import bind
 from app.pipeline.generation.prompt import FALLBACK
 from app.pipeline.generation.grounded import GroundedStream
 from app.pipeline.generation.gemini import GeminiFlashProvider
 
 from app.models.qdrant.chunk import Chunk
+from app.routers.files import ask, prepare
+
 from app.schemas.generation import AskRequest
+from app.schemas.scope import AuthorizedFileScope, FileSource
 
 from app.errors.api import ApiError
 from app.errors.generation import GenerationError
-
-from app.routers.files import ask, prepare
 
 from app.main import app
 
@@ -72,7 +74,7 @@ class AskTests(TestCase):
         seed(self.database, self.user.id, self.file)
         self.chunks = [source(7), source(2)]
         self.provider = Provider(
-            ["First ", "part[[ci", "te:7]]", "\nSecond[[cite:2]]"],
+            ["First ", "part[[ci", "te:0]]", "\nSecond[[cite:1]]"],
         )
 
         self.search = self.scope.enter_context(
@@ -121,15 +123,16 @@ class AskTests(TestCase):
         self.assertEqual(response.headers["x-accel-buffering"], "no")
         self.search.assert_called_once_with("question", self.file, 5)
         self.factory.assert_called_once_with(
-            self.provider, "question", self.chunks,
+            self.provider, "question", bind(AuthorizedFileScope(
+                (FileSource(self.file, "Synthetic"),)), self.chunks),
         )
 
         expected = [
             dict(
-                index=chunk.chunk_index, page=chunk.page, heading=chunk.heading,
+                index=index, file_id=str(chunk.file_id), file_name="Synthetic", chunk_index=chunk.chunk_index, page=chunk.page, heading=chunk.heading,
                 section=chunk.section, excerpt=chunk.display_text,
             )
-            for chunk in self.chunks
+            for index, chunk in enumerate(self.chunks)
         ]
         self.assertEqual(events(response.iter_lines()), [
             ("answer", {"text": "First "}),
@@ -148,16 +151,17 @@ class AskTests(TestCase):
 
         with (
             patch.dict(
-                os.environ, {"GEMINI_API_KEY": "test-only", "GEMINI_MODEL": "test-only"}),
+                os.environ, {"GEMINI_API_KEY": "test-only", "GEMINI_MODEL": "test-only", "GEMINI_MAX_INPUT_TOKENS": "100"}),
             patch("app.pipeline.generation.gemini.genai.Client") as factory,
         ):
             client = factory.return_value.__enter__.return_value
+            client.models.count_tokens.return_value.total_tokens = 10
             stream = client.interactions.create.return_value
             stream.__enter__.return_value = stream
             stream.__iter__.return_value = iter([
                 start(1, "thought"), delta("PRIVATE_THOUGHT", 1),
                 delta("PRIVATE_UNKNOWN", 9), start(), delta(
-                    "Clean[[cite:7]]"), completed(),
+                    "Clean[[cite:0]]"), completed(),
             ])
 
             response = self.request()
@@ -168,7 +172,7 @@ class AskTests(TestCase):
                              "answer", "citations", "done"])
             self.assertNotIn("PRIVATE", response.text)
             stream.__exit__.assert_called_once()
-            factory.return_value.__exit__.assert_called_once()
+            self.assertEqual(factory.return_value.__exit__.call_count, 2)
             self.closers[0].assert_called_once_with()
 
     def test_validation_matches_query_and_rejects_before_work(self) -> None:
@@ -330,7 +334,8 @@ class AskTests(TestCase):
 
     def test_early_consumer_close_reaches_dependency_owner(self) -> None:
         """Closing a consumer releases resources through the request owner, without final citations."""
-        owner = prepare(self.file, AskRequest(question="question"))
+        owner = prepare(FileSource(self.file, "Synthetic"),
+                        AskRequest(question="question"))
         stream = next(owner)
         consumer = ask(stream)
 
@@ -365,7 +370,7 @@ class AskTests(TestCase):
                 if not received.wait(timeout=5):
                     raise RuntimeError("First event was buffered")
 
-                yield "second[[cite:7]]"
+                yield "second[[cite:0]]"
             finally:
                 self.provider.closed = True
 
@@ -542,7 +547,7 @@ class AskIsolationTests(TestCase):
             ])
             before = client.count(collection, exact=True).count
 
-            provider = Provider(["Supported[[cite:7]]"])
+            provider = Provider(["Supported[[cite:0]]"])
             with (
                 patch("app.routers.files.GeminiFlashProvider",
                       return_value=provider),
@@ -555,14 +560,14 @@ class AskIsolationTests(TestCase):
 
             self.assertEqual(response.status_code, 200)
             self.assertEqual(
-                [chunk.file_id for chunk in factory.call_args.args[2]], [file],
+                [item.citation.file_id for item in factory.call_args.args[2]], [file],
             )
             search.assert_called_once_with("question", file, 5)
             self.assertNotIn("FOREIGN", response.text)
             self.assertNotIn("FOREIGN", str(provider.calls))
             self.assertEqual(events(response.iter_lines())[1], ("citations", {"citations": [
                 dict(
-                    index=7, page=3, heading="Trusted heading",
+                    index=0, file_id=str(file), file_name="Synthetic", chunk_index=7, page=3, heading="Trusted heading",
                     section="Trusted section", excerpt="Raw source body",
                 ),
             ]}))

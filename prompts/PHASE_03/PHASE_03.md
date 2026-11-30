@@ -2,7 +2,7 @@
 
 | Field                    | Current Decision                                                                                                   |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| PHASE Status             | `BUILDING` — Amendment 01 internal resolver `VERIFIED`; remaining PLAN workstreams outstanding                     |
+| PHASE Status             | `BUILDING` — Amendments 01–03 verified internal foundations and unified File Ask citations; product work remains   |
 | Verified Prerequisites   | `PHASE_01 — MVP Core RAG`; `PHASE_02 — Authenticated Personal Drive`                                               |
 | First PLAN               | `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`BUILDING`)                                                          |
 | Later PLANS              | `PLAN_02` Projects Foundation & Membership; `PLAN_03` Project-Scoped RAG; `PLAN_04` Projects UX & PHASE Acceptance |
@@ -12,9 +12,18 @@
 
 - **Authority:** This PHASE specifies the product destination, cross-PLAN boundaries, decisions, dependencies and final acceptance. Each PLAN specifies its own implementation contract.
 - **Scope:** File Ask remains available; single-level Folder Ask and live, reference-based Project Ask are new capabilities.
-- **Evidence:** PHASE_01/02 results are historical. [PLAN_01 CONTEXT](PLAN_01/PHASE_03_PLAN_01_CONTEXT.md) records verified internal resolution/retrieval, local/packaged/real-store acceptance, BGE-M3 semantic/capacity measurements and exact preservation. Public Folder Ask, citation migration, Projects and browser flows remain pending.
-- **Amendment 02:** `VERIFIED` at the internal retrieval/evaluation boundary. Final numeric policy awaits user decision; no public Folder Ask is delivered by this amendment. PLAN_01 / PHASE_03 remain `BUILDING`.
+- **Evidence:** PHASE_01/02 results are historical. [PLAN_01 CONTEXT](PLAN_01/PHASE_03_PLAN_01_CONTEXT.md) records verified internal resolution/retrieval, local/packaged/real-store acceptance, BGE-M3 semantic/capacity measurements and exact preservation. Folder API/File route runtime checks passed; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; Folder UI/chat, Projects and full product acceptance remain outstanding; Amendment 03 verified shared grounding, File Ask citation migration and focused browser compatibility.
+- **Amendment 02:** `VERIFIED` at the internal retrieval/evaluation boundary. Numeric policy was outstanding at that completion; Amendment 04 now has the user-approved 12,000-token default. No public Folder Ask was delivered by Amendment 02. PLAN_01 / PHASE_03 remain `BUILDING`.
+- **Amendment 03:** `VERIFIED`; canonical source binding, request-local grounding, unified eight-field File Ask citations and client compatibility passed applicable local, packaged, real-store/HTTP/browser and preservation acceptance. Generation was deterministic; at that completion public Folder Ask/new routes were pending; Amendment 04 runtime checks passed for the Folder API and File route; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. See [CONTEXT](PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02).
 - **Instructions:** [Root AGENTS](../../AGENTS.md) · [Server AGENTS](../../server/AGENTS.md) · [Client AGENTS](../../client/AGENTS.md) · [RAG SKILL](../../.agents/skills/rag/SKILL.md).
+
+### Amendment 04 — `VERIFIED`, Stage 02 accepted preservation exception (2026-11-29)
+
+- Public `POST /folders/{folder_id}/ask` and sole File browser route `/drive/file/:id/chat` passed packaged, actual HTTP and production-SPA acceptance. Old File route is removed without alias/redirect. Folder composer, `/drive/:id/chat` and Projects remain PENDING; PLAN/PHASE remain BUILDING.
+- Folder global k=12/max 100, strict question-only request, direct owned-ready snapshot, complete MatchAny, trusted eight-field citations and native SSE passed runtime checks. File default 5/range 1–20 and exact-file filter remain.
+- User approved **12,000 input tokens as default**, including private `.env`. Schema, example and Compose agree. Shared exact-string/model preflight rejects excess before SSE/generation with 413 `GENERATION_INPUT_LIMIT_EXCEEDED` / `This question requires more source context than Atlas supports.` Count failure remains sanitized 502; no truncation or heuristic.
+- Cached SDK 3.4.0/configured `gemini-3.8-flash`: six stable counts (248, 4,628, 11,578 twice each); two bounded Interactions calls reported exactly matching input usage on the small/large samples. Sample parity is observed evidence, not a universal future guarantee. No further provider calls were made.
+- Stage 02: 241 packaged backend tests, 431 client tests, 169 instrumented actual HTTP assertions, 36 production-browser assertions and 12 normal-container checks passed. Normal rebuilt server image/container retained; original stopped states restored. PostgreSQL/Qdrant exact cleanup, original images/cache and application resources preserved. **Literal default Docker bridge identity comparison remains FAILED (ID/creation time only), cause unestablished. The exception is accepted under user-delegated judgment and the approved closure plan: Atlas uses its unchanged separate network. A23 is accepted with this exception; Amendment 04 is VERIFIED.** CONTEXT/MANUAL contain exact evidence, qualifiers and failures.
 
 ---
 
@@ -30,9 +39,9 @@
 - **File Ask — `VERIFIED` baseline with approved Phase 3 presentation/citation migration**
   - One owned `ready` file; exact-file retrieval; grounded native POST-SSE.
   - Existing backend endpoint: `POST /files/{file_id}/ask`.
-  - New browser destination: `/drive/file/:id/chat`; retain `/drive/file/:id` through a compatibility redirect.
-  - Adopt the unified citation DTO during PLAN_01 through an **intentional, approved public-schema supersession**, not a claim of existing behavior.
-- **Folder Ask — `PENDING`, PLAN_01**
+  - New browser destination: `/drive/file/:id/chat`; remove `/drive/file/:id` without redirect/alias; use ordinary not-found handling.
+  - Amendment 03 verified the unified citation DTO through an intentional, approved public-schema supersession; File chat routing is `VERIFIED` under Amendment 04; runtime acceptance passed, with an accepted default-bridge preservation exception.
+- **Folder Ask — `BUILDING`, PLAN_01 (API VERIFIED with accepted preservation exception; browser UI pending)**
   - Search **only immediate** owned `ready` files within the selected canonical folder.
   - Provide an Ask composer at the bottom of `/drive/:id`; submit to `/drive/:id/chat` to show the question and stream the answer.
   - Expose `POST /folders/{folder_id}/ask`; no folder-depth controls or descendant search.
@@ -48,16 +57,17 @@
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1e2e', 'primaryColor': '#45475a', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#89b4fa', 'lineColor': '#a6adc8', 'secondaryColor': '#313244', 'tertiaryColor': '#181825', 'fontFamily': 'Inter, sans-serif'}}}%%
 flowchart TD
     Drive["Verified Owner-Scoped Drive"] --> File["File Ask — VERIFIED"]
-    Drive --> Folder["Folder Ask — PENDING"]
+    Drive --> Folder["Folder Ask — BUILDING; UI pending"]
     Drive --> Projects["Project UUID References — PENDING"]
     Projects --> ProjectAsk["Project Ask — PENDING"]
     File --> Exact["Verified Exact-File RAG"]
-    Folder --> Scoped["Authorized Multi-File RAG — PENDING"]
+    Folder --> Scoped["Internal Multi-File RAG — VERIFIED"]
     ProjectAsk --> Scoped
     Exact --> SSE["Grounded Native SSE + Citations"]
     Scoped --> SSE
     class Drive,File,Exact verified;
-    class Folder,Projects,ProjectAsk,Scoped planned;
+    class Folder,Projects,ProjectAsk planned;
+    class Scoped verified;
     class SSE service;
     classDef client fill:#2b3046,stroke:#89b4fa,stroke-width:1px,color:#cdd6f4;
     classDef service fill:#2c3642,stroke:#94e2d5,stroke-width:1px,color:#cdd6f4;
@@ -183,7 +193,7 @@ flowchart TD
     classDef denied fill:#39303d,stroke:#f38ba8,stroke-width:1px,color:#cdd6f4;
 ```
 
-**Diagram status:** Scope-set resolution, multi-file permitted-ID filtering and unified attribution are planned; the verified File Ask path still uses one UUID and exact matching.
+**Diagram status:** Internal direct-folder resolution, multi-file permitted-ID filtering and shared grounding/unified attribution are `VERIFIED`; Folder API runtime checks passed; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; Project integration remains PENDING. File Ask retains one authorized UUID and exact matching.
 
 ### Non-Negotiable Trust Ordering
 
@@ -209,7 +219,7 @@ flowchart TD
 - **Gate:** The referenced file must belong to the authenticated user and be `ready` when the request is authorized.
 - **Retrieval:** Existing single-file dense Qdrant filter and default `top_k=5`; existing request validation and native SSE lifecycle remain the baseline.
 - **Fallback:** Preserve exactly `I don't have enough information in this file to answer that.`
-- **Browser:** `/drive/file/:id/chat`; redirect existing `/drive/file/:id` route without breaking direct links, reload or history behavior.
+- **Browser:** `/drive/file/:id/chat`; remove existing `/drive/file/:id` without redirect/alias; preserve reload/history on the new route and use ordinary not-found for old links.
 - **Approved supersession:** Migrate File Ask to the unified eight-field citation representation and request-local source indexes. This **changes** the existing public citation shape and requires explicit client/server/test updates and fresh acceptance. Do not claim the prior five-field DTO is the final Phase 3 contract.
 
 ### Folder Ask — PLAN_01
@@ -230,7 +240,6 @@ flowchart TD
 | `/drive/:id`           | Existing folder listing, management and direct-child navigation; Ask input at bottom    |
 | `/drive/:id/chat`      | Show submitted question immediately, then streamed answer and file-attributed citations |
 | `/drive/file/:id/chat` | File-scoped chat-style view, with existing file metadata and readiness behavior         |
-| `/drive/file/:id`      | Compatibility redirect to file chat; preserve bookmarks and direct navigation           |
 
 - Folder submission transfers its question **once** into the destination chat page; the destination owns POST-SSE initiation.
 - Refresh, history navigation and direct chat URL loads MUST NOT automatically replay prior submissions.
@@ -307,17 +316,17 @@ _Illustrative synthetic values only; not a claim of existing API output._
 | File Ask validation                   | Preserve inherited request bounds                                      | `1–20` (`LOCKED`)                                           |
 | Folder ranking                        | Fixed **global** top-k across eligible files, not per file             | `LOCKED` strategy                                           |
 | Folder top-k candidates               | Benchmark same corpus/questions                                        | `k=5`, `8`, `12`                                            |
-| Folder preferred initial candidate    | Hypothesis, not verified optimum                                       | `k=8` (`PROVISIONAL`)                                       |
-| Eligible ready files                  | Complete server-authorized set; reject oversized scope                 | `100` candidate (`PROVISIONAL`)                             |
-| Generation context                    | Measure assembled provider context; bound independently of chunk count | Approximately `12,000` tokens (`PROVISIONAL`)               |
+| Folder approved default               | Fixed global limit over full authorized set                            | `k=12`, approved 2026-11-28                                 |
+| Eligible ready files                  | Complete server-authorized set; reject oversized scope                 | `100`, approved 2026-11-28; 101 rejects before embedding    |
+| Generation context                    | Measure assembled provider context; bound independently of chunk count | Approved default `12,000` exact Gemini input tokens         |
 | Scope-limit failure                   | Explicit, privacy-safe structured response before SSE                  | Exact numeric limit and error contract finalized in PLAN_01 |
 | Adaptive/diversified/hybrid retrieval | Requires demonstrated need and approval                                | Deferred                                                    |
 
 - Do **not** make k proportional to eligible-file count, force every file to contribute, or impose an arbitrary cosine cutoff.
 - Compare Recall@k, necessary-file coverage for cross-document questions, grounded answer/citation accuracy, latency and provider-context budget.
-- The chunk `token_count` under the BGE-M3 tokenizer is **not** guaranteed to equal Gemini prompt tokens; measure or conservatively estimate the assembled generation context.
+- The chunk `token_count` under the BGE-M3 tokenizer is **not** guaranteed to equal Gemini prompt tokens; use the exact final-model-input preflight; no heuristic counts are accepted. Stage 02 observed exact configured-model count/Interactions usage equality on two samples; future revisions require revalidation.
 - Never silently truncate an oversized file scope. A bounded chunk selection is normal retrieval; a partial, unannounced **eligible file set** is not.
-- Final numeric thresholds require measured evidence and explicit PLAN/Amendment approval. The Phase does not claim that 100 files, 12,000 tokens or k=8 have passed benchmarks.
+- Folder k=12/max 100 and the 12,000 input-token default are approved. Stage 02 recorded exact count/Interactions usage equality on two configured-model samples; this is bounded compatibility evidence, not a universal capacity/quality guarantee.
 
 ---
 
@@ -381,7 +390,7 @@ Projects
 
 - Deliver the first fully usable multi-file capability, from direct-folder PostgreSQL scope resolution to grounded answers in the production browser.
 - Extend Qdrant retrieval for server-approved file UUID sets; unify File/Folder/Project citation representation **without changing existing File Ask ownership, fallback or SSE behavior**.
-- Expose `POST /folders/{folder_id}/ask`; build `/drive/:id` Ask composer and `/drive/:id/chat`, and migrate File Ask to `/drive/file/:id/chat` with a compatibility redirect.
+- Expose `POST /folders/{folder_id}/ask`; build `/drive/:id` Ask composer and `/drive/:id/chat`, and migrate File Ask to `/drive/file/:id/chat` with removal of the old route and no redirect.
 - Verify empty/non-ready folders, two-owner isolation, same-index cross-file citations, deletion races, limits, streaming/cancellation and full File Ask regressions.
 - Evaluate `k=5/8/12` and scope/context budgets; lock production numerical choices only after recorded evidence.
 
@@ -461,7 +470,7 @@ flowchart TD
 6. Explicit decisions and history, then clearly marked inference.
 
 - Apply [root](../../AGENTS.md), [server](../../server/AGENTS.md), [client](../../client/AGENTS.md) and [RAG skill](../../.agents/skills/rag/SKILL.md) by task boundary.
-- The four prepared instruction files predate the **later approved unified Citation DTO and request-start deletion policy**. Those specific inconsistencies require a separately authorized documentation alignment before implementing affected workstreams. Do **not** interpret an older five-field citation lock or pre-generation revalidation proposal as the newly approved Phase 3 destination; equally, do not claim the new code already exists.
+- Current root/server/client instructions and the RAG skill reflect the approved unified Citation DTO and request-start deletion contracts, including verified Amendments 01–03. The earlier five-field citation lock and pre-generation revalidation proposal are superseded; Folder API runtime checks passed; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; Project integration remains PENDING.
 - Current source and executed acceptance remain the authority for **what exists**; explicit approved supersessions govern **what is planned**. Stop and report unresolved contradictions before implementation.
 
 ### Two-Stage Verification & Human Approval
@@ -539,7 +548,7 @@ flowchart TD
 | **Citation & Generation**    | Cross-file duplicate `chunk_index`, exact file attribution, fake markers, scope fallbacks, native SSE ordering/cancellation and terminal-error safety      |
 | **Project Integrity**        | Owner-consistent membership, repeated references, concurrent deletion, project/source removal semantics and foreign-UUID rejection                         |
 | **Live Project Scope**       | Recursive descendants, new ready files, no stale/deleted/non-ready members, overlap deduplication and bounded traversal                                    |
-| **Client Routes**            | File route redirect, Folder Ask-to-chat handoff, no question replay, production SPA deep links, authenticated streaming and source display                 |
+| **Client Routes**            | File route removal/not-found, Folder Ask-to-chat handoff, no question replay, production SPA deep links, authenticated streaming and source display        |
 | **Auth & Session Isolation** | Two-owner real PostgreSQL/Qdrant/HTTP/browser denial and stale-response isolation                                                                          |
 | **Retrieval Quality**        | Labeled corpus, 5/8/12 comparison, Recall@k, necessary-file coverage, citation accuracy, latency/context/cost measurements                                 |
 | **Runtime & Preservation**   | Packaged server, production SPA, real-store fixtures, exact cleanup, preserved unrelated state and recorded exceptions                                     |
@@ -559,7 +568,7 @@ flowchart TD
 ### Scope & Product Acceptance
 
 1. **AC-01 — File Continuity:** Authenticated File Ask remains functional with exact-file ownership/readiness filtering, grounded SSE and the approved unified citation response.
-2. **AC-02 — File Chat Route:** `/drive/file/:id/chat` opens correctly; existing `/drive/file/:id` URLs redirect; reload/history and File Ask regressions pass.
+2. **AC-02 — File Chat Route:** `/drive/file/:id/chat` opens correctly; old `/drive/file/:id` is unregistered and uses ordinary not-found handling, without redirect/alias; reload/history and File Ask regressions pass.
 3. **AC-03 — Folder Eligibility:** Folder Ask searches all and only directly contained, owned, `ready` files; excludes root/descendants/siblings/foreign/non-ready files.
 4. **AC-04 — Folder Workflow:** Ask at `/drive/:id` transfers a submitted question once to `/drive/:id/chat`; answer streams; direct URL/reload does not replay automatically.
 5. **AC-05 — Folder API & Fallback:** `POST /folders/{folder_id}/ask` enforces ownership and validation; empty/no-match scope returns exact folder fallback with empty citations; failures stay distinguishable.

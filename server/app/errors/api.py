@@ -35,7 +35,8 @@ PostgresErrorCode = Literal[
     "POSTGRES_CONNECTION_FAILED",
 ]
 GenerationErrorCode = Literal[
-    "GENERATION_FAILED"
+    "GENERATION_FAILED",
+    "GENERATION_INPUT_LIMIT_EXCEEDED",
 ]
 FolderErrorCode = Literal[
     "FOLDER_NOT_FOUND",
@@ -69,6 +70,7 @@ STATUS_BY_CODE: dict[ErrorCode, int] = {
     "POSTGRES_OPERATION_FAILED": 500,
     "POSTGRES_CONNECTION_FAILED": 503,
     "FOLDER_SCOPE_LIMIT_EXCEEDED": 409,
+    "GENERATION_INPUT_LIMIT_EXCEEDED": 413,
 }
 
 

@@ -9,7 +9,9 @@ from google.genai.interactions import Interaction
 from app.core.logging import get_logger
 from app.core.constants import constants
 
-from app.errors.generation import GenerationError
+from app.pipeline.generation.input import assemble
+
+from app.errors.generation import GenerationError, GenerationInputLimitError
 
 logger = get_logger(__name__)
 
@@ -20,6 +22,50 @@ class GeminiFlashProvider:
     def __init__(self) -> None:
         """Require validated generation configuration without opening a connection."""
         self.config = constants.gemini
+        self._prepared: tuple[str, str] | None = None
+
+    def preflight(self, prompt: str, context_chunks: list[str]) -> None:
+        """Count exact input before SSE; missing policy or unsupported counts fail closed.
+
+        CountTokens accepts this plain-text input in the installed SDK. Equality
+        with Interactions provider usage remains a separately approved live check.
+        """
+        self._prepared = None
+        limit = self.config.GEMINI_MAX_INPUT_TOKENS
+        if type(limit) is not int or limit <= 0:
+            raise GenerationError()
+
+        text = assemble(prompt, context_chunks)
+        model = self.config.GEMINI_MODEL
+        started = perf_counter()
+        retry = types.HttpRetryOptions(attempts=0)
+        logging.getLogger("google.genai").setLevel(logging.WARNING)
+        try:
+            with genai.Client(
+                api_key=self.config.GEMINI_API_KEY.get_secret_value(),
+                vertexai=False,
+                http_options=types.HttpOptions(retry_options=retry),
+            ) as client:
+                retry.attempts = 0
+                response = client.models.count_tokens(
+                    model=model, contents=text)
+                count = response.total_tokens
+
+            if type(count) is not int or count < 0:
+                raise GenerationError()
+
+            logger.info(
+                "Generation preflight model=%s input_tokens=%d limit=%d elapsed=%.3fs",
+                model, count, limit, perf_counter() - started,
+            )
+            if count > limit:
+                raise GenerationInputLimitError()
+
+            self._prepared = (model, text)
+        except GenerationInputLimitError:
+            raise
+        except Exception:
+            raise GenerationError() from None
 
     def stream_generate(self, prompt: str, context_chunks: list[str]) -> Iterator[str]:
         """Join context then prompt, yield answer deltas, and require successful completion.
@@ -32,6 +78,11 @@ class GeminiFlashProvider:
         if not prompt.strip():
             raise ValueError("Generation prompt must be nonblank")
 
+        text = assemble(prompt, context_chunks)
+        if self._prepared != (self.config.GEMINI_MODEL, text):
+            raise GenerationError()
+
+        self._prepared = None
         started = perf_counter()
         count = size = 0
         answered = completed = False
@@ -51,7 +102,7 @@ class GeminiFlashProvider:
 
                 response = client.interactions.create(
                     model=self.config.GEMINI_MODEL,
-                    input="\n\n".join([*context_chunks, prompt]),
+                    input=text,
                     stream=True,
                     store=False,
                     generation_config={

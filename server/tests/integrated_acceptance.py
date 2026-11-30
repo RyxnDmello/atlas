@@ -339,10 +339,17 @@ def acceptance(database: Database, clients: tuple[Http, Http], storage: Storage,
                 results = query(database, storage,
                                 users[owner].id, identifier, f"Owner {owner}")
                 if generation:
-                    citation = results[0].chunk_index
+                    citation = 0
+                    original_index = results[0].chunk_index
+                    snapshot = dict(zip(File.__table__.columns.keys(),
+                                        canonical(database, identifier), strict=True))
 
                     class Provider:
                         """No external provider access; actual grounding/citation/SSE layers remain intact."""
+
+                        def preflight(self, prompt, chunks):
+                            """Mock counting for deterministic acceptance; no provider parity claim."""
+                            pass
 
                         def stream_generate(self, prompt, chunks):
                             released(database)
@@ -362,9 +369,10 @@ def acceptance(database: Database, clients: tuple[Http, Http], storage: Storage,
                     stored, _ = storage.client.scroll(
                         storage.collection, scroll_filter=scope(identifier), limit=100)
                     payload = next(
-                        point.payload for point in stored if point.payload and point.payload["chunk_index"] == citation)
+                        point.payload for point in stored if point.payload and point.payload["chunk_index"] == original_index)
                     assert payload is not None
-                    assert wire[1][1]["citations"] == [{"index": citation, "page": payload["page"],
+                    assert wire[1][1]["citations"] == [{"index": citation, "file_id": str(identifier), "file_name": snapshot["name"],
+                                                        "chunk_index": original_index, "page": payload["page"],
                                                         "heading": payload["heading"], "section": payload["section"], "excerpt": payload["display_text"]}]
                     assert wire[-1] == ("done", {"status": "completed"})
         assert vectors(storage) == preserved and canonical(

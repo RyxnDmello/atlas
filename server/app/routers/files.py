@@ -11,19 +11,20 @@ from app.core.logging import get_logger
 from app.pipeline.upload import upload
 from app.pipeline.retrieval import retrieve
 from app.pipeline.auth.current import current
-from app.pipeline.generation.prompt import FALLBACK
-from app.pipeline.files import delete, read, ready, update
+from app.pipeline.generation.sources import bind
+from app.pipeline.generation.prompt import AskScope
 from app.pipeline.generation.grounded import GroundedStream
 from app.pipeline.generation.gemini import GeminiFlashProvider
+from app.pipeline.files import delete, read, ready_source, update
 
 from app.schemas.generation import AskRequest
 from app.schemas.files.upload import FileUpload
 from app.schemas.files.metadata import FilePatch
 from app.schemas.files.response import FileResponse
+from app.schemas.scope import AuthorizedFileScope, FileSource
 
-from app.models.postgres import User
-
-from app.routers.validation import ValidationRoute
+from app.routers.ask import emit
+from app.routers.validation import AskRoute, ValidationRoute
 
 from app.errors.api import ApiError
 from app.errors.generation import GenerationError
@@ -95,14 +96,15 @@ def removal(request: Request, file_id: UUID) -> Response:
     return Response(status_code=204)
 
 
-def authorized(file_id: UUID, user: Annotated[User, Depends(current)]) -> UUID:
-    """Resolve an owned ready UUID before retrieval or request-scoped SSE preparation."""
-    return ready(user.id, file_id)
+def authorized(file_id: UUID, request: Request) -> FileSource:
+    """Capture owned ready UUID/name metadata before retrieval and release the SQL read."""
+    return ready_source(request.state.ask_user.id, file_id)
 
 
-def prepare(file: Annotated[UUID, Depends(authorized)], request: AskRequest) -> Generator[GroundedStream | None, None, None]:
+def prepare(file: Annotated[FileSource, Depends(authorized)], request: AskRequest) -> Generator[GroundedStream | None, None, None]:
     """Retrieve before commitment and own grounded cleanup for the entire request."""
-    chunks = retrieve(request.question, file, request.top_k)
+    chunks = retrieve(request.question, file.file_id, request.top_k)
+    sources = bind(AuthorizedFileScope(files=(file,)), chunks)
 
     if not chunks:
         yield None
@@ -110,13 +112,13 @@ def prepare(file: Annotated[UUID, Depends(authorized)], request: AskRequest) -> 
         return
 
     try:
-        stream = GroundedStream(
-            GeminiFlashProvider(), request.question, chunks,
-        )
+        provider = GeminiFlashProvider()
+        stream = GroundedStream(provider, request.question, sources)
     except ValueError:
         raise GenerationError() from None
 
     try:
+        provider.preflight(stream.prompt, list(stream.contexts))
         yield stream
     finally:
         stream.close()
@@ -126,39 +128,7 @@ def ask(
     stream: Annotated[GroundedStream | None, Depends(prepare, scope="request")],
 ) -> Generator[ServerSentEvent, None, None]:
     """Stream provisional clean deltas, then trusted citations and one success terminal."""
-    try:
-        if stream is None:
-            yield ServerSentEvent(event="answer", data={"text": FALLBACK})
-            citations = []
-        else:
-            for delta in stream:
-                if delta:
-                    yield ServerSentEvent(event="answer", data={"text": delta})
-
-            citations = stream.citations
-    except GenerationError:
-        logger.warning("Ask stream category=generation_failed")
-
-        yield ServerSentEvent(
-            event="error",
-            data={"error": "Generation failed.", "code": "GENERATION_FAILED"},
-        )
-
-        return
-    except Exception as error:
-        logger.error(
-            "Ask stream category=unexpected type=%s", type(error).__name__,
-        )
-
-        yield ServerSentEvent(
-            event="error",
-            data={"error": "Generation failed.", "code": "GENERATION_FAILED"},
-        )
-
-        return
-
-    yield ServerSentEvent(event="citations", data={"citations": citations})
-    yield ServerSentEvent(event="done", data={"status": "completed"})
+    yield from emit(stream, AskScope.FILE, logger)
 
 
 router.add_api_route(
@@ -179,4 +149,5 @@ router.add_api_route(
 )
 router.add_api_route(
     "/{file_id}/ask", ask, methods=["POST"], response_class=EventSourceResponse,
+    route_class_override=AskRoute,
 )

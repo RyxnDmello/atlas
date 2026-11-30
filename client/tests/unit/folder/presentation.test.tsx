@@ -129,7 +129,7 @@ test("root renders folders before managed files, UUID links, duplicates and reta
   );
   expect(html).toContain("New Folder");
   expect(html).not.toContain("Edit Folder");
-  expect(html).toContain(`href="/drive/file/${file.id}"`);
+  expect(html).toContain(`href="/drive/file/${file.id}/chat"`);
   expect(html).toContain("Upload File");
   expect(html).toContain("Edit File");
   expect(html).toContain("Delete File");
@@ -182,7 +182,7 @@ test.each(["ready", "processing", "deleting"] as const)(
     expect(html.includes("Edit File")).toBe(status === "ready");
     expect(html.includes("Delete File")).toBe(status === "ready");
     expect(html.includes("Retry delete")).toBe(status === "deleting");
-    expect(html).toContain(`href="/drive/file/${file.id}"`);
+    expect(html).toContain(`href="/drive/file/${file.id}/chat"`);
     expect(html).not.toContain("Ask");
     expect(requests).toHaveLength(0);
   },

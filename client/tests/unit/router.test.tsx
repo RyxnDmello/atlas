@@ -25,7 +25,7 @@ const user = {
   email: "canonical@example.test",
 };
 const folderPath = "/drive/00000000-0000-4000-8000-000000000005";
-const filePath = "/drive/file/00000000-0000-4000-8000-000000000005";
+const filePath = "/drive/file/00000000-0000-4000-8000-000000000005/chat";
 const paths = [
   "/",
   "/login",
@@ -128,6 +128,8 @@ test.each([
   "/drive/invalid",
   "/drive/file",
   "/drive/file/invalid",
+  "/drive/file/invalid/chat",
+  filePath.replace("/chat", ""),
 ])(
   "%s has a neutral not-found result without protected content",
   async (path) => {
@@ -152,7 +154,7 @@ test("the generated route tree registers the seven approved routes including fil
     "/",
     "/drive",
     "/drive/$id",
-    "/drive/file/$id",
+    "/drive/file/$id/chat",
     "/login",
     "/register",
     "/verify",
@@ -170,7 +172,7 @@ test("the drive parent owns only an Outlet and three independent child pages", (
     Object.values(parent.children ?? {})
       .map((route) => route.id)
       .sort(),
-  ).toEqual(["/drive/", "/drive/$id", "/drive/file/$id"]);
+  ).toEqual(["/drive/", "/drive/$id", "/drive/file/$id/chat"]);
 
   const target = router.buildLocation({
     to: "/drive",
@@ -184,8 +186,8 @@ test.each([
   ["/drive/", "/drive/"],
   [folderPath, "/drive/$id"],
   [`${folderPath}/`, "/drive/$id"],
-  [filePath, "/drive/file/$id"],
-  [`${filePath}/`, "/drive/file/$id"],
+  [filePath, "/drive/file/$id/chat"],
+  [`${filePath}/`, "/drive/file/$id/chat"],
 ] as const)("%s matches exactly its nested page %s", (path, leaf) => {
   const router = createTestRouter(path);
   const matches = router.matchRoutes(path);
@@ -210,7 +212,7 @@ test("the route directory contains no old flat or unintended route definitions",
   expect(files).toEqual([
     "__root.tsx",
     "drive/$id.tsx",
-    "drive/file/$id.tsx",
+    "drive/file/$id/chat/route.tsx",
     "drive/index.tsx",
     "drive/route.tsx",
     "index.tsx",
@@ -219,4 +221,32 @@ test("the route directory contains no old flat or unintended route definitions",
     "verify.tsx",
   ]);
   expect(existsSync(new URL("drive.tsx", directory))).toBe(false);
+});
+
+test("memory history preserves canonical file chat and folder destinations without replay", () => {
+  const history = createMemoryHistory({
+    initialEntries: [folderPath, filePath],
+    initialIndex: 1,
+  });
+  const router = createTestRouter(filePath);
+  const leaf = () =>
+    router.matchRoutes(history.location.pathname).at(-1)?.routeId;
+
+  expect(leaf()).toBe("/drive/file/$id/chat");
+
+  history.back();
+
+  expect(history.location.pathname).toBe(folderPath);
+  expect(leaf()).toBe("/drive/$id");
+
+  history.forward();
+
+  expect(history.location.pathname).toBe(filePath);
+  expect(leaf()).toBe("/drive/file/$id/chat");
+  expect(
+    router.routesById["/drive/file/$id/chat"].options.loader,
+  ).toBeUndefined();
+  expect(
+    router.routesById["/drive/file/$id/chat"].options.beforeLoad,
+  ).toBeUndefined();
 });

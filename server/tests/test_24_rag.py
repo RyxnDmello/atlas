@@ -103,7 +103,7 @@ class RagAuthorizationTests(unittest.TestCase):
             clock.now.return_value = datetime.now(
                 timezone.utc) - timedelta(days=1)
             expired = Access().issue(self.user.id)
-        with patch("app.routers.files.ready") as guard, patch("app.routers.files.retrieve") as search:
+        with patch("app.routers.files.ready_source") as guard, patch("app.routers.files.retrieve") as search:
             for route in ("ask",):
                 for headers in ({}, {"Authorization": "Bearer invalid"}, {"Authorization": "Bearer " + expired}):
                     response = self.request(route, self.empty, headers)
@@ -162,7 +162,7 @@ class RagAuthorizationTests(unittest.TestCase):
             with patch.object(self.provider, "embed", side_effect=encode), patch.object(
                     provider, "stream_generate", side_effect=generate), patch(
                     "app.routers.files.GeminiFlashProvider", return_value=provider), patch(
-                    "app.routers.files.ready", wraps=files.ready) as guard:
+                    "app.routers.files.ready_source", wraps=files.ready_source) as guard:
                 results = retrieved(
                     self.database, self.services, owner, identifier)
                 self.assertEqual(len(results), 1)
@@ -216,7 +216,7 @@ class RagAuthorizationTests(unittest.TestCase):
                 files.ready(self.user.id, self.empty)
 
     def test_pg_failure_is_json_before_sse_and_never_starts_rag(self):
-        with patch("app.routers.files.ready", side_effect=PostgresOperationError()), patch(
+        with patch("app.routers.files.ready_source", side_effect=PostgresOperationError()), patch(
                 "app.routers.files.retrieve") as search, patch("app.routers.files.GroundedStream") as stream:
             for route in ("ask",):
                 response = self.request(route, self.empty)
