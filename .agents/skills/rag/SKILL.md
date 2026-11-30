@@ -13,12 +13,18 @@ Detailed RAG pipeline contract for Atlas. Inherit these instructions in order:
 4. Current approved **PLAN/AMENDMENT** and targeted source/tests; read [Client AGENTS](../../../client/AGENTS.md) for cross-boundary work.
 
 - **VERIFIED:** PHASE_01/02 single-file ingestion, retrieval, generation and native SSE.
-- **BUILDING:** PHASE_03_PLAN_01; Amendments 01–03 are `VERIFIED` for internal folder resolution, authorized multi-file retrieval/evaluation, canonical immutable source binding/shared grounding, unified File Ask citations and client compatibility. Applicable local, packaged, real-store/HTTP/browser and exact preservation evidence is in [CONTEXT](../../../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md). Earlier generation acceptance was deterministic. Amendment 04 Folder API/File route runtime checks passed and 12,000 input-token default is approved; two bounded live samples matched count/Interactions usage. Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; Folder UI/Project RAG remain pending.
+- **VERIFIED:** PHASE_03_PLAN_01 and Amendments 01–05, with accurately attributed prior internal semantic/capacity evidence and the historical Amendment 04 default-bridge exception. Amendment 05 independently passed fresh packaged, real-store, native HTTP, live-provider/production-browser, StrictMode and exact preservation acceptance. PHASE_03 remains BUILDING; Project RAG remains PENDING. Details and limitations: [CONTEXT](../../../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md).
 - Statuses: `PENDING`, `BUILDING`, `IMPLEMENTED`, `VERIFIED`. Decisions: `LOCKED`, `PROVISIONAL`, `OPEN`, `SUPERSEDED`.
 - Follow approved contracts; do not infer implementation authorization from this document.
 - Canonical ownership, hierarchy, readiness and Project membership belong to PostgreSQL/server code, **not** this skill or Qdrant.
 
 ---
+
+### Amendment 05 Client Consumption Boundary
+
+- Folder composer/chat is VERIFIED using the same authenticated File/Folder native POST-SSE transport, incremental parser and eight-field citation validation. Client presentation does not alter retrieval, provenance, authorization or provider contracts.
+- Memory-only consume-once handoff and visit/session-owned exchanges must retire on navigation/auth boundaries; citations remain unpublished until valid citations plus one completed done sequence. Each explicit question is independent, without model conversation memory.
+- Amendment 05 and PLAN_01 are VERIFIED after explicitly approved Stage 02. Exactly eight Gemini counts and six generations (four completed, two canceled) were executed; that allowance is exhausted and grants no future calls. Prior BGE-M3 semantic/capacity evidence stays historical. Real-store ASGI and browser-injected provider evidence is labeled separately from normal native HTTP/live-provider acceptance; exact preservation passed.
 
 ## 1. Contract Map & Pipeline Boundaries
 
@@ -49,7 +55,7 @@ flowchart TD
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1e2e', 'primaryColor': '#45475a', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#89b4fa', 'lineColor': '#a6adc8', 'secondaryColor': '#313244', 'tertiaryColor': '#181825', 'fontFamily': 'Inter, sans-serif'}}}%%
 flowchart TD
     File["File Ask — VERIFIED"] --> Exact["PostgreSQL owner/ready → exact file filter"]
-    Folder["Folder Ask API — BUILDING; UI pending"] --> Scope["PostgreSQL eligible file UUID set"]
+    Folder["Folder Ask API and UI — VERIFIED"] --> Scope["PostgreSQL eligible file UUID set"]
     Project["Project Ask — PENDING"] --> Scope
     Scope --> Multi["Qdrant permitted-ID filter"]
     Exact --> Validate["Validate retrieved provenance"]
@@ -58,7 +64,8 @@ flowchart TD
     Ground --> Parse["Citation marker parsing"]
     Parse --> SSE["Native SSE + trusted citations"]
     class File,Exact verified;
-    class Folder,Project planned;
+    class Folder verified;
+    class Project planned;
     class Scope,Multi verified;
     class Validate,Ground,Parse,SSE service;
     classDef client fill:#2b3046,stroke:#89b4fa,stroke-width:1px,color:#cdd6f4;
@@ -851,7 +858,7 @@ Do not invent a justification. Resolve it explicitly when needed.
 - Stage 01 implements only an approved AMENDMENT, runs relevant local/deterministic checks, records results and **STOPS for human review**.
 - Stage 02 requires new explicit approval before Docker, real PostgreSQL/Qdrant, browser/provider execution, paid calls or persistent state mutation.
 
-### PLAN_01 RAG Acceptance Matrix — Partial `VERIFIED`; PLAN `BUILDING`
+### PLAN_01 RAG Acceptance Matrix — `VERIFIED`; PHASE_03 `BUILDING`
 
 | Boundary                      | Required Test Evidence                                                                                                                         |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |

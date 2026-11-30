@@ -511,3 +511,120 @@ Final closure audit executed: client `bun run format:check` and root `git -c cor
 User explicitly requested that all Amendment04 checklist items be checked and approved the focused plan with “Implement the plan.” Updated the Amendment document's status to VERIFIED with its documented default-bridge preservation exception, linked final verification evidence, and marked A01–A25 checked. A23 explicitly retains the accepted ID/creation-time exception, literal FAILED comparison and unestablished cause. All24 other gates retain their recorded PASS disposition. This independently authorized prompt revision supersedes prior instructions to preserve the amendment's status/checklist unchanged; historical execution entries remain untouched. Original planning-time instructions otherwise remain intact, with a note distinguishing them from final approved policy/evidence.
 
 Documentation-only validation: exactly25 checked criteria, zero unchecked criteria and unchanged A01–A25 identifiers confirmed; UTF-8/LF/final-newline checks and root git diff --check passed. Only the Amendment, CONTEXT and MANUAL were edited for this revision. No new application tests, provider/runtime/Docker/datastore operations, commits, staging, pushes or branch operations. PLAN_01/PHASE_03 remain BUILDING; Amendment04 remains VERIFIED with its accepted preservation exception.
+
+## Amendment 05 — Stage01 reproduction and proposed Stage02 (2026-11-30)
+
+Status:Stage01 BUILDING; Folder Chat IMPLEMENTED locally; Amendment05/PLAN_01/PHASE_03 BUILDING. Latest CONTEXT records29 changed/new paths,30 Amendment and21 PLAN gate dispositions, failures/corrections and all8 document changes. Earlier execution history remains historical. These procedures grant no runtime/provider/store permission.
+
+### Local reproduction and code-review boundary
+
+1. Read Amendment05/current instructions/PLAN; inspect Git read-only from root.
+
+   ```powershell
+   git branch --show-current
+   git rev-parse HEAD
+   git status --short
+   git diff --cached --name-only
+   ```
+
+   Expected:authorized branch phase-03/plan-01, preserved supplied/user edits, no staging/reset/switch. Starting HEAD:e18042f40cf0ffdf9913b6fac0f33859b9aff770; only supplied untracked Amendment05 initially.
+
+2. From client run normal build-generated routing and all required local checks.
+
+   ```powershell
+   bun run build
+   bun run test
+   bun run format:check
+   bun run lint
+   bun run typecheck
+   ```
+
+   Expected:8canonical paths, legacy File route absent, Folder Chat directory entry `routes/drive/$id/chat/route.tsx` under an Outlet-only folder layout, with browsing/composer in the sibling `index.tsx`; bottom composer only on valid canonical folders. Recorded:475PASS/24files/2442expectations/2.25s, format/lint/typecheck PASS, application build595modules/1.52s PASS. Generated route tree is tool-owned. Scoped formatting used Bun Prettier only on intended changed/new files. Preserve client cosmetic/component/hook/service conventions.
+
+3. Optional focused local reproduction:
+
+   ```powershell
+   bun test tests/unit/ask/folderForms.test.tsx tests/unit/ask/folderChat.test.ts
+   bun test tests/unit/router.test.tsx tests/unit/folder/presentation.test.tsx
+   ```
+
+   Expected:RHF/Zod trim/blank/draft/duplicate protection; navigation failure retires only its own handoff; consume-once folder/lease binding, simulated effect replay/onePOST, independent questions, citations/UTF-8/error/EOF/abort/late-denial safety. Focused service/form execution recorded35PASS/139expectations before final full-suite run. Router tests exercise actual SSR route/history loading; SSR navigate() deliberately does nothing. No DOM, mounted StrictMode, production refresh/history or live API claim follows.
+
+4. From server run relevant existing isolated contract tests. Use process-only unused synthetic PG settings when the private .env has blank required fields; never edit .env or contact a real store for these tests.
+
+   ```powershell
+   @'
+   import os, unittest, sys
+   os.environ.update(POSTGRES_HOST='127.0.0.1', POSTGRES_DB='atlas_am05_unused', POSTGRES_USER='synthetic', POSTGRES_PASSWORD='synthetic-unused')
+   suite = unittest.defaultTestLoader.loadTestsFromNames(['tests.test_26_api', 'tests.test_31_folder_ask', 'tests.test_32_input_budget'])
+   result = unittest.TextTestRunner(verbosity=1).run(suite)
+   sys.exit(not result.wasSuccessful())
+   '@ | .venv/Scripts/python.exe -
+   ```
+
+   Expected:21tests PASS,19application operations/current Folder API/input-budget contracts. Recorded21tests/2.338s/OK; isolated ASGI/SQLite/provider doubles only. Initial direct unittest command failed before tests on blank PG fields; installed httpx deprecation warning recorded, no dependency changes.
+
+5. Compare intended edits against the private384-file Git-listed baseline:UTF-8/noBOM/LF/final-newline/trailing-whitespace, generated routing, sensitive literals, unchanged backend/config/lockfiles, all21PLAN/19PHASE IDs. Run root `git -c core.safecrlf=false diff --check`. Reconcile all8 mandatory documents and actual statuses. Deliver Stage01 report and STOP for user code review; no further code/test execution after that STOP without authorization.
+
+### Proposed Stage02 — only after separate explicit approval
+
+1. Approve current retained-service/fixture/helper/browser/cleanup/restoration scope. Proposed desktop-linux context/atlas project/current normal server+postgres+qdrant; freshly inventory actual IDs/config/states, preserve unrelated resources. No build/recreate/pull/prune/migration.
+2. Prove accepted immutable image/current app hashes/config/normal command/mount/limits parity. Mismatch stops acceptance for focused review; no app-source overlay. Save full relevant PG schema/data/global roles, Qdrant durable state and Docker/images/containers/volumes/networks/cache baseline privately before writes.
+3. Generate new exact ledger2owners/8folders/212files/22points using CONTEXT's selected/child/sibling/root/foreign/nonready/empty/no-hit/100–101/lifecycle distribution. Prove absence and ownership/location before inserts. Record auth-created sessions and exact cleanup; do not reuse prior IDs or broad delete commands.
+4. Expressly approve one disposable acceptance runner from the retained immutable server image on the existing Atlas network, loopback18005:8000, read-only external deterministic SDK/test instrumentation and no application overlay. Preserve normal server. New temporary helper is not implied by earlier stages; if disallowed/incompatible, stop substantive deterministic integration for an approved alternative, never silently recreate normal server or call Gemini.
+5. Run applicable package regressions and realPG/Qdrant/nativeHTTP scenarios; separately verify normal-container parity/privacy/empty/no-hit. Scope exclusions/global12/File5/100–101/input11999–12000–12001/citations/fallback/errors/disconnect/request-start lifecycle must be covered. Label instrumented provider/fault boundaries; no paid calls/downloads/unnecessary full quality rerun.
+6. Build production client for expressly approved direct API origin, host dist loopback3000 with correct deep-link fallback/asset404, use cached browser tooling. Execute Folder/File/listing/composer/onePOST/follow-up/StrictMode/no-replay/two-owner/account/route/cancel scenarios. No client Docker service or API proxy; do not infer cross-tab behavior from same-tab logout.
+7. Delete only exact ledgered points and owner-guarded rows/sessions, prove absence and full PG/global-role/Qdrant equality, compare complete relevant resource/cache identities. Remove only approved helper/temp host and restore original service states/build configuration. New unexplained differences remain literal FAIL; prior accepted bridge exception is no new waiver.
+8. Reconcile A01–A30/all21 PLAN criteria/all8 documents with fresh vs historical evidence. Only completed accepted gates can independently VERIFY Amendment05 and PLAN_01; PHASE_03 stays BUILDING. No automatic Git mutations/PR/PLAN transition/Projects work.
+
+Final Stage01 audit recorded:29 intended changed/new paths,369 original files preserved plus14 new client files;169 baseline backend implementation files unchanged. All21 PLAN/19 PHASE identifiers and30/21 evidence rows retained; UTF-8/LF/whitespace/sensitive-pattern/source-scope audit and root diff check PASS. The initial PHASE-ID audit assumed bullet syntax; actual numbered IDs were intact and the matcher was corrected. Final client documentation format check PASS; no application test rerun is inferred. Correct branch/HEAD/empty index and ignored private.env confirmed. Stage01 review STOP; Stage02 unapproved/NOT RUN, with no Docker/live-store/browser/provider operations.
+
+## Amendment 05 — Current folder-layout correction (2026-11-30)
+
+The user authorized this separately scoped local correction after the Stage 01 review STOP. Current folder-based source tree:
+
+```text
+client/src/routes/drive/$id/
+├── route.tsx        # Outlet only
+├── index.tsx        # Browsing and bottom composer
+└── chat/
+    └── route.tsx    # Folder Chat
+```
+
+The old flat `$id.tsx` and trailing-underscore directory are removed. Earlier source-tree descriptions in CONTEXT record the initial implementation and are superseded by this correction. Browsing and chat are sibling pages beneath the layout; public URLs and eight canonical destinations remain unchanged. Existing hooks/services/session handoff remain unchanged.
+
+1. From client run `bun run build` to generate routing, then `bun run test`, `bun run format:check`, `bun run lint` and `bun run typecheck`.
+   Expected: layout is Outlet-only, separate index/chat children, `/drive/:id` and `/drive/:id/chat` match correctly, no browsing controls beneath chat and no legacy File route. Recorded build: 597 modules/1.56 s PASS; final full suite: 476 PASS, zero FAIL, 2,447 expectations/24 files/2.62 s. Initial typecheck found widened string inference in one expected-route array; preserving the literal tuple fixed it, and corrected typecheck passed. Final format/lint and source audit outcomes are in latest CONTEXT closure.
+2. Inspect only intended correction diffs and run root `git -c core.safecrlf=false diff --check`; preserve all preceding uncommitted Stage 01 work. Review exact unchanged-document sections identified in CONTEXT; user acknowledgement remains pending, never inferred.
+3. STOP again for Stage 01 code review. Amendment 05/PLAN_01/PHASE_03 remain BUILDING. Previous backend21-test evidence is historical for this correction, not newly rerun; no backend contract changed. Stage 02 remains unapproved/NOT RUN.
+
+Final correction closure:format/lint/typecheck and root diff check PASS;8 changed/new files plus2 moved-from removals,391 other baseline files byte-preserved. All21 PLAN/19 PHASE IDs and UTF-8/LF/source-integrity checks PASS. No source behavior changed after the recorded476-test run. Correct branch/HEAD/empty index retained. STOP for Stage 01 review; runtime/browser verification remains pending.
+
+## Amendment 05 — Approved Stage 02 reproduction and VERIFIED closure (2026-11-30)
+
+**Amendment05 VERIFIED; PLAN_01 VERIFIED; PHASE_03 BUILDING.** Latest CONTEXT contains all30 Amendment/21PLAN/eight-document dispositions and failed attempts. Earlier unapproved/NOT RUN and disposable-server proposals are historical: the user approved the revised existing-container plan, bounded live calls and2-owner/10-folder/212-file/22-point fixtures. No server rebuild/recreation, app overlay, new server container, migration or dependency.
+
+1. Read Amendment/current scoped instructions/skill/PHASE/PLAN/latest evidence and inspect Git read-only. Executed branch `phase-03/plan-01`, HEAD `e18042f40cf0ffdf9913b6fac0f33859b9aff770`, empty index, inherited changes preserved. A future run requires its own approval and new ledger; never reuse these IDs/credentials. This run exhausted its6-generation/8-count allowance.
+2. Private scripts/reports: `%TEMP%/atlas-am05-stage02-ewd6a0a_`. `inventory.py` saved complete Docker resources/cache before start and checked stopped package by cp/diff/inspect:87app hashes equal, normal command/no mounts, limits12000/2048. Exact retained image/container IDs are in latest CONTEXT/parity-result.json. All Docker uses `--context desktop-linux`; Compose from root uses `--env-file server/.env -f compose.yml`. No up/build/pull/recreate.
+3. `compose ... start postgres qdrant`; `stores.py before` saves full pg_dump including ownership/privileges, global roles and full Qdrant config/index/alias/payload/vector state. Verify existing revision/collection before app startup; do not create missing infrastructure. Then `compose ... start server`.
+4. Generate fresh absent-before UUID ledger. Executed distribution is in CONTEXT:2owners/10folders/212files/22points; selected two ready files with8+6points, direct exclusions, empty/nohit,100/101 and lifecycle folders. `fixtures.py seed` enforces absence/target/ownership. Tests/helpers copied outside app paths to `/tmp/atlas-am05`, `PYTHONPATH=/tmp/atlas-am05:/server`. Use validator-accepted reserved example.com email addresses; unique per-file chunk indexes with deliberate cross-file7 collision. Credentials/dumps/IDs private.
+5. Container `python packaged.py` from `/tmp/atlas-am05`:321tests/11.701s/OK, relevant07–32 except historical evaluation29. Supply copied offline migration/test resources and complete **synthetic** required settings beside copied tests; blank example placeholders are insufficient. Socket guard blocks external network while allowing MockTransport/loopback. No tracked/runtime config changes or migration execution. Prior failed attempts stay in CONTEXT/logs.
+6. Container `asgi_runner.py`:167PASS through packaged app/real PG/Qdrant/cached BGE. SDK counts/output/faults and query/race observations are subprocess-only. **ASGI TestClient**, not native network HTTP/live Gemini; exact11999/12000/12001 are synthetic counts. Normal server remains uninstrumented. Historical90semantic/1440capacity samples are not rerun.
+7. Host `native_http.py`:26PASS against actual normal127.0.0.1:8080, including32-key private config parity,19operations, privacy/validation/readiness/100–101 and exact fallback. Explicit CORS/cookies support direct3000/3001 origins. No provider work in these bypass/error cases. Browser uses real UI login; remaining fresh-owner refresh sessions are individually ledgered before cleanup.
+8. Client process-only `VITE_ATLAS_API_BASE_URL=http://127.0.0.1:8080; bun run build`:597modules/1.97s/PASS. `serve.py` hosts actual dist at127.0.0.1:3000 with deep-link fallback and asset/API404. Production manifest29files/hash in CONTEXT. Cached Playwright/local Chrome launched through Bun, no npm/npx/install, API proxy or client Docker service.
+9. `bun browser.cjs` reserves before paid dispatch in provider-budget.json; duplicate/unexpected paid requests blocked. Actual normal-server production journey observed40passes through live route cancellation, then hit wrong harness Logout-location assumption. Concurrent StrictMode overwrote detailed JSON; preserve the disclosed40-count/tool observation/production-core-observation.json, not an intact-report claim. Separate result filenames now prevent overwrite. Four completed live answers and two canceled attempts total6generations.
+10. `REPLAY=1; bun browser.cjs`:45PASS detailed ledger, **browser-injected nonempty provider responses/faults**, real canonical/auth/empty/nohit/101 API. Synthetic done must be `{status:'completed'}`. Public logout uses Back to folder → Logout; held stale bytes released after logout, same-context owner switch reauthorizes. `browser_extra.cjs`:8additional metadata/auth/public-route/uppercase-UUID checks with injected401/404. No extra provider calls; do not call replay live API generation.
+11. Actual StrictMode: client `ATLAS_SERVER_PORT=3001; VITE_ATLAS_API_BASE_URL=http://127.0.0.1:8080; bun run dev --host 127.0.0.1`; `STRICT_ONLY=1; bun browser.cjs`.4PASS:two synchronous DOM requestSubmit calls→one actual empty-folder POST/oneexchange, reload/auth restore→no replay. Separate strictmode-result.json; zero provider work; development supplements production.
+12. Last two authorized counts: `overflow_probe.py` count-only assembled input16615 rejected without generation; `native_overflow.py` normal trimmed request16614→pre-stream413/exact code/message. Provider-final-result.json reconciles actual8counts/6generations with normal logs. **Allowance exhausted; do not rerun paid commands without new approval.** Output cap2048 retained; no universal parity/accuracy/cost claim.
+13. Client `bun run test`:476PASS/2447expectations/24files/3.10s. Lint/typecheck/format:check all exit0. No application correction; generated routing unchanged. Keep local/package/real-store/native/browser evidence separate.
+14. After browser contexts close, `cleanup.py` validates absent-before run/target and exact owner sets, ledgers remaining session IDs, deletes each exact point/file/folder/session/user with owner guards, child before parent.8sessions removed;2users/10folders/212files/22points absent, canonical rows/revision/Qdrant equal. `stores.py after`:full PG schema/data/ownership/privileges/global roles and full Qdrant equal; only dump random guards/timestamp comments normalized.
+15. Copy evidence, then remove only `/tmp/atlas-am05` after resolved absolute path/run-UUID guard;87app hashes still match. `compose ... stop server postgres qdrant` restores original stopped states. Stop temporary hosts;3000/3001 ports closed. `preserve.py`:6images/5volumes/5networks inspections identical,4original container identities/config/mount/image/states retained,87original cache IDs retained/87final. No new exception; historical Amendment04 bridge literal FAIL remains FAILED with its earlier narrow exception.
+16. Reconcile all30/21 gates, all8 required documents and Amendment checklist. All8 actually updated, no no-op acknowledgement inferred; all21PLAN/19PHASE IDs retained. Amendment05/PLAN01 independently VERIFIED, PHASE03 BUILDING, Projects PENDING. Same-context logout only, no cross-tab/ingestion/OCR/new semantic/capacity claims; no Git/PR/next-PLAN work. Final source/document audit is recorded at the end of CONTEXT.
+
+Final closure audit PASS: exactly9 documentation paths changed at Stage02,390 of399 original files byte-preserved, zero new repository files; all implementation/generated/config/lockfiles unchanged.30checked Amendment gates/21PLAN/19PHASE IDs retained; UTF-8/noBOM/LF/final-newline/whitespace and actual secret/new-fixture-ID scans passed. Scoped client documentation formatting/final format:check and root diff --check passed; branch/HEAD/empty index preserved. Resource/store equality/restoration and exhausted6/8provider accounting are the executed results, not rerun claims.
+
+## Amendment 05 — Final documentation consistency correction (2026-11-30)
+
+The user approved the final correction after review found one stale client AGENTS Section4 sentence claiming runtime acceptance remained pending. It now states completed Stage02 runtime acceptance and exact preservation. Only client AGENTS and appended CONTEXT/MANUAL evidence changed; earlier execution records and qualifications remain historical.
+
+Reproduce the documentation checks with client `bun --bun prettier --check AGENTS.md`, `bun run format:check`, and root `git -c core.safecrlf=false diff --check`; all passed. Review active summaries in all8 required documents, confirm30 checked Amendment/PASS rows,21 PLAN PASS/criterion IDs and19 PHASE IDs, and compare changes against the fresh pre-correction hash baseline. No runtime/Gemini rerun is required or claimed. Documentation consistency is restored; Amendment05/PLAN01 VERIFIED, PHASE03 BUILDING, Projects PENDING; the existing6-generation/8-count allowance remains exhausted.

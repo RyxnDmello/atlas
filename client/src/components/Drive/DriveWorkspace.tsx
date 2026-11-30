@@ -6,6 +6,7 @@ import { Button } from "@components/ui/button";
 import NotFound from "@components/Common/NotFound";
 import FileDialog from "@components/File/FileDialog";
 import FolderDialog from "@components/Folder/FolderDialog";
+import FolderComposer from "@components/Ask/FolderComposer";
 import FolderListing from "@components/Folder/FolderListing";
 
 import { folderFeedback, FolderFailure } from "@utils/folder/folder";
@@ -19,8 +20,8 @@ export default function DriveWorkspace({ folderId }: DriveWorkspaceProps) {
     folderData,
     folderError,
     isFolderLoading,
-    isFolderFetching,
     isFolderInvalid,
+    isFolderFetching,
     refreshFolder,
   } = useFolder(folderId);
 
@@ -118,6 +119,10 @@ export default function DriveWorkspace({ folderId }: DriveWorkspaceProps) {
       {isFolderFetching && <p role="status">Refreshing folder…</p>}
 
       <FolderListing data={folderData} refresh={refreshFolder} />
+
+      {folderId && folder?.id === folderId && (
+        <FolderComposer folderId={folderId} />
+      )}
     </section>
   );
 }

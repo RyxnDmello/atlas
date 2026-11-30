@@ -103,12 +103,18 @@ Use exactly the root file's four statuses for PHASES, PLANS, AMENDMENTS and capa
 
 ### Development Destination
 
-- **Active direction:** `PHASE_03`; **first milestone:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`BUILDING`).
-- **Current boundary:** Amendments 01–03 are `VERIFIED` for internal direct-folder resolution, authorized multi-file retrieval/evaluation, immutable source binding and shared grounding, unified eight-field File Ask citations and client compatibility. Local, packaged, separately approved real-store/HTTP/browser and exact preservation evidence is in [CONTEXT](../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md). Generation was deterministic; PLAN_01/PHASE_03 remain `BUILDING`. 12,000 input-token default is approved and runtime checks passed; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. Projects remain PENDING.
+- **Active direction:** `PHASE_03`; **first milestone:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`VERIFIED`).
+- **Current boundary:** Amendments 01–03 are `VERIFIED` for internal direct-folder resolution, authorized multi-file retrieval/evaluation, immutable source binding and shared grounding, unified eight-field File Ask citations and client compatibility. Local, packaged, separately approved real-store/HTTP/browser and exact preservation evidence is in [CONTEXT](../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md). Earlier generation was deterministic; Amendment 05 separately verified bounded live generation. PLAN_01 is VERIFIED; PHASE_03 remains BUILDING. 12,000 input-token default is approved and runtime checks passed; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. Projects remain PENDING.
 - **PLAN_01 server scope:** owner-checked direct ready-file resolver; bounded internal multi-file retrieval; unified File/Folder citations; `POST /folders/{folder_id}/ask` native SSE.
 - **Future:** `PLAN_02` Project entities/live membership; `PLAN_03` recursive Project RAG; `PLAN_04` browser/PHASE acceptance—all `PENDING`.
 - **Baseline:** PHASE_02 PLANs 01–04 are `VERIFIED`. File Ask remains verified with Amendment 03's unified citation/index representation; the historical five-field DTO is superseded. Amendment 04 canonical File chat runtime acceptance passed; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception.
 - **Remote reference:** `phase-02/plan-04` last inspected; inspect actual local Git state before implementation and do not switch branches without approval.
+
+### Amendment 05 Client Integration Boundary
+
+- Amendment 05 and PLAN_01 are VERIFIED after approved Stage 02: 321 packaged tests, 476 client tests, 167 deterministic real-store ASGI assertions, 26 normal native HTTP checks, live production-browser Folder/File/two-owner acceptance, 45 provider-injected production replay assertions, 8 additional browser checks and 4 actual development StrictMode assertions. Exact datastore and Docker preservation passed; PHASE_03 remains BUILDING for Projects. See PLAN_01 CONTEXT/MANUAL for evidence boundaries and harness failures.
+- No backend application, request/response schema, configuration, migration or dependency changed. Application operation count remains 19; Folder question-only/global 12/max 100, File default 5/range 1–20 and exact-input 12,000-token ceiling remain authoritative.
+- Approved Stage 02 established retained image/container/source/configuration parity: all 87 app files match before/after; normal container unchanged, no rebuild/recreation or app mounts. Full PG/global-role/Qdrant and Docker preservation passed; no new preservation exception.
 
 ### Integration Gate
 
@@ -713,7 +719,7 @@ flowchart LR
 - Resolve once with max_files=100; missing/foreign folders share 404; overflow is existing 409. Empty scope bypasses storage/embedding/Qdrant/provider/count; zero hits bypass provider/count. Use `retrieve_scoped(..., 12)` and canonical `bind` before provider creation.
 - File and Folder share the native SSE emitter: answer, trusted eight-field citations, one done; post-commit error has no citations/done. Preserve exact scope fallbacks and request-owned cleanup, including disconnect. File default/range 5/1–20 and exact MatchValue remain unchanged.
 - `GeminiFlashProvider.preflight` counts the exact assembled Unicode input/model before SSE/generation. Default 12,000 is approved and forwarded through Compose/private `.env`; 11,999/12,000/12,001 boundaries passed actual HTTP with deterministic SDK instrumentation. Excess => approved 413 GENERATION_INPUT_LIMIT_EXCEEDED; count failure => sanitized 502. No clipping or heuristic.
-- Cached SDK 3.4.0/configured model live sample counts matched Interactions usage (248/11,578). Runtime checks passed: 241 packaged tests, 169 actual HTTP, 36 production-browser, 12 normal-container checks. Normal accepted image/container retained; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; the literal identity comparison remains FAILED. Folder UI/chat/Projects pending; PLAN/PHASE BUILDING.
+- Cached SDK 3.4.0/configured model live sample counts matched Interactions usage (248/11,578). Runtime checks passed: 241 packaged tests, 169 actual HTTP, 36 production-browser, 12 normal-container checks. Normal accepted image/container retained; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; the literal identity comparison remains FAILED. Folder UI/chat and PLAN_01 are VERIFIED under Amendment 05 with fresh exact preservation; Projects PENDING; PHASE_03 BUILDING.
 
 ---
 

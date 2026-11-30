@@ -47,10 +47,10 @@ Deliver authenticated Drive, File Ask, Folder Ask and later Projects workflows t
 - **Drive — Verified**
   - Root and nested folders, direct-child browsing, canonical file upload/edit/delete and metadata.
   - Protected routes, session restoration, owner-safe cache and refresh behavior.
-- **File Ask — Verified Unified Citations; Planned Route Migration**
+- **File Ask — Verified Unified Citations and Canonical File Chat**
   - Preserve the verified endpoint, request validation, exact-file retrieval, fallback and SSE lifecycle.
   - Amendment 03 verified the unified eight-field File Ask DTO and request-local indexes, superseding the historical five-field response.
-  - Move the browser destination from `/drive/file/:id` to `/drive/file/:id/chat`.
+  - The verified browser destination is `/drive/file/:id/chat`; the route migration is complete.
   - Remove the old `/drive/file/:id` route without redirect or alias; ordinary not-found handling applies (Amendment 04 supersession).
 - **Folder Ask — PHASE_03_PLAN_01**
   - Show an Ask field at the bottom of `/drive/:id`.
@@ -103,8 +103,8 @@ Use the root file's four statuses for every PHASE, PLAN, AMENDMENT and capabilit
 
 ### Development Destination
 
-- **Active direction:** PHASE_03; **first milestone:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`BUILDING`).
-- **Verified client boundary:** Amendment 03 unified eight-field File Ask validation/rendering, escaped canonical filename/original chunk details and focused production-browser/session isolation acceptance; see [CONTEXT](../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02). Amendment 04 sole File chat route passed 36 production-browser checks; the default-bridge preservation exception is accepted and documented. Later Folder UI/chat remain outstanding.
+- **Active direction:** PHASE_03; **first milestone:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`VERIFIED`).
+- **Verified client boundary:** Amendment 03 unified eight-field File Ask validation/rendering, escaped canonical filename/original chunk details and focused production-browser/session isolation acceptance; see [CONTEXT](../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02). Amendment 04 sole File chat route passed 36 production-browser checks; the default-bridge preservation exception is accepted and documented. Folder UI/chat and PLAN_01 are VERIFIED after Amendment 05 production-browser/runtime acceptance and exact preservation.
 - **PLAN_01 client scope:** File chat route migration; Folder page Ask field; Folder chat destination; unified citation validation/rendering for File and Folder Ask; session-safe navigation.
 - **Future:** `PHASE_03_PLAN_02` Project domain APIs (server-owned), `PLAN_03` Project RAG (server-owned), `PLAN_04` Projects UI and PHASE acceptance—all `PENDING`.
 - **Baseline:** Phase 2 and PLANs 01–04 are `VERIFIED`; the Next.js client and `/dashboard` are retired.
@@ -113,7 +113,7 @@ Use the root file's four statuses for every PHASE, PLAN, AMENDMENT and capabilit
 ### Integration Gate
 
 - Backend contracts precede client integration; never invent Project or Folder Ask DTOs from UI assumptions.
-- PLAN_01 still requires File Ask routing changes; Amendment 03 verified its citation schema/index migration. Preserve all other verified File Ask contracts.
+- Amendment 04 verified File Ask routing; Amendment 03 verified its citation schema/index migration. Preserve all other verified File Ask contracts.
 - Stage 01 implementation stops for review; real browser/backend or Docker work needs new Stage 02 approval.
 
 ---
@@ -222,16 +222,16 @@ flowchart TD
 
 ### Stack
 
-| Area            | Verified Selection                                                      |
-| --------------- | ----------------------------------------------------------------------- |
-| SPA             | React, Vite, TanStack Router file-based routing, strict TypeScript      |
-| Toolchain       | Bun, `bun.lock`, Prettier, current lint/typecheck/test/build scripts    |
-| Styling & Forms | Tailwind, shadcn/ui, React Hook Form, Zod                               |
-| Remote Data     | TanStack Query v5; no parallel canonical route cache                    |
-| Auth Authority  | Zustand user/session state and existing auth coordination               |
-| Ordinary HTTP   | Shared configured Axios instance                                        |
-| Streaming       | Native `fetch` + `ReadableStream` + existing SSE parser                 |
-| Hosting         | Static `dist/` SPA with correct history fallback; direct FastAPI origin |
+| Area            | Verified Selection                                                                   |
+| --------------- | ------------------------------------------------------------------------------------ |
+| SPA             | React, Vite, TanStack Router with folder-based route organization, strict TypeScript |
+| Toolchain       | Bun, `bun.lock`, Prettier, current lint/typecheck/test/build scripts                 |
+| Styling & Forms | Tailwind, shadcn/ui, React Hook Form, Zod                                            |
+| Remote Data     | TanStack Query v5; no parallel canonical route cache                                 |
+| Auth Authority  | Zustand user/session state and existing auth coordination                            |
+| Ordinary HTTP   | Shared configured Axios instance                                                     |
+| Streaming       | Native `fetch` + `ReadableStream` + existing SSE parser                              |
+| Hosting         | Static `dist/` SPA with correct history fallback; direct FastAPI origin              |
 
 ### Runtime & Trust Boundaries
 
@@ -279,7 +279,7 @@ flowchart TD
 - **No implicit replay:** direct chat load, reload, Back/Forward or auth restoration must not automatically resubmit a consumed question.
 - **Chat-style UI:** visual sequence of questions/answers; no persistent conversation table or model memory is approved.
 - **Shared sources:** render trusted file identity/name and excerpt for both Ask scopes only after validated completion; never trust model-authored metadata.
-- **File route runtime checks passed:** Sole nested source route `drive/file/$id/chat/route.tsx`, generated links, deep-link/reload/history, readiness, streamed citations, account switching and public logout flow passed production-SPA acceptance. No automatic Ask replay; Folder composer/chat remain PENDING. Amendment 04 is VERIFIED with an accepted default-bridge preservation exception.
+- **File route runtime checks passed:** Sole nested source route `drive/file/$id/chat/route.tsx`, generated links, deep-link/reload/history, readiness, streamed citations, account switching and public logout flow passed production-SPA acceptance. No automatic Ask replay; Folder composer/chat is VERIFIED under Amendment 05 after completed Stage 02 runtime acceptance and exact preservation checks. Amendment 04 is VERIFIED with an accepted default-bridge preservation exception.
 
 ---
 
@@ -315,13 +315,13 @@ client/
 └── bun.lock
 ```
 
-### Planned Route Ownership
+### Current Route Ownership
 
 | Browser Route          | Function                                          | State                                                                           |
 | ---------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------- |
 | `/drive`               | Logical root and direct children                  | `VERIFIED`                                                                      |
-| `/drive/:id`           | Folder browsing; new Ask composer at bottom       | Existing page `VERIFIED`; composer `PENDING`                                    |
-| `/drive/:id/chat`      | Folder chat destination and stream                | `PENDING`                                                                       |
+| `/drive/:id`           | Folder browsing; new Ask composer at bottom       | `VERIFIED` under Amendment 05                                                   |
+| `/drive/:id/chat`      | Folder chat destination and stream                | `VERIFIED` under Amendment 05                                                   |
 | `/drive/file/:id/chat` | File chat destination; unified citation migration | Runtime checks passed; Amendment accepted default-bridge preservation exception |
 
 - Keep TanStack Router filename conventions; do not invent the exact file tree before inspecting the installed router plugin.
@@ -337,6 +337,25 @@ client/
 
 ## 6. ENGINEERING & DOCUMENTATION CONVENTIONS
 
+### Folder-Based Routing
+
+- New or reorganized routes MUST use directories matching URL segments, including dynamic parameter directories such as `$id`; do not introduce flat page files such as `$id.tsx` or dotted route filenames.
+- A route with child pages MUST use `route.tsx` for its shared layout and an `Outlet`, `index.tsx` for the page at the parent URL, and child directories for nested pages.
+- Parent-page content MUST live in `index.tsx`, not in the shared layout, so it does not render beneath child pages. A layout without shared presentation MUST contain only the `Outlet`.
+- A leaf page without child pages MAY render its page directly from its directory's `route.tsx`, as File Chat does.
+- Do not introduce trailing-underscore route directories or other nesting bypasses to avoid the layout/index convention. Preserve TanStack's required `__root.tsx` entry.
+- Route entries MUST remain thin composition boundaries; keep React lifecycle/forms in hooks, non-React request/session behavior in services, and domain presentation in components.
+- This folder organization uses the existing TanStack route generator. Regenerate route types through the installed Vite plugin; NEVER hand-edit `routeTree.gen.ts` or replace the routing framework to satisfy this rule.
+- Apply these rules to new or reorganized routes. Do not migrate untouched existing flat routes without separately authorized scope.
+
+```text
+routes/drive/$id/
+├── route.tsx        # Shared layout with Outlet
+├── index.tsx        # Folder browsing and bottom composer
+└── chat/
+    └── route.tsx    # Folder Chat leaf page
+```
+
 ### Components
 
 Atlas component domain folders and reusable component files use PascalCase:
@@ -350,7 +369,7 @@ components/File/FileWorkspace.tsx
 Exceptions:
 
 - `components/ui/` retains shadcn-generated lowercase naming.
-- TanStack Router/tool-required filenames retain their required conventions, including `__root.tsx`, `index.tsx`, `route.tsx`, `$id.tsx`, `routeTree.gen.ts`, `vite.config.ts` and the selected ESLint config. These are exceptions to handwritten naming rules.
+- TanStack Router/tool-required filenames retain their required conventions, including `__root.tsx`, `index.tsx`, `route.tsx`, `routeTree.gen.ts`, `vite.config.ts` and the selected ESLint config. These are exceptions to handwritten naming rules.
 
 ### Hooks
 
@@ -380,7 +399,7 @@ hooks/ask/useAsk.ts
 
 Current aliases:
 
-- `@routes/*` -> `./src/routes/*` (only if genuinely useful; file-based routing remains plugin-owned)
+- `@routes/*` -> `./src/routes/*` (only if genuinely useful; folder-based route discovery and type generation remain plugin-owned)
 - `@components/*` -> `./src/components/*`
 - `@hooks/*` -> `./src/hooks/*`
 - `@stores/*` -> `./src/stores/*`
@@ -570,9 +589,9 @@ Write nonempty object literals across multiple lines, one property per line, inc
 - Client local env files remain ignored; `.env.example` contains only safe placeholders. Do not copy legacy private `.env.local` values into tracked source or logs.
 - Do not add SSR, TanStack Start, server loaders/functions, a client Docker service, Vite backend proxy or another application runtime without approval.
 
-### PHASE_03 Planned Folder & File Chat Contracts
+### PHASE_03 Folder & File Chat Contracts
 
-**Status: `PENDING` — do not claim these routes or Folder Ask are implemented.**
+**File Chat route, Folder API and Folder composer/chat: `VERIFIED`. Amendment 05 and PLAN_01 are independently `VERIFIED` after approved integrated acceptance; PHASE_03 remains `BUILDING`.**
 
 - **File route:** `/drive/file/:id/chat`; remove old `/drive/file/:id` without redirect/alias; use ordinary not-found handling. Preserve File Ask endpoint, default `top_k=5`, range `1–20`, fallback and SSE lifecycle; migrate its citation DTO and source indexes deliberately.
 - **Folder page:** keep `/drive/:id` and its CRUD/listing; place Ask composer at the bottom. Submitting navigates to `/drive/:id/chat` with a one-time ephemeral question handoff.
@@ -584,9 +603,17 @@ Write nonempty object literals across multiple lines, one property per line, inc
 - **Not approved:** persistent threads, chat database, multi-turn model context, global browser RAG state, third-party SSE client or new frontend transport architecture.
 - **Compatibility:** preserve File Ask endpoint, request validation, fallback and SSE lifecycle, current auth/token behavior and canonical file detail data. The approved citation migration is the explicit public response exception.
 
+### Amendment 05 Verified Client Ownership
+
+- Canonical Folder routes use `routes/drive/$id/route.tsx` (Outlet only), `index.tsx` (browsing/composer) and `chat/route.tsx` (chat). The two pages are sibling children of the folder layout; no trailing-underscore route directory. File Chat retains `routes/drive/file/$id/chat/route.tsx`. Generate routing through Vite; never hand-edit it. Public folder URLs and eight canonical destinations are unchanged.
+- Drive's layout owns `folderAskProvider`, a single-slot memory-only handoff broker. It binds exact folder UUID and the existing auth lease; no URL/history or durable question storage.
+- Hooks own form/navigation and React subscriptions; services own handoff/visit/stream lifetimes; components render canonical metadata and transient exchanges using existing Tailwind/shadcn patterns.
+- The destination displays the transferred question before consuming it and starting one POST. Cancellable deferred startup tolerates effect replay; actual departures/auth boundaries retire pending questions and readers. New explicit questions are independent requests.
+- Folder Chat, Amendment 05 and PLAN_01 are VERIFIED after approved production-browser, real-store, actual development StrictMode and exact preservation acceptance. PHASE_03 remains BUILDING. CONTEXT distinguishes live normal-server evidence from injected provider/fault checks; cross-tab synchronization is not claimed.
+
 ### Unified Citation Validation & Display
 
-**Contract: `LOCKED`; File Ask validation/rendering: `VERIFIED`; Folder/Project integration: `PENDING`.** See the [RAG SKILL](../.agents/skills/rag/SKILL.md) for the authoritative schema and mapping rules.
+**Contract: `LOCKED`; File Ask validation/rendering: `VERIFIED`; Folder client integration: `VERIFIED` under Amendment 05; Project integration: `PENDING`.** See the [RAG SKILL](../.agents/skills/rag/SKILL.md) for the authoritative schema and mapping rules.
 
 - Use one shared runtime-validated citation schema for File, Folder and later Project Ask: `index`, `file_id`, `file_name`, `chunk_index`, `page`, `heading`, `section`, `excerpt`.
 - `index` is a non-negative request-local source reference, not the original chunk position; `chunk_index` is the non-negative per-file chunk position.

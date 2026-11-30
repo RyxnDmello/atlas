@@ -174,19 +174,21 @@ This is the current-state snapshot. Chronological evidence belongs in PLAN **CON
 ### Development Destination
 
 - **Active direction:** `PHASE_03 — Folder & Project RAG`; **first PLAN:** `PHASE_03_PLAN_01 — Single-Level Folder RAG`.
-- **State:** PHASE_03 and PLAN_01 are `BUILDING`. Amendment 01's internal direct-folder resolver is `VERIFIED` through local, packaged and separately approved real PostgreSQL acceptance with exact cleanup and preservation evidence. See [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md).
+- **State:** PHASE_03 is `BUILDING`; PLAN_01 is `VERIFIED` after Amendment 05 integrated acceptance. Amendment 01's internal direct-folder resolver is `VERIFIED` through local, packaged and separately approved real PostgreSQL acceptance with exact cleanup and preservation evidence. See [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md).
 - **Amendment 02:** `VERIFIED`; internal authorized multi-file retrieval has local, packaged, real PostgreSQL/Qdrant, cached BGE-M3 semantic/capacity and exact cleanup/preservation evidence. Numeric policy was outstanding at that completion; Amendment 04 now has the user-approved 12,000-token default. At that completion public Folder Ask was pending; Amendment 04 runtime API checks passed; the default-bridge preservation exception is accepted and documented.
 
-- **Amendment 03:** `VERIFIED`; canonical source binding, request-local indexes, shared internal multi-file grounding, unified eight-field File Ask citations and client compatibility passed applicable local, packaged, real-store/HTTP/browser acceptance. Generation was deterministic; Folder API and File route passed Amendment 04 runtime checks; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. Folder UI/chat and Projects remain pending. See [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02).
+- **Amendment 03:** `VERIFIED`; canonical source binding, request-local indexes, shared internal multi-file grounding, unified eight-field File Ask citations and client compatibility passed applicable local, packaged, real-store/HTTP/browser acceptance. Generation was deterministic; Folder API and File route passed Amendment 04 runtime checks; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. Folder UI/chat and PLAN_01 are VERIFIED under Amendment 05; Projects remain PENDING and PHASE_03 BUILDING. See [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02).
 
-- **Amendment 04 — `VERIFIED` with a documented preservation exception:** Folder API and sole `/drive/file/:id/chat` route passed packaged, real-store/HTTP and production-browser checks. Approved exact-input ceiling defaults to 12,000 (schema/Compose/private `.env`); sample live provider parity passed. Normal new image/container retained, original stopped states restored. Exact datastore cleanup and original images/cache passed; literal default Docker bridge identity changed, cause unestablished; the exception is accepted under the user-delegated assessment and approved closure plan. The literal comparison remains FAILED. Folder UI/chat and Projects remain PENDING; PLAN/PHASE BUILDING.
+- **Amendment 04 — `VERIFIED` with a documented preservation exception:** Folder API and sole `/drive/file/:id/chat` route passed packaged, real-store/HTTP and production-browser checks. Approved exact-input ceiling defaults to 12,000 (schema/Compose/private `.env`); sample live provider parity passed. Normal new image/container retained, original stopped states restored. Exact datastore cleanup and original images/cache passed; literal default Docker bridge identity changed, cause unestablished; the exception is accepted under the user-delegated assessment and approved closure plan. The literal comparison remains FAILED. Folder UI/chat and PLAN_01 are VERIFIED under Amendment 05 with fresh exact preservation; Projects remain PENDING and PHASE_03 BUILDING.
 
 | PLAN               | Milestone                                                                 | Status     |
 | ------------------ | ------------------------------------------------------------------------- | ---------- |
-| `PHASE_03_PLAN_01` | Folder Ask backend, new file/folder chat routes and integrated acceptance | `BUILDING` |
+| `PHASE_03_PLAN_01` | Folder Ask backend, new file/folder chat routes and integrated acceptance | `VERIFIED` |
 | `PHASE_03_PLAN_02` | Project entities and live UUID-reference membership                       | `PENDING`  |
 | `PHASE_03_PLAN_03` | Recursive live Project RAG                                                | `PENDING`  |
 | `PHASE_03_PLAN_04` | Projects UI and PHASE-wide acceptance                                     | `PENDING`  |
+
+- **Amendment 05 — `VERIFIED`, Stage 02:** Amendment 05 and PLAN_01 are VERIFIED after approved Stage 02: 321 packaged tests, 476 client tests, 167 deterministic real-store ASGI assertions, 26 normal native HTTP checks, live production-browser Folder/File/two-owner acceptance, 45 provider-injected production replay assertions, 8 additional browser checks and 4 actual development StrictMode assertions. Exact datastore and Docker preservation passed; PHASE_03 remains BUILDING for Projects. See PLAN_01 CONTEXT/MANUAL for evidence boundaries and harness failures.
 
 - **Previous baseline:** PHASE_02 and PLANs 01–04 are `VERIFIED`; see Section 3 and their CONTEXT/MANUAL.
 - **Latest inspected remote branch:** `phase-02/plan-04`. Inspect local Git and branch state before implementation; do not create/switch branches without approval.
@@ -719,7 +721,7 @@ Do not re-ask these resolved scope decisions unless a new requirement conflicts 
 
 **Product and delivery:**
 
-- `PHASE_03_PLAN_01 — Single-Level Folder RAG` will deliver complete backend/browser Folder Ask. A folder includes **only its immediate owned `ready` files**; ordinary folder Ask does not recursively traverse descendants.
+- `PHASE_03_PLAN_01 — Single-Level Folder RAG` has VERIFIED complete backend/browser Folder Ask. A folder includes **only its immediate owned `ready` files**; ordinary folder Ask does not recursively traverse descendants.
 - The approved Folder Ask endpoint is `POST /folders/{folder_id}/ask`. Preserve `POST /files/{file_id}/ask` request validation, ownership/readiness, exact-file retrieval, fallback and SSE lifecycle; its previous five-field citation response is explicitly `SUPERSEDED` by the unified eight-field DTO during PLAN_01.
 - The approved **file chat** route is `/drive/file/:id/chat`; the old `/drive/file/:id` route is removed with ordinary not-found handling, without redirect or alias (approved Amendment 04 supersession).
 - The existing folder page `/drive/:id` keeps its browsing controls and gains an Ask input at the bottom. Submitting navigates to `/drive/:id/chat`, where the question is shown immediately and the response streams. Direct chat-route load must not replay a previously submitted question.
@@ -748,9 +750,9 @@ Do not re-ask these resolved scope decisions unless a new requirement conflicts 
 5. Folder composer and streamed folder chat route.
 6. Integrated verification and PLAN closure.
 
-Assign actual Amendment IDs/artifacts only when authorized. Amendments 01–03 verified the internal resolver, authorized retrieval/evaluation, shared grounding and File Ask citation/client migration. Public Folder Ask, chat presentation and integrated PLAN closure remain outstanding.
+Assign actual Amendment IDs/artifacts only when authorized. Amendments 01–03 verified the internal resolver, authorized retrieval/evaluation, shared grounding and File Ask citation/client migration. Public Folder Ask is VERIFIED under Amendment 04. Folder composer/chat and PLAN_01 are VERIFIED under Amendment 05 after integrated acceptance and exact preservation.
 
-- PLAN_01 CONTEXT/MANUAL record verified internal resolution/retrieval/grounding, unified File Ask citations, focused production-browser compatibility and exact preservation. Amendment 04 Folder API/File route/token-policy runtime checks passed; default-bridge preservation exception is accepted and documented. Folder UI/chat and full PLAN acceptance remain pending.
+- PLAN_01 CONTEXT/MANUAL record verified internal resolution/retrieval/grounding, unified File Ask citations, focused production-browser compatibility and exact preservation. Amendment 04 Folder API/File route/token-policy runtime checks passed; default-bridge preservation exception is accepted and documented. Folder UI/chat and PLAN_01 are VERIFIED after Amendment 05 integrated runtime acceptance and exact preservation.
 
 ---
 

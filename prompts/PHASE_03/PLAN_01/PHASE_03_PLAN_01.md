@@ -1,33 +1,39 @@
 # PHASE_03_PLAN_01 — Single-Level Folder RAG
 
-| Field                  | PLAN Contract                                                                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| PHASE                  | [PHASE_03 — Folder & Project RAG](../PHASE_03.md)                                                                                          |
-| PLAN                   | `PHASE_03_PLAN_01 — Single-Level Folder RAG`                                                                                               |
-| PLAN Status            | `BUILDING` — Amendments 01–03 verified; Amendment 04 runtime passed, accepted default-bridge preservation exception; Folder UI outstanding |
-| Verified Prerequisites | PHASE_01 single-file RAG; PHASE_02 authenticated Drive and React/Vite SPA                                                                  |
-| Primary Outcome        | End-to-end Folder Ask for immediate owned `ready` files, plus unified File/Folder citations and approved file-chat routing                 |
-| Canonical Authority    | PostgreSQL identity, folder ownership, file location and readiness                                                                         |
-| Retrieval Authority    | Server-resolved UUID scope; existing BGE-M3/Qdrant dense pipeline; Atlas-trusted provenance                                                |
-| Delivery Model         | Six cohesive capability workstreams; actual AMENDMENT IDs assigned chronologically when authorized                                         |
-| Execution Gate         | Approved focused AMENDMENT; Stage 01 local checks; separate approval for Stage 02/live checks                                              |
+| Field                  | PLAN Contract                                                                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| PHASE                  | [PHASE_03 — Folder & Project RAG](../PHASE_03.md)                                                                                       |
+| PLAN                   | `PHASE_03_PLAN_01 — Single-Level Folder RAG`                                                                                            |
+| PLAN Status            | `VERIFIED` — Amendment 05 integrated acceptance and exact preservation passed; earlier Amendment 04 bridge exception remains historical |
+| Verified Prerequisites | PHASE_01 single-file RAG; PHASE_02 authenticated Drive and React/Vite SPA                                                               |
+| Primary Outcome        | End-to-end Folder Ask for immediate owned `ready` files, plus unified File/Folder citations and approved file-chat routing              |
+| Canonical Authority    | PostgreSQL identity, folder ownership, file location and readiness                                                                      |
+| Retrieval Authority    | Server-resolved UUID scope; existing BGE-M3/Qdrant dense pipeline; Atlas-trusted provenance                                             |
+| Delivery Model         | Six cohesive capability workstreams; actual AMENDMENT IDs assigned chronologically when authorized                                      |
+| Execution Gate         | Approved focused AMENDMENT; Stage 01 local checks; separate approval for Stage 02/live checks                                           |
 
 - **Role:** This PLAN defines the finished PLAN_01 contracts, delivery boundaries, requirements and acceptance. It is not an execution record or an implementation authorization.
 - **Instructions:** [Root AGENTS](../../../AGENTS.md) · [Server AGENTS](../../../server/AGENTS.md) · [Client AGENTS](../../../client/AGENTS.md) · [RAG SKILL](../../../.agents/skills/rag/SKILL.md).
 - **Later PLANS:** Project entities/membership, recursive Project RAG and Projects UI remain `PENDING`; this PLAN provides only a reusable multi-file RAG foundation.
 - **Evidence:** Actual implementation, decisions, checks, failures and reproduction belong to Codex-owned `PHASE_03_PLAN_01_CONTEXT.md` and `PHASE_03_PLAN_01_MANUAL.md`, created at their proper lifecycle stages.
-- **Amendment 02:** `VERIFIED`; internal authorized multi-file retrieval has local, packaged, real-store, cached BGE-M3 semantic/capacity and exact cleanup/preservation evidence. At that completion public Folder Ask/new routes remained pending. Amendment 04 API/File route/token policy passed runtime checks; the preservation exception is accepted; full PLAN integrated acceptance remains outstanding; PLAN_01 / PHASE_03 remain `BUILDING`.
+- **Amendment 02:** `VERIFIED`; internal authorized multi-file retrieval has local, packaged, real-store, cached BGE-M3 semantic/capacity and exact cleanup/preservation evidence. At that completion public Folder Ask/new routes remained pending. Amendment 04 API/File route/token policy passed runtime checks; the preservation exception is accepted; Amendment 05 completed integrated PLAN acceptance; PLAN_01 is VERIFIED and PHASE_03 remains BUILDING.
 - **Amendment 03:** `VERIFIED`; canonical source binding, request-local grounding, unified eight-field File Ask citations and client compatibility passed applicable local, packaged, real-store/HTTP/browser and preservation acceptance. Generation was deterministic; at that completion public Folder Ask/new routes were pending; Amendment 04 runtime checks passed for the Folder API and File route; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. See [CONTEXT](PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02).
 
 ### Amendment 04 — `VERIFIED`, Stage 02 accepted preservation exception (2026-11-29)
 
-- Public `POST /folders/{folder_id}/ask` and sole File browser route `/drive/file/:id/chat` passed packaged, actual HTTP and production-SPA acceptance. Old File route is removed without alias/redirect. Folder composer, `/drive/:id/chat` and Projects remain PENDING; PLAN/PHASE remain BUILDING.
+- Public `POST /folders/{folder_id}/ask` and sole File browser route `/drive/file/:id/chat` passed packaged, actual HTTP and production-SPA acceptance. Old File route is removed without alias/redirect. At Amendment 04 completion, Folder composer/chat and Projects were PENDING; Amendment 05 has now VERIFIED Folder Chat and integrated PLAN_01 acceptance; PHASE_03 remains BUILDING.
 - Folder global k=12/max 100, strict question-only request, direct owned-ready snapshot, complete MatchAny, trusted eight-field citations and native SSE passed runtime checks. File default 5/range 1–20 and exact-file filter remain.
 - User approved **12,000 input tokens as default**, including private `.env`. Schema, example and Compose agree. Shared exact-string/model preflight rejects excess before SSE/generation with 413 `GENERATION_INPUT_LIMIT_EXCEEDED` / `This question requires more source context than Atlas supports.` Count failure remains sanitized 502; no truncation or heuristic.
 - Cached SDK 3.4.0/configured `gemini-3.8-flash`: six stable counts (248, 4,628, 11,578 twice each); two bounded Interactions calls reported exactly matching input usage on the small/large samples. Sample parity is observed evidence, not a universal future guarantee. No further provider calls were made.
 - Stage 02: 241 packaged backend tests, 431 client tests, 169 instrumented actual HTTP assertions, 36 production-browser assertions and 12 normal-container checks passed. Normal rebuilt server image/container retained; original stopped states restored. PostgreSQL/Qdrant exact cleanup, original images/cache and application resources preserved. **Literal default Docker bridge identity comparison remains FAILED (ID/creation time only), cause unestablished. The exception is accepted under user-delegated judgment and the approved closure plan: Atlas uses its unchanged separate network. A23 is accepted with this exception; Amendment 04 is VERIFIED.** CONTEXT/MANUAL contain exact evidence, qualifiers and failures.
 
 ---
+
+### Amendment 05 — `VERIFIED`, approved Stage 02 (2026-11-30)
+
+- Bottom-of-folder composer and `/drive/:id/chat` are VERIFIED; consume-once memory handoff, visit/session isolation and independent exchanges reuse authenticated File/Folder POST-SSE. Eight canonical SPA routes; 19 backend operations unchanged.
+- Amendment 05 and PLAN_01 are VERIFIED after approved Stage 02: 321 packaged tests, 476 client tests, 167 deterministic real-store ASGI assertions, 26 normal native HTTP checks, live production-browser Folder/File/two-owner acceptance, 45 provider-injected production replay assertions, 8 additional browser checks and 4 actual development StrictMode assertions. Exact datastore and Docker preservation passed; PHASE_03 remains BUILDING for Projects. See PLAN_01 CONTEXT/MANUAL for evidence boundaries and harness failures.
+- Amendment 05 and PLAN_01 are independently VERIFIED after all 30 Amendment and 21 PLAN criteria passed at their stated evidence boundaries. PHASE_03 remains BUILDING for Project PLANS. Earlier Amendment 04 literal bridge failure and accepted exception remain historical; this run needed no new exception.
 
 ## 1. PLAN Objective & Completion Boundary
 
@@ -127,7 +133,7 @@ The prepared root/client/server AGENTS and RAG skill contain earlier proposed co
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1e2e', 'primaryColor': '#45475a', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#89b4fa', 'lineColor': '#a6adc8', 'secondaryColor': '#313244', 'tertiaryColor': '#181825', 'fontFamily': 'Inter, sans-serif'}}}%%
 flowchart TD
-    Browser["Folder Chat — PENDING"] --> API["POST /folders/{folder_id}/ask"]
+    Browser["Folder Chat — VERIFIED"] --> API["POST /folders/{folder_id}/ask"]
     API --> Owner["Authenticate + Validate Folder Owner"]
     Owner --> PG[("Canonical PostgreSQL")]
     PG --> Scope["Direct Owned Ready File Set"]
@@ -154,7 +160,7 @@ flowchart TD
     classDef denied fill:#39303d,stroke:#f38ba8,stroke-width:1px,color:#cdd6f4;
 ```
 
-_Legend: canonical Drive, File Ask and internal scope/retrieval/grounding helpers are `VERIFIED`. Public Folder API is `VERIFIED`; runtime acceptance passed, accepted default-bridge preservation exception; its browser integration remains `PENDING`; the diagram shows their intended composition._
+_Legend: canonical Drive, File Ask and internal scope/retrieval/grounding helpers are `VERIFIED`. Public Folder API is `VERIFIED`; runtime acceptance passed, accepted default-bridge preservation exception; its browser integration and PLAN_01 are VERIFIED under Amendment 05 after integrated runtime acceptance and exact preservation._
 
 ### Responsibility Map
 
@@ -496,7 +502,7 @@ These are **six capability workstreams, not preassigned AMENDMENT numbers or art
 | Folder Composer & Chat            | `/drive/:id` bottom composer, `/drive/:id/chat`, one-time handoff, source display and stream isolation          | Browser-state, handoff/no-replay, auth/abort and multi-source rendering tests      |
 | Integrated Acceptance & Closure   | Real PostgreSQL/Qdrant/HTTP/packaged backend/production SPA, two-owner cases, quality/limits and preservation   | Full PLAN acceptance ledger, exact cleanup and documented remaining risk           |
 
-- Current workstream maturity: scope/retrieval/grounding VERIFIED through Amendments 01–03; Amendment 04 API/File route/token policy is VERIFIED with an accepted default-bridge preservation exception. Folder composer/chat PENDING; full PLAN closure outstanding.
+- Current workstream maturity: scope/retrieval/grounding VERIFIED through Amendments 01–03; Amendment 04 API/File route/token policy is VERIFIED with an accepted default-bridge preservation exception. Folder composer/chat and integrated PLAN_01 acceptance VERIFIED under Amendment 05; PHASE_03 remains BUILDING.
 
 ### Dependency Rules
 
@@ -651,7 +657,7 @@ These are **six capability workstreams, not preassigned AMENDMENT numbers or art
 
 ### Completion & Handoff
 
-- The PLAN is `BUILDING`: Amendments 01–03 verified internal canonical resolution, authorized retrieval/evaluation, shared grounding and unified File Ask citations/client compatibility with applicable local, packaged, real-store/HTTP/browser and exact preservation evidence. Amendment 04 API/File routing and approved 12,000 token policy passed runtime acceptance; the default-bridge preservation exception is accepted; Folder UI/chat and full PLAN closure remain outstanding; this does not close the PLAN or PHASE.
+- The PLAN is `VERIFIED`: all 21 criteria are reconciled in Amendment 05 Stage 02 CONTEXT/MANUAL using fresh executed evidence and explicitly attributed immutable prior evidence. Exact cleanup and fresh preservation passed; Amendment 04 retains its historical accepted bridge exception. PHASE_03 remains BUILDING; Project PLANS remain PENDING.
 - After approved Stage 01 work, Codex records results and **STOPS**. Stage 02 requires fresh approval per relevant AMENDMENT.
 - Final PLAN_01 status becomes `VERIFIED` only when all 21 criteria are reconciled with executed acceptance, approved decisions and preserved resources; incomplete gates leave it `IMPLEMENTED` at most once coding is finished.
 - Codex records chronological implementation/failures in CONTEXT and reproducible commands/expected results in MANUAL; neither is prefilled during planning.

@@ -155,6 +155,9 @@ test.each([null, other])(
     expect(html).toContain("Selected folder");
     expect(html).toContain("Canonical description");
     expect(html).toContain("Edit Folder");
+    expect(html.indexOf("Read-only file")).toBeLessThan(
+      html.indexOf("Ask this folder"),
+    );
     expect(html).toContain("New Folder");
     expect(html).toMatch(
       new RegExp(`href="${parent ? `/drive/${parent}` : "/drive"}"[^>]*>Up`),
@@ -183,7 +186,7 @@ test.each(["ready", "processing", "deleting"] as const)(
     expect(html.includes("Delete File")).toBe(status === "ready");
     expect(html.includes("Retry delete")).toBe(status === "deleting");
     expect(html).toContain(`href="/drive/file/${file.id}/chat"`);
-    expect(html).not.toContain("Ask");
+    expect(html).toContain("Ask this folder");
     expect(requests).toHaveLength(0);
   },
 );
@@ -221,7 +224,46 @@ test("foreign/missing 404 hides cached names and diagnostics; transport/invalid 
 
   expect(missing.html).toContain("Folder not found.");
   expect(missing.html).not.toContain("Selected folder");
+  expect(missing.html).not.toContain("Question");
   expect(transport.html).toContain("Retry");
   expect(transport.html).not.toContain("SECRET_DIAGNOSTIC");
   expect(invalid.html).toContain("Retry");
+});
+
+test("folder chat deep link renders idle canonical metadata and an escaped composer without folder-management nesting", async () => {
+  const { html, requests } = await render(`/drive/${id}/chat`, {
+    ...listing,
+    folder: {
+      ...folder,
+      name: "Canonical <script>folder</script>",
+    },
+    files: [file],
+  });
+
+  expect(html).toContain("Canonical &lt;script&gt;folder&lt;/script&gt;");
+  expect(html).not.toContain("<script>folder</script>");
+  expect(html).toContain(`href="/drive/${id}"`);
+  expect(html).toContain("Back to folder");
+  expect(html).toContain("Question");
+  expect(html).not.toContain("Answer complete");
+  expect(html).not.toContain("Read-only file");
+  expect(html).not.toContain("Upload File");
+  expect(html).not.toContain("New Folder");
+  expect(html).not.toContain("Edit Folder");
+  expect(requests).toHaveLength(0);
+});
+
+test("unavailable folder chat hides cached names and has no question composer", async () => {
+  const { html } = await render(
+    `/drive/${id}/chat`,
+    {
+      ...listing,
+      folder,
+    },
+    new FolderFailure(404, "FOLDER_NOT_FOUND"),
+  );
+
+  expect(html).toContain("Folder not found.");
+  expect(html).not.toContain("Selected folder");
+  expect(html).not.toContain("Question");
 });
