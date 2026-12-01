@@ -1,13 +1,15 @@
 import sys
-from collections.abc import Callable
-from time import perf_counter
 from uuid import UUID
+from time import perf_counter
+from collections.abc import Callable
 
-from app.pipeline.generation.gemini import GeminiFlashProvider
-from app.pipeline.generation.grounded import GroundedStream
+from app.pipeline.generation.sources import bind
 from app.pipeline.generation.prompt import FALLBACK
+from app.pipeline.generation.grounded import GroundedStream
+from app.pipeline.generation.gemini import GeminiFlashProvider
 
 from app.schemas.retrieval import RetrievedChunk
+from app.schemas.scope import AuthorizedFileScope, FileSource
 
 
 def check(provider: GeminiFlashProvider, question: str, chunks: list[RetrievedChunk],
@@ -15,8 +17,11 @@ def check(provider: GeminiFlashProvider, question: str, chunks: list[RetrievedCh
     """Verify one real grounded stream and exact trusted provenance without printing content."""
     started = perf_counter()
     deltas: list[str] = []
-    stream = GroundedStream(provider, question, chunks)
+    bound = bind(AuthorizedFileScope(
+        (FileSource(UUID(int=1), "Synthetic garden.md"),)), chunks)
+    stream = GroundedStream(provider, question, bound)
     try:
+        provider.preflight(stream.prompt, list(stream.contexts))
         deltas.extend(stream)
     finally:
         stream.close()
@@ -29,11 +34,11 @@ def check(provider: GeminiFlashProvider, question: str, chunks: list[RetrievedCh
     else:
         assert citations
 
-    sources = {chunk.chunk_index: chunk for chunk in chunks}
+    sources = dict(enumerate(chunks))
     for citation in citations:
         chunk = sources[citation.index]
         assert citation.model_dump() == dict(
-            index=chunk.chunk_index, page=chunk.page, heading=chunk.heading,
+            index=citation.index, file_id=chunk.file_id, file_name="Synthetic garden.md", chunk_index=chunk.chunk_index, page=chunk.page, heading=chunk.heading,
             section=chunk.section, excerpt=chunk.display_text,
         )
 

@@ -1,5 +1,5 @@
 from app.schemas.generation import Citation
-from app.schemas.retrieval import RetrievedChunk
+from app.pipeline.generation.sources import Source
 
 from app.errors.generation import GenerationError
 
@@ -8,21 +8,29 @@ PREFIX = "[[cite:"
 
 
 class CitationParser:
-    def __init__(self, chunks: list[RetrievedChunk]) -> None:
-        """Snapshot trusted provenance, rejecting ambiguous or mixed-file inputs."""
+    def __init__(self, sources: tuple[Source, ...]) -> None:
+        """Snapshot request-local provenance from validated, ranked bound sources."""
         self.sources: dict[int, Citation] = {}
-        files = {chunk.file_id for chunk in chunks}
-        if len(files) > 1:
+        if not isinstance(sources, tuple):
             raise GenerationError()
 
-        for chunk in chunks:
-            if chunk.chunk_index in self.sources:
+        identities = set()
+        for index, source in enumerate(sources):
+            if not isinstance(source, Source) or not isinstance(source.text, str):
                 raise GenerationError()
 
-            self.sources[chunk.chunk_index] = Citation(
-                index=chunk.chunk_index, page=chunk.page, heading=chunk.heading,
-                section=chunk.section, excerpt=chunk.display_text,
-            )
+            try:
+                citation = Citation.model_validate(
+                    source.citation.model_dump(warnings=False), strict=True)
+            except Exception:
+                raise GenerationError() from None
+
+            identity = (citation.file_id, citation.chunk_index)
+            if citation.index != index or identity in identities:
+                raise GenerationError()
+
+            identities.add(identity)
+            self.sources[index] = citation
 
         self.limit = max(self.sources, default=-1) + 1
         self.pending = ""

@@ -17,6 +17,9 @@ export const answerSchema = z.object({
 
 export const citationSchema = z.object({
   index: z.number().int().nonnegative(),
+  file_id: z.uuid(),
+  file_name: z.string().refine((name) => name.trim().length > 0),
+  chunk_index: z.number().int().nonnegative(),
   page: z.number().int().nullable(),
   heading: z.string().nullable(),
   section: z.string().nullable(),

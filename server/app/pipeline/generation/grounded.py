@@ -2,13 +2,13 @@ from time import perf_counter
 from collections.abc import Generator, Iterator
 
 from app.core.logging import get_logger
-
-from app.pipeline.generation.provider import LLMProvider
-from app.pipeline.generation.prompt import FALLBACK, build
-from app.pipeline.generation.citations import CitationParser
-
 from app.schemas.generation import Citation
-from app.schemas.retrieval import RetrievedChunk
+
+from app.pipeline.generation.sources import Source
+from app.pipeline.generation.input import assemble
+from app.pipeline.generation.provider import LLMProvider
+from app.pipeline.generation.prompt import AskScope, build
+from app.pipeline.generation.citations import CitationParser
 
 from app.errors.generation import GenerationError
 
@@ -16,19 +16,23 @@ logger = get_logger(__name__)
 
 
 class GroundedStream(Iterator[str]):
-    def __init__(self, provider: LLMProvider, question: str, chunks: list[RetrievedChunk]) -> None:
-        """Snapshot one file's inputs; yielded text is provisional until successful exhaustion.
+    def __init__(self, provider: LLMProvider, question: str, sources: tuple[Source, ...], scope: AskScope = AskScope.FILE) -> None:
+        """Capture bound sources; yielded text is provisional until successful exhaustion.
 
         Consume once and close on early exit. Citations become available only after
         exhaustion; any later failure invalidates all previously yielded text.
         """
-        if not question.strip():
+        if not question.strip() or not isinstance(scope, AskScope):
             raise GenerationError()
 
         self.provider = provider
         self.question = question
-        self.chunks = [chunk.model_copy(deep=True) for chunk in chunks]
-        self.parser = CitationParser(self.chunks)
+        self.parser = CitationParser(sources)
+        self.sources = sources
+        self.scope = scope
+        self.fallback = scope.value
+        self.prompt, contexts = build(question, sources, scope)
+        self.contexts = tuple(contexts)
         self._citations: list[Citation] | None = None
         self.iterator = self._run()
 
@@ -58,11 +62,18 @@ class GroundedStream(Iterator[str]):
         category = "failed"
         citations: list[Citation] = []
         try:
-            if not self.chunks:
-                yield FALLBACK
+            if not self.sources:
+                yield self.fallback
             else:
-                prompt, contexts = build(self.question, self.chunks)
-                stream = self.provider.stream_generate(prompt, contexts)
+                contexts = list(self.contexts)
+                assembled = assemble(self.prompt, contexts)
+                logger.info(
+                    "Grounded input sources=%d context_characters=%d "
+                    "input_characters=%d input_utf8_bytes=%d",
+                    len(self.sources), sum(map(len, contexts)),
+                    len(assembled), len(assembled.encode("utf-8")),
+                )
+                stream = self.provider.stream_generate(self.prompt, contexts)
                 position = 0
                 matches = True
                 substantive = False
@@ -71,7 +82,7 @@ class GroundedStream(Iterator[str]):
                         clean = self.parser.feed(delta)
                         if clean:
                             substantive = substantive or bool(clean.strip())
-                            matches = matches and clean == FALLBACK[position:position + len(
+                            matches = matches and clean == self.fallback[position:position + len(
                                 clean)]
                             position += len(clean)
 
@@ -80,14 +91,14 @@ class GroundedStream(Iterator[str]):
                     tail = self.parser.finish()
                     if tail:
                         substantive = substantive or bool(tail.strip())
-                        matches = matches and tail == FALLBACK[position:position + len(
+                        matches = matches and tail == self.fallback[position:position + len(
                             tail)]
                         position += len(tail)
 
                         yield tail
 
                     citations = self.parser.citations
-                    fallback = matches and position == len(FALLBACK)
+                    fallback = matches and position == len(self.fallback)
                     if not substantive or (fallback and citations) or (not fallback and not citations):
                         raise GenerationError()
                 finally:
@@ -107,7 +118,7 @@ class GroundedStream(Iterator[str]):
         finally:
             logger.info(
                 "Grounded generation category=%s sources=%d citations=%d indexes=%s elapsed=%.3fs",
-                category, len(self.chunks), len(citations),
+                category, len(self.sources), len(citations),
                 [citation.index for citation in citations], perf_counter() -
                 started,
             )

@@ -16,6 +16,7 @@ OPERATIONS = {
     ("GET", "/auth"), ("POST", "/auth/register"), ("POST", "/auth/verify"),
     ("POST", "/auth/resend"), ("POST", "/auth/login"), ("POST", "/auth/refresh"),
     ("POST", "/auth/logout"), ("GET", "/folders"), ("POST", "/folders"),
+    ("POST", "/folders/{folder_id}/ask"),
     ("GET", "/folders/{folder_id}"), ("PATCH", "/folders/{folder_id}"),
     ("POST", "/files"), ("GET",
                          "/files/{file_id}"), ("PATCH", "/files/{file_id}"),
@@ -42,9 +43,9 @@ class ApiContractTests(unittest.TestCase):
                       for method in operations if method in {"get", "post", "patch", "delete", "put", "head", "options"}}
         self.assertEqual(set(registered), OPERATIONS)
         self.assertEqual(documented, OPERATIONS)
-        self.assertEqual(len(registered), 18)
+        self.assertEqual(len(registered), 19)
         self.assertEqual(Counter(path.split("/")[1] for _, path in registered),
-                         {"system": 2, "auth": 7, "folders": 4, "files": 5})
+                         {"system": 2, "auth": 7, "folders": 5, "files": 5})
         self.assertNotIn("/drive", schema["paths"])
         self.assertNotIn("/files/{file_id}/query", schema["paths"])
         self.assertFalse({"QueryResponse", "ScoredChunk"} &
@@ -52,7 +53,7 @@ class ApiContractTests(unittest.TestCase):
 
     def test_retired_routes_are_framework_404_without_dispatch(self):
         with closing(TestClient(app)) as client, patch("app.pipeline.folders.postgres") as postgres, patch(
-                "app.routers.files.retrieve") as retrieve, patch("app.routers.files.ready") as ready, patch(
+                "app.routers.files.retrieve") as retrieve, patch("app.routers.files.ready_source") as ready, patch(
                 "app.routers.files.GeminiFlashProvider") as provider, patch("app.routers.files.current") as current:
             for method, path in (("GET", "/drive"), ("GET", f"/drive?folder_id={uuid4()}"),
                                  ("POST", f"/files/{uuid4()}/query"), ("POST", "/files/not-a-uuid/query")):

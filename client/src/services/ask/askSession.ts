@@ -11,6 +11,13 @@ import { createAnswerStream } from "@utils/stream/answerStream";
 
 export type AskStatus = "idle" | "streaming" | "success" | "error";
 
+export type AskKind = "file" | "folder";
+
+export interface AskTarget {
+  kind: AskKind;
+  id: string;
+}
+
 export interface AskState {
   error?: string;
   httpFailure?: AskHttpFailure;
@@ -34,7 +41,7 @@ export interface AskSession {
   reset(): void;
   getSnapshot(): AskState;
   submit(question: string): Promise<void>;
-  setScope(fileId: string | undefined): void;
+  setScope(target: AskTarget | string | undefined): void;
   subscribe(listener: AskListener): AskListener;
 }
 
@@ -53,7 +60,7 @@ export const createAskSession = (
   options: AskSessionOptions = {},
 ): AskSession => {
   let state = idle;
-  let scope: string | undefined;
+  let scope: AskTarget | undefined;
   let controller: AbortController | undefined;
   let activeReader: ReadableStreamDefaultReader<Uint8Array> | undefined;
 
@@ -129,7 +136,8 @@ export const createAskSession = (
     });
 
     try {
-      const response = await fetch.post(`/files/${scope}/ask`, form.data, {
+      const path = scope.kind === "file" ? "files" : "folders";
+      const response = await fetch.post(`/${path}/${scope.id}/ask`, form.data, {
         isProtected: true,
         signal: owner.signal,
       });
@@ -239,12 +247,20 @@ export const createAskSession = (
 
   const getSnapshot = () => (options.current?.() === false ? idle : state);
 
-  const setScope = (fileId: string | undefined) => {
-    if (scope === fileId) {
+  const setScope = (target: AskTarget | string | undefined) => {
+    const next =
+      typeof target === "string"
+        ? {
+            kind: "file" as const,
+            id: target,
+          }
+        : target;
+
+    if (scope?.kind === next?.kind && scope?.id === next?.id) {
       return;
     }
 
-    scope = fileId;
+    scope = next;
     reset();
   };
 

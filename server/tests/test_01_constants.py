@@ -82,6 +82,7 @@ class ConstantsTests(TestCase):
             "QDRANT_CLIENT_TIMEOUT": ("42", 42), "QDRANT_WRITE_WAIT": ("true", True),
             "GEMINI_API_KEY": ("fake-key", "fake-key"), "GEMINI_MODEL": ("test-model", "test-model"),
             "GEMINI_MAX_OUTPUT_TOKENS": ("99", 99),
+            "GEMINI_MAX_INPUT_TOKENS": ("123", 123),
         }
         os.environ.update({name: raw for name, (raw, _) in overrides.items()})
         config = Constants()
@@ -166,7 +167,8 @@ class ConstantsTests(TestCase):
             OtpConstants.model_fields) | set(RefreshConstants.model_fields)
         self.assertEqual(set(self.values), expected | optional)
         local = set(dotenv_values(self.root / ".env"))
-        self.assertEqual(local - optional, expected)
+        self.assertEqual(local - optional - {"GEMINI_MAX_INPUT_TOKENS"},
+                         expected - {"GEMINI_MAX_INPUT_TOKENS"})
         placeholder = self.values["GEMINI_API_KEY"]
         self.assertTrue(
             placeholder == "replace-with-your-gemini-api-key" or

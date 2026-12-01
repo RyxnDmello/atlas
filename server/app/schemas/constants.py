@@ -53,6 +53,7 @@ class GeminiConstants(BaseModel):
     GEMINI_API_KEY: SecretStr
     GEMINI_MODEL: str = Field(min_length=1)
     GEMINI_MAX_OUTPUT_TOKENS: int = Field(default=2048, gt=0)
+    GEMINI_MAX_INPUT_TOKENS: int = Field(default=12000, gt=0)
 
     @field_validator("GEMINI_API_KEY", "GEMINI_MODEL")
     @classmethod

@@ -48,6 +48,7 @@ class GenerationTests(TestCase):
             "GEMINI_API_KEY": "secret-key-sentinel",
             "GEMINI_MODEL": "configured-model",
             "GEMINI_MAX_OUTPUT_TOKENS": "73",
+            "GEMINI_MAX_INPUT_TOKENS": "100",
         }))
         self.factory = self.scope.enter_context(
             patch("app.pipeline.generation.gemini.genai.Client"))
@@ -56,11 +57,21 @@ class GenerationTests(TestCase):
         self.stream.__enter__.return_value = self.stream
         self.events = [start(), delta("answer-sentinel"), completed()]
         self.stream.__iter__.side_effect = lambda: iter(self.events)
+        self.client.models.count_tokens.return_value.total_tokens = 10
         self.provider = GeminiFlashProvider()
 
     def output(self, prompt="prompt-sentinel", chunks=None):
         """Exhaust the provider using private content sentinels."""
-        return list(self.provider.stream_generate(prompt, ["context-sentinel"] if chunks is None else chunks))
+        chunks = ["context-sentinel"] if chunks is None else chunks
+        if prompt.strip():
+            self.prepare(prompt, chunks)
+
+        return list(self.provider.stream_generate(prompt, chunks))
+
+    def prepare(self, prompt, chunks):
+        """Run mocked preflight, then measure generation resource ownership independently."""
+        self.provider.preflight(prompt, chunks)
+        self.factory.return_value.__exit__.reset_mock()
 
     def closed(self) -> None:
         """Require both stream and client context managers to exit exactly once."""
@@ -186,7 +197,7 @@ class GenerationTests(TestCase):
                 self.assertTrue(caught.exception.__suppress_context__)
 
         self.assertEqual(self.stream.__exit__.call_count, 2)
-        self.assertEqual(self.factory.return_value.__exit__.call_count, 2)
+        self.assertEqual(self.factory.return_value.__exit__.call_count, 1)
 
     def test_request_failure_closes_client(self) -> None:
         """Release the client if obtaining a stream fails."""
@@ -206,6 +217,7 @@ class GenerationTests(TestCase):
             raise httpx.ReadTimeout("sensitive-error-sentinel")
 
         self.stream.__iter__.side_effect = events
+        self.prepare("question", [])
         iterator = self.provider.stream_generate("question", [])
         self.assertEqual(next(iterator), "partial")
         with self.assertRaises(GenerationError):
@@ -215,6 +227,7 @@ class GenerationTests(TestCase):
 
     def test_early_close_releases_stream_and_client(self) -> None:
         """Support consumer cancellation without draining the remote response."""
+        self.prepare("question", [])
         iterator = self.provider.stream_generate("question", [])
         self.assertEqual(next(iterator), "answer-sentinel")
         assert isinstance(iterator, Generator)
@@ -232,6 +245,8 @@ class SDKTransportTests(TestCase):
         def respond(request):
             """Return a retryable upstream error containing a sensitive sentinel."""
             requests.append(request)
+            if request.url.path.endswith(":countTokens"):
+                return httpx.Response(200, json={"totalTokens": 10})
 
             return httpx.Response(503, json={"error": {"code": 503, "message": "sensitive-error-sentinel", "status": "UNAVAILABLE"}})
 
@@ -242,7 +257,8 @@ class SDKTransportTests(TestCase):
 
         def client(**kwargs):
             """Keep the provider's real SDK options and replace only its HTTP transport."""
-            kwargs["http_options"].httpx_client = transport
+            kwargs["http_options"].httpx_client = httpx.Client(
+                transport=httpx.MockTransport(respond))
 
             instance = constructor(**kwargs)
             instance.close = MagicMock(wraps=instance.close)
@@ -252,21 +268,27 @@ class SDKTransportTests(TestCase):
 
         with patch.dict(os.environ, {
             "GEMINI_API_KEY": "secret-key-sentinel", "GEMINI_MODEL": "configured-model",
-            "GEMINI_MAX_OUTPUT_TOKENS": "2048", "GOOGLE_GENAI_DEBUG": "1",
+            "GEMINI_MAX_OUTPUT_TOKENS": "2048", "GEMINI_MAX_INPUT_TOKENS": "100", "GOOGLE_GENAI_DEBUG": "1",
         }), patch("app.pipeline.generation.gemini.genai.Client", side_effect=client):
             with self.assertLogs(level="DEBUG") as logs:
                 with self.assertRaises(GenerationError):
-                    list(GeminiFlashProvider().stream_generate(
+                    provider = GeminiFlashProvider()
+                    provider.preflight("prompt-sentinel", ["context-sentinel"])
+                    list(provider.stream_generate(
                         "prompt-sentinel", ["context-sentinel"]))
 
-        self.assertEqual(len(requests), 1)
-        payload = json.loads(requests[0].content)
+        self.assertEqual(len(requests), 2)
+        payload = json.loads(requests[1].content)
+        counted = json.loads(requests[0].content)
+        self.assertEqual(counted["contents"][0]["parts"]
+                         [0]["text"], payload["input"])
         self.assertEqual(payload["model"], "configured-model")
         self.assertTrue(payload["stream"])
         self.assertFalse(payload["store"])
         self.assertEqual(payload["generation_config"],
                          {"max_output_tokens": 2048})
-        closers[0].assert_called_once()
+        for close in closers:
+            close.assert_called_once()
         for value in ("secret-key-sentinel", "prompt-sentinel", "context-sentinel", "sensitive-error-sentinel"):
             self.assertNotIn(value, "\n".join(logs.output))
 
@@ -295,21 +317,31 @@ class SDKTransportTests(TestCase):
         response = httpx.Response(200, headers={
                                   "content-type": "text/event-stream"}, stream=httpx.ByteStream(body.encode()))
         self.assertFalse(response.is_closed)
-        transport = httpx.Client(
-            transport=httpx.MockTransport(lambda request: response))
+
+        def respond(request):
+            """Return count JSON or generation SSE without a provider network call."""
+            if request.url.path.endswith(":countTokens"):
+                return httpx.Response(200, json={"totalTokens": 2})
+
+            return response
+
+        transport = httpx.Client(transport=httpx.MockTransport(respond))
         self.addCleanup(transport.close)
         constructor = genai.Client
 
         def client(**kwargs):
             """Inject mock HTTP while preserving production client options."""
-            kwargs["http_options"].httpx_client = transport
+            kwargs["http_options"].httpx_client = httpx.Client(
+                transport=httpx.MockTransport(respond))
 
             return constructor(**kwargs)
 
         with patch.dict(os.environ, {
-            "GEMINI_API_KEY": "fake-key", "GEMINI_MODEL": "configured-model", "GEMINI_MAX_OUTPUT_TOKENS": "2048",
+            "GEMINI_API_KEY": "fake-key", "GEMINI_MODEL": "configured-model", "GEMINI_MAX_OUTPUT_TOKENS": "2048", "GEMINI_MAX_INPUT_TOKENS": "100",
         }), patch("app.pipeline.generation.gemini.genai.Client", side_effect=client):
-            self.assertEqual(list(GeminiFlashProvider().stream_generate(
+            provider = GeminiFlashProvider()
+            provider.preflight("synthetic", [])
+            self.assertEqual(list(provider.stream_generate(
                 "synthetic", [])), ["first", "second"])
 
         self.assertTrue(response.is_closed)

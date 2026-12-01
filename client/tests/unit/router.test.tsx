@@ -25,7 +25,8 @@ const user = {
   email: "canonical@example.test",
 };
 const folderPath = "/drive/00000000-0000-4000-8000-000000000005";
-const filePath = "/drive/file/00000000-0000-4000-8000-000000000005";
+const filePath = "/drive/file/00000000-0000-4000-8000-000000000005/chat";
+const chatPath = `${folderPath}/chat`;
 const paths = [
   "/",
   "/login",
@@ -34,9 +35,13 @@ const paths = [
   "/drive",
   folderPath,
   filePath,
+  chatPath,
 ];
 const protectedPath = (path: string) =>
-  path === "/drive" || path === folderPath || path === filePath;
+  path === "/drive" ||
+  path === folderPath ||
+  path === filePath ||
+  path === chatPath;
 
 const createTestRouter = (path: string) => {
   return createRouter({
@@ -92,8 +97,13 @@ for (const path of paths) {
       } else if (status === "error") {
         expect(html).toContain("Retry session check");
         expect(html).not.toContain("<form");
-      } else if (status === "authenticated" && path === filePath) {
-        expect(html).toContain("Loading file");
+      } else if (
+        status === "authenticated" &&
+        (path === filePath || path === chatPath)
+      ) {
+        expect(html).toContain(
+          path === filePath ? "Loading file" : "Loading folder",
+        );
         expect(html).not.toContain("Question");
       } else if (status === "authenticated" && protectedPath(path)) {
         expect(html).toContain("canonical@example.test");
@@ -126,8 +136,11 @@ test.each([
   "/dashboard",
   "/unknown",
   "/drive/invalid",
+  "/drive/invalid/chat",
   "/drive/file",
   "/drive/file/invalid",
+  "/drive/file/invalid/chat",
+  filePath.replace("/chat", ""),
 ])(
   "%s has a neutral not-found result without protected content",
   async (path) => {
@@ -145,32 +158,33 @@ test.each([
   },
 );
 
-test("the generated route tree registers the seven approved routes including file detail", () => {
+test("the generated route tree registers the eight approved routes including independent folder chat", () => {
   const router = createTestRouter("/");
 
   expect(Object.keys(router.routesByPath).sort()).toEqual([
     "/",
     "/drive",
     "/drive/$id",
-    "/drive/file/$id",
+    "/drive/$id/chat",
+    "/drive/file/$id/chat",
     "/login",
     "/register",
     "/verify",
   ]);
 });
 
-test("the drive parent owns only an Outlet and three independent child pages", () => {
+test("the drive parent owns the existing provider and three top-level children", () => {
   const router = createTestRouter("/drive");
   const parent = router.routesById["/drive"];
 
-  expect(parent.options.component).toBe(Outlet);
+  expect(parent.options.component?.name).toBe("DriveLayout");
   expect(parent.options.loader).toBeUndefined();
   expect(parent.options.beforeLoad).toBeUndefined();
   expect(
     Object.values(parent.children ?? {})
       .map((route) => route.id)
       .sort(),
-  ).toEqual(["/drive/", "/drive/$id", "/drive/file/$id"]);
+  ).toEqual(["/drive/", "/drive/$id", "/drive/file/$id/chat"]);
 
   const target = router.buildLocation({
     to: "/drive",
@@ -179,13 +193,38 @@ test("the drive parent owns only an Outlet and three independent child pages", (
   expect(target.pathname).toBe("/drive");
 });
 
+test("the folder layout owns only an Outlet with separate browsing and chat children", () => {
+  const router = createTestRouter(folderPath);
+  const layout = router.routesById["/drive/$id"];
+
+  expect(layout.options.component).toBe(Outlet);
+  expect(layout.options.loader).toBeUndefined();
+  expect(layout.options.beforeLoad).toBeUndefined();
+  expect(
+    Object.values(layout.children ?? {})
+      .map((route) => route.id)
+      .sort(),
+  ).toEqual(["/drive/$id/", "/drive/$id/chat"]);
+
+  const target = router.buildLocation({
+    to: "/drive/$id",
+    params: {
+      id: folderPath.split("/")[2],
+    },
+  });
+
+  expect(target.pathname).toBe(folderPath);
+});
+
 test.each([
   ["/drive", "/drive/"],
   ["/drive/", "/drive/"],
-  [folderPath, "/drive/$id"],
-  [`${folderPath}/`, "/drive/$id"],
-  [filePath, "/drive/file/$id"],
-  [`${filePath}/`, "/drive/file/$id"],
+  [folderPath, "/drive/$id/"],
+  [`${folderPath}/`, "/drive/$id/"],
+  [chatPath, "/drive/$id/chat"],
+  [`${chatPath}/`, "/drive/$id/chat"],
+  [filePath, "/drive/file/$id/chat"],
+  [`${filePath}/`, "/drive/file/$id/chat"],
 ] as const)("%s matches exactly its nested page %s", (path, leaf) => {
   const router = createTestRouter(path);
   const matches = router.matchRoutes(path);
@@ -193,6 +232,7 @@ test.each([
   expect(matches.map((match) => match.routeId)).toEqual([
     "__root__",
     "/drive",
+    ...(leaf.startsWith("/drive/$id/") ? (["/drive/$id"] as const) : []),
     leaf,
   ]);
 });
@@ -209,8 +249,10 @@ test("the route directory contains no old flat or unintended route definitions",
 
   expect(files).toEqual([
     "__root.tsx",
-    "drive/$id.tsx",
-    "drive/file/$id.tsx",
+    "drive/$id/chat/route.tsx",
+    "drive/$id/index.tsx",
+    "drive/$id/route.tsx",
+    "drive/file/$id/chat/route.tsx",
     "drive/index.tsx",
     "drive/route.tsx",
     "index.tsx",
@@ -219,4 +261,32 @@ test("the route directory contains no old flat or unintended route definitions",
     "verify.tsx",
   ]);
   expect(existsSync(new URL("drive.tsx", directory))).toBe(false);
+});
+
+test("memory history preserves canonical file chat and folder destinations without replay", () => {
+  const history = createMemoryHistory({
+    initialEntries: [folderPath, filePath],
+    initialIndex: 1,
+  });
+  const router = createTestRouter(filePath);
+  const leaf = () =>
+    router.matchRoutes(history.location.pathname).at(-1)?.routeId;
+
+  expect(leaf()).toBe("/drive/file/$id/chat");
+
+  history.back();
+
+  expect(history.location.pathname).toBe(folderPath);
+  expect(leaf()).toBe("/drive/$id/");
+
+  history.forward();
+
+  expect(history.location.pathname).toBe(filePath);
+  expect(leaf()).toBe("/drive/file/$id/chat");
+  expect(
+    router.routesById["/drive/file/$id/chat"].options.loader,
+  ).toBeUndefined();
+  expect(
+    router.routesById["/drive/file/$id/chat"].options.beforeLoad,
+  ).toBeUndefined();
 });

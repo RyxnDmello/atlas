@@ -41,7 +41,7 @@ export default function FolderListing({ data, refresh }: FolderListingProps) {
         <li key={file.id} className="space-y-1 p-3">
           <Link
             className="font-medium underline"
-            to="/drive/file/$id"
+            to="/drive/file/$id/chat"
             params={{
               id: file.id,
             }}

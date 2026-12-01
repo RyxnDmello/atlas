@@ -5,12 +5,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.core.runtime import postgres, storage
-
+from app.schemas.scope import FileSource
 from app.schemas.files.metadata import FilePatch
 from app.schemas.files.response import FileResponse
 
 from app.models.postgres import File
+from app.core.runtime import postgres, storage
 
 from app.errors.postgres import PostgresOperationError
 from app.errors.file import FileNotFoundError, FileNotReadyError
@@ -37,6 +37,11 @@ def read(owner_id: UUID, file_id: UUID) -> FileResponse:
 
 
 def ready(owner_id: UUID, file_id: UUID) -> UUID:
+    """Retain the UUID-only authorization interface for existing callers."""
+    return ready_source(owner_id, file_id).file_id
+
+
+def ready_source(owner_id: UUID, file_id: UUID) -> FileSource:
     """Authorize at request start and release the read session before any RAG work."""
     try:
         with postgres().session() as session:
@@ -47,7 +52,7 @@ def ready(owner_id: UUID, file_id: UUID) -> UUID:
             if file.status != "ready":
                 raise FileNotReadyError()
 
-            return file.id
+            return FileSource(file_id=file.id, file_name=file.name)
     except SQLAlchemyError:
         raise PostgresOperationError() from None
 

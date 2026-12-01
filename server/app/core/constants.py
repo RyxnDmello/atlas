@@ -130,6 +130,7 @@ class _Gemini:
         self.GEMINI_API_KEY: SecretStr = config.GEMINI_API_KEY
         self.GEMINI_MODEL = config.GEMINI_MODEL
         self.GEMINI_MAX_OUTPUT_TOKENS = config.GEMINI_MAX_OUTPUT_TOKENS
+        self.GEMINI_MAX_INPUT_TOKENS = config.GEMINI_MAX_INPUT_TOKENS
 
 
 class _Cors:

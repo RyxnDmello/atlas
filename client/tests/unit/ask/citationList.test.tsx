@@ -8,6 +8,9 @@ import type { Citation } from "@schemas/ask/ask";
 const citations: Citation[] = [
   {
     index: 7,
+    file_id: "25bca73f-3610-443c-9f74-8c2c2f91a54c",
+    file_name: "Synthetic <file>.md",
+    chunk_index: 7,
     page: 0,
     heading: "<Heading>",
     section: "",
@@ -15,6 +18,9 @@ const citations: Citation[] = [
   },
   {
     index: 2,
+    file_id: "25bca73f-3610-443c-9f74-8c2c2f91a54c",
+    file_name: "Synthetic <file>.md",
+    chunk_index: 7,
     page: -2,
     heading: null,
     section: null,
@@ -31,6 +37,9 @@ test("preserves backend order, indexes, nullable values and escaped excerpt whit
   );
   expect(html).not.toContain("<script>");
   expect(html).toContain("&lt;Heading&gt;");
+  expect(html).toContain("Synthetic &lt;file&gt;.md");
+  expect(html).toContain("Chunk: ");
+  expect(html).not.toContain("<file>");
   expect(html).toContain('class="inline">0</dd>');
   expect(html).toContain('class="inline">-2</dd>');
   expect(html.match(/Heading: /g)).toHaveLength(1);
@@ -47,6 +56,9 @@ test("null metadata is omitted and empty citations produce no markup", () => {
       citations={[
         {
           index: 0,
+          file_id: "25bca73f-3610-443c-9f74-8c2c2f91a54c",
+          file_name: "Synthetic <file>.md",
+          chunk_index: 7,
           page: null,
           heading: null,
           section: null,
