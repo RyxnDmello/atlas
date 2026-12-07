@@ -1,0 +1,902 @@
+# PHASE_03_PLAN_02 — Projects Foundation & Membership
+
+| Field                  | PLAN Contract                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| PHASE                  | [PHASE_03 — Folder & Project RAG](../PHASE_03.md)                                                                              |
+| PLAN                   | `PHASE_03_PLAN_02 — Projects Foundation & Membership`                                                                          |
+| PLAN Status            | `BUILDING` — Amendment 01 persistence `VERIFIED`; CRUD `VERIFIED` with an accepted bridge-ID preservation exception; remaining workstreams pending |
+| Verified Prerequisites | PHASE_01 single-file RAG; PHASE_02 authenticated Drive; PHASE_03_PLAN_01 single-level Folder RAG                               |
+| Primary Outcome        | Authenticated Project CRUD and direct file/folder membership with verified relational integrity                                |
+| Canonical Authority    | PostgreSQL identity, ownership, Projects, direct memberships, Drive metadata and file lifecycle                                |
+| Retrieval Authority    | Preserve verified File/Folder RAG; no Project retrieval in this PLAN                                                           |
+| Delivery Model         | Five cohesive capability workstreams; actual AMENDMENT IDs assigned chronologically when authorized                            |
+| Execution Gate         | Approved focused AMENDMENT; Stage 01 local checks; separate approval for Stage 02/live checks                                  |
+
+- **Role:** This PLAN defines the approved architectural destination, technical contracts, delivery boundaries and acceptance for PLAN_02. It is not an execution record or implementation authorization.
+- **Instructions:** [Root AGENTS](../../../AGENTS.md) · [Server AGENTS](../../../server/AGENTS.md) · [Client AGENTS](../../../client/AGENTS.md) for client regressions · [RAG SKILL](../../../.agents/skills/rag/SKILL.md) for affected RAG regressions, not primary Project CRUD guidance.
+- **Predecessor:** [PHASE_03_PLAN_01](../PLAN_01/PHASE_03_PLAN_01.md) is `VERIFIED`; PHASE_03 remains `BUILDING`.
+- **Later PLANS:** PLAN_03 owns recursive live Project scope and Project Ask; PLAN_04 owns Projects UI and PHASE-wide acceptance. Both remain `PENDING`.
+- **Architecture:** Discussions 01–05 and 07 approved; Discussion 06 scalability enhancements deferred. Amendment 01 approves the File composite uniqueness correction; source and installed predecessor evidence agree (Section 5).
+- **Evidence:** Actual changes, checks, failures and reproduction belong to Codex-owned `PHASE_03_PLAN_02_CONTEXT.md` and `PHASE_03_PLAN_02_MANUAL.md`, created at their proper authorized lifecycle stages.
+
+---
+
+## 1. PLAN Objective & Completion Boundary
+
+**Objective:** Establish an authenticated, canonical Project domain in PostgreSQL, allowing users to manage independent Projects and reference existing owned Drive files/folders without copying or relocating resources.
+
+### Required End State
+
+- **Project Persistence:** Independent, single-owner Projects with stable UUIDs, name, optional description and metadata timestamps.
+- **Project CRUD:** Create, list, inspect, update and delete owned Projects through authenticated APIs.
+- **Direct Membership:** Add, list and remove explicit file/folder UUID references through separate typed relations.
+- **Relational Integrity:** Native uniqueness, same-owner composite foreign keys and database-managed association cleanup.
+- **Live Metadata:** Resolve current canonical resource metadata, including file lifecycle status; never store metadata snapshots as membership truth.
+- **Lifecycle:** Preserve existing Drive ingestion, deletion and compensation; remove direct references atomically when canonical rows are physically deleted.
+- **Concurrency:** Idempotent membership mutations and predictable transaction ordering under competing requests.
+- **Acceptance:** Packaged backend, actual PostgreSQL, relevant real-store Drive lifecycle checks, actual HTTP and independent PLAN acceptance under separate approval gates.
+
+### Completion Boundary
+
+- PLAN_02 is **not complete** when only the schema exists, CRUD works in mocks, or membership endpoints have been registered.
+- All 11 new operations, native relational constraints, lifecycle/concurrency contracts and applicable Section 14 criteria must pass at their stated evidence boundaries.
+- PLAN_02 is `BUILDING` after authorized persistence and CRUD implementation. Code existence alone does not justify `VERIFIED`.
+- Completion does **not** complete PHASE_03; PLAN_03 and PLAN_04 remain independent.
+
+---
+
+## 2. Verified Prerequisites & Authority
+
+### Inherited Baseline
+
+| Area        | Verified Behavior                                                              | PLAN_02 Treatment                                         |
+| ----------- | ------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| Identity    | PostgreSQL users, JWT, refresh sessions and verified-user authorization        | Reuse existing authentication and privacy boundaries      |
+| Drive       | Canonical file/folder UUIDs, ownership, hierarchy, metadata and lifecycle      | Reference existing resources; preserve all Drive behavior |
+| Persistence | SQLAlchemy, PostgreSQL, explicit Alembic migrations through `0002_drive`       | Add Project relations; preserve canonical data/history    |
+| File Ask    | Exact-file owner/ready gate; default k=5, allowed 1–20                         | Preserve endpoint, retrieval, fallback and SSE            |
+| Folder Ask  | Immediate owned ready files; global k=12; maximum 100 eligible files           | Preserve scope, limits, fallback and SSE                  |
+| RAG         | Docling, BGE-M3 1024-d dense, Qdrant cosine, Gemini, eight-field citations     | No new indexing, retrieval, provenance or provider work   |
+| Browser     | React/Vite/TanStack Router, eight canonical SPA routes, authenticated HTTP/SSE | Preserve; Project UI belongs to PLAN_04                   |
+| Evidence    | PLAN_01 integrated acceptance and exact preservation; 19 backend operations    | Historical baseline; verify affected regressions          |
+
+- PLAN_01 Amendment 05 recorded 321 packaged backend tests, 476 client tests, 167 deterministic real-store ASGI assertions, 26 native HTTP checks and production-browser acceptance.
+- Its 30 Amendment criteria and 21 PLAN criteria were reconciled at their stated evidence boundaries. See [CONTEXT](../PLAN_01/PHASE_03_PLAN_01_CONTEXT.md) and [MANUAL](../PLAN_01/PHASE_03_PLAN_01_MANUAL.md).
+- Historical Amendment 04 default Docker bridge comparison remains literally `FAILED`, with a narrowly accepted exception. Amendment 05 independently passed exact preservation.
+- The earlier PHASE_02 builder-cache exception also remains historical. Neither exception grants a future waiver.
+- These are recorded prior results, not PLAN_02 execution. No previous live-provider allowance carries forward.
+- Expected implementation branch: `phase-03/plan-02`. Inspect actual local branch, status, history, diff and remote alignment before authorized work; no implicit branch operation.
+
+### Documentation Alignment Prerequisite
+
+| Governing Source | PLAN_02 Alignment                                                          |
+| ---------------- | -------------------------------------------------------------------------- |
+| Root AGENTS      | Global governance, milestone status and Project/Drive ownership boundary   |
+| Server AGENTS    | Persistence, direct membership, lifecycle, HTTP and verification           |
+| Client AGENTS    | Verified File/Folder client; no Project integration in PLAN_02/03          |
+| RAG SKILL        | Preserve verified retrieval and provenance; no Project CRUD contract       |
+| PHASE_03         | Approved Project architecture, PLAN responsibilities and 19 PHASE criteria |
+
+- The prepared Project reference copies have been reconciled for PLAN_02. Their preparation is not evidence of repository integration.
+- Inspect applicable repository instructions and report any discrepancy before implementation. Do not silently override existing `LOCKED` contracts.
+- Keep exact PLAN_02 schema, DTO, API, transaction and acceptance requirements in this PLAN; avoid duplicating them across AGENTS/SKILL.
+- Documentation approval does not authorize application changes. Reconcile repository documentation only with the appropriate scope authorization.
+- Amendment 01 verified the approved File correction, packaged source and disposable native migration/integrity matrix with exact preservation. Amendment 02 separately approved and executed normal migration to `0003_projects` and server promotion/consolidation after native acceptance and recovery rehearsal. Amendment 02 is VERIFIED with an owner-approved bridge-ID preservation exception; the literal comparison remains FAILED.
+
+---
+
+## 3. Scope & Explicit Exclusions
+
+### In Scope
+
+- Canonical `projects`, `project_files` and `project_folders` models, registration, constraints and approved indexes.
+- One additive `0003_projects` migration, subject to prerequisite reconciliation and explicit execution approval.
+- Five authenticated Project CRUD and six direct membership operations.
+- Request/response DTOs, sanitized structured errors and a narrow `PUT` CORS allow-list extension.
+- Owner-scoped canonical metadata reads using SQL joins; no per-resource query loop.
+- Idempotent additions/removals, lifecycle admission checks and targeted mutation locks.
+- Database-managed cleanup for Project deletion, normal canonical file deletion and failed-upload compensation.
+- Native PostgreSQL integrity/concurrency evidence, packaged/API checks, relevant regressions and exact preservation.
+
+### Explicit Exclusions
+
+| Capability                                                                | PLAN_02 Boundary                                            |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Recursive folder expansion, effective ready-file set and Project Ask      | PLAN_03                                                     |
+| Project overview, membership selector, Project chat and SPA routes/hooks  | PLAN_04                                                     |
+| Pagination, cursor tokens, quotas, counts, advanced sorting/filtering     | Deferred until advanced MVP; no fixed collection limit here |
+| Caching, performance benchmarking or speculative query optimization       | Deferred; retain essential relational indexes and joins     |
+| Batch membership mutations, hierarchy snapshots or descendant persistence | Not required                                                |
+| Project embedding/reindexing, new Qdrant collection/payload membership    | Excluded; PostgreSQL owns references                        |
+| New retrieval tuning, hybrid/rerank, provider/prompt/citation changes     | Not authorized                                              |
+| Folder deletion, file/folder movement, sharing, teams or ACLs             | Outside approved PHASE_03 scope                             |
+| Persistent originals, preview/download, versioning, trash/restore         | Outside approved PHASE_03 scope                             |
+| Entire-drive Ask, arbitrary file-ID scope, persistent conversation memory | Outside PLAN_02                                             |
+| Redis, workers, custom triggers, event bus, new framework or microservice | Not authorized                                              |
+
+---
+
+## 4. Architecture & Ownership Boundaries
+
+### Data Flow
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1e2e', 'primaryColor': '#45475a', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#89b4fa', 'lineColor': '#a6adc8', 'secondaryColor': '#313244', 'tertiaryColor': '#181825', 'fontFamily': 'Inter, sans-serif'}}}%%
+flowchart TD
+    Caller["Authenticated API Caller"] --> API["Project CRUD / Membership API"]
+    API --> Auth["Verified User + Validated Input"]
+    Auth --> Domain["Owner-Scoped Project Domain"]
+    Domain --> PG[("PostgreSQL Projects + Direct References")]
+    PG --> Drive[("Canonical Users / Files / Folders")]
+    PG --> Result["Project / Live Membership DTO"]
+    Result --> Caller
+    Domain -.->|missing or foreign| Deny["Privacy-Safe 404"]
+    Domain -.->|deleting on attachment| Conflict["409 FILE_DELETING"]
+    PG -.-> Future["PLAN_03 — Authorized Recursive Scope"]
+    Future -.-> Retrieval["Verified RAG Foundation"]
+    class Caller client;
+    class API,Domain,Result planned;
+    class Auth service;
+    class PG,Drive storage;
+    class Retrieval verified;
+    class Future planned;
+    class Conflict caution;
+    class Deny denied;
+    classDef client fill:#2b3046,stroke:#89b4fa,stroke-width:1px,color:#cdd6f4;
+    classDef service fill:#2c3642,stroke:#94e2d5,stroke-width:1px,color:#cdd6f4;
+    classDef storage fill:#332e46,stroke:#cba6f7,stroke-width:1px,color:#cdd6f4;
+    classDef verified fill:#2e363c,stroke:#a6e3a1,stroke-width:1px,color:#cdd6f4;
+    classDef planned fill:#30323f,stroke:#b4befe,stroke-width:1px,color:#cdd6f4;
+    classDef caution fill:#38362e,stroke:#f9e2af,stroke-width:1px,color:#cdd6f4;
+    classDef denied fill:#39303d,stroke:#f38ba8,stroke-width:1px,color:#cdd6f4;
+```
+
+_Legend: Project components are planned, not implemented. Dotted future scope/retrieval connections belong to PLAN_03; PLAN_02 never invokes retrieval._
+
+### Responsibility Map
+
+| Owner                   | Responsibilities                                                     | MUST NOT Own                               |
+| ----------------------- | -------------------------------------------------------------------- | ------------------------------------------ |
+| FastAPI Router          | Authentication, validation, HTTP status, DTO/error integration       | Independent business or ownership policy   |
+| Server Project Domain   | Owner checks, CRUD, membership rules, transaction/lock orchestration | Drive deletion orchestration, retrieval    |
+| PostgreSQL              | Canonical identity, metadata, membership, FK/unique integrity        | Similarity ranking or model output         |
+| Existing Drive Pipeline | Ingestion, readiness, rename, deletion, exact derived cleanup        | Project-specific cleanup orchestration     |
+| Qdrant / RAG Pipeline   | Preserve verified derived index and File/Folder Ask                  | Project membership truth or authorization  |
+| React/Vite Client       | Preserve existing Drive and Ask; future Project consumption          | Server authorization or speculative routes |
+
+- Follow existing `routers/`, `pipeline/`, `models/postgres/`, `schemas/` and `errors/` conventions.
+- Register models, router and error codes through existing application wiring. Keep transport thin and domain operations explicit.
+- Exact file decomposition is selected in the authorized AMENDMENT within these boundaries; do not introduce a new service framework.
+
+### Architecture Invariants
+
+- Project identity is independent of Drive location. A Project is **not** a folder or special Drive node.
+- Store only direct reference intent; do not copy bytes, chunks, vectors, metadata snapshots or descendant associations.
+- Same resource may belong to multiple Projects. File and folder references remain independently meaningful even when they overlap.
+- Server owns identity and authorization; database enforces ownership consistency as a second line of defense.
+- Membership changes do not alter the canonical file/folder, Project metadata timestamps or Qdrant state.
+- Project/source deletion cascades only to association rows; never into unrelated parent resources.
+
+---
+
+## 5. Canonical Project Persistence & Relational Integrity
+
+### Tables & Keys
+
+**`projects`**
+
+| Column        | PostgreSQL Type | Constraint / Meaning                      |
+| ------------- | --------------- | ----------------------------------------- |
+| `id`          | UUID            | Primary key; server-generated, immutable  |
+| `owner_id`    | UUID            | NOT NULL; FK to `users.id`, immutable     |
+| `name`        | TEXT            | NOT NULL; duplicate display names allowed |
+| `description` | TEXT            | Nullable                                  |
+| `created_at`  | TIMESTAMPTZ     | NOT NULL; server assigned                 |
+| `updated_at`  | TIMESTAMPTZ     | NOT NULL; Project metadata changes only   |
+
+- No parent, location, ingestion status, sharing or persistent conversation fields.
+- Add `UNIQUE (id, owner_id)` for membership foreign-key targets. Project-to-User FK uses `ON DELETE RESTRICT`.
+- Empty Projects are valid. No unique name constraint or fixed per-user quota.
+
+**`project_files` / `project_folders`**
+
+| Column       | `project_files`                        | `project_folders`                        |
+| ------------ | -------------------------------------- | ---------------------------------------- |
+| `project_id` | UUID, NOT NULL, PK component           | UUID, NOT NULL, PK component             |
+| Resource ID  | `file_id` UUID, NOT NULL, PK component | `folder_id` UUID, NOT NULL, PK component |
+| `owner_id`   | UUID, NOT NULL                         | UUID, NOT NULL                           |
+| `created_at` | TIMESTAMPTZ, NOT NULL                  | TIMESTAMPTZ, NOT NULL                    |
+
+- Primary keys: `(project_id, file_id)` and `(project_id, folder_id)` respectively.
+- No independent membership UUID, nullable resource ID, polymorphic discriminator or membership `updated_at`.
+- Server assigns attachment timestamps using existing timezone-aware timestamp conventions.
+- Duplicate eligible attachment preserves its original `created_at`; removal followed by reattachment creates a new association timestamp.
+
+| Foreign Key — Referencing Columns       | Referenced Columns       | ON DELETE  |
+| --------------------------------------- | ------------------------ | ---------- |
+| `projects(owner_id)`                    | `users(id)`              | `RESTRICT` |
+| `project_files(project_id, owner_id)`   | `projects(id, owner_id)` | `CASCADE`  |
+| `project_files(file_id, owner_id)`      | `files(id, owner_id)`    | `CASCADE`  |
+| `project_folders(project_id, owner_id)` | `projects(id, owner_id)` | `CASCADE`  |
+| `project_folders(folder_id, owner_id)`  | `folders(id, owner_id)`  | `CASCADE`  |
+
+- Every membership must connect one existing Project to one existing resource owned by the same user.
+- Owner consistency must hold at commit, even for direct database writes that bypass application authorization.
+- Preserve all existing User/Drive foreign keys, including folder adjacency and file location restrictions.
+- Folder-reference cascading defines referential integrity only; it does not authorize folder deletion.
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1e2e', 'primaryColor': '#45475a', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#89b4fa', 'lineColor': '#a6adc8', 'secondaryColor': '#313244', 'tertiaryColor': '#181825', 'fontFamily': 'Inter, sans-serif'}}}%%
+flowchart TD
+    User["users — id"] -->|1:N / RESTRICT| Project["projects — id, owner_id"]
+    User -->|1:N| Files["files — id, owner_id"]
+    User -->|1:N| Folders["folders — id, owner_id"]
+    Project -->|1:N / CASCADE| PF["project_files — project_id, file_id, owner_id"]
+    Project -->|1:N / CASCADE| PD["project_folders — project_id, folder_id, owner_id"]
+    Files -->|1:N / CASCADE| PF
+    Folders -->|1:N / CASCADE| PD
+    class User,Files,Folders verified;
+    class Project,PF,PD planned;
+    classDef client fill:#2b3046,stroke:#89b4fa,stroke-width:1px,color:#cdd6f4;
+    classDef service fill:#2c3642,stroke:#94e2d5,stroke-width:1px,color:#cdd6f4;
+    classDef storage fill:#332e46,stroke:#cba6f7,stroke-width:1px,color:#cdd6f4;
+    classDef verified fill:#2e363c,stroke:#a6e3a1,stroke-width:1px,color:#cdd6f4;
+    classDef planned fill:#30323f,stroke:#b4befe,stroke-width:1px,color:#cdd6f4;
+    classDef caution fill:#38362e,stroke:#f9e2af,stroke-width:1px,color:#cdd6f4;
+    classDef denied fill:#39303d,stroke:#f38ba8,stroke-width:1px,color:#cdd6f4;
+```
+
+_Logical FK relationships relevant to Projects; existing Drive adjacency/location FKs are omitted for readability. CASCADE direction is parent → association, never association → canonical resource._
+
+### Migration & Constraint Prerequisite
+
+| Item                    | Approved Destination                                                            |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| Migration Chain         | `0001_identity` → `0002_drive` → `0003_projects` (source and normal deployment) |
+| New Schema              | Three Project tables, File composite unique target and approved indexes         |
+| Application Table Count | Five before → eight after implementation; excludes Alembic version table        |
+| Migration History       | Preserve existing revisions unchanged                                           |
+| Execution               | Explicit, separately approved; no automatic startup migration                   |
+| Rollback Verification   | Downgrade/re-upgrade in a separately approved disposable database only          |
+| Data Preservation       | All existing canonical rows and Qdrant state preserved                          |
+
+- **Blocking Schema Prerequisite:** PostgreSQL requires a suitable referenced uniqueness guarantee for each composite foreign key.
+- Amendment 01 preflight confirms the valid, non-deferrable `uq_folders_id_owner_id` target in local source, predecessor history and installed PostgreSQL. All three lack the corresponding File target at `0002_drive`; see CONTEXT for catalog evidence.
+- Before migration implementation, inspect actual local models, Alembic revision history and authorized installed-schema evidence. Verify both constraints and suitable unique indexes; a UUID primary key alone is not the required composite FK target.
+- **Approved correction:** Add `uq_files_id_owner_id` over `(id, owner_id)` in File metadata and `0003_projects` before dependent memberships. Remove it on downgrade only after its dependent FKs. Preserve the File PK and all existing indexes/behavior; no duplicate supporting index or predecessor edit. Unexpected drift requires owner resolution, not conditional DDL.
+- Read-only installed PostgreSQL inspection requires the applicable explicit live-access approval or user-provided authoritative evidence; no migration or database mutation is authorized by this PLAN.
+- Verify fresh install and predecessor upgrade produce consistent ORM/DDL metadata. An existing runtime-only constraint is not proof that a fresh migration works.
+- Use deterministic existing constraint/index naming conventions; any necessary additional material schema decision remains user-controlled.
+
+---
+
+## 6. Authenticated Project Management
+
+### Request & Response Contracts
+
+| DTO                   | Fields / Shape                                           |
+| --------------------- | -------------------------------------------------------- |
+| `ProjectCreate`       | Required `name`; optional nullable `description`         |
+| `ProjectPatch`        | Supplied subset of `name`, `description`; nonempty patch |
+| `ProjectResponse`     | `id`, `name`, `description`, `created_at`, `updated_at`  |
+| `ProjectListResponse` | `{ "projects": [ProjectResponse, ...] }`                 |
+
+```json
+{
+  "name": "Atlas Development",
+  "description": "Architecture and engineering documentation"
+}
+```
+
+```json
+{
+  "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "name": "Atlas Development",
+  "description": "Architecture and engineering documentation",
+  "created_at": "2026-12-02T10:00:00Z",
+  "updated_at": "2026-12-02T10:00:00Z"
+}
+```
+
+_Synthetic request/response examples; `ProjectResponse` is the approved destination, not observed output._
+
+| Input                                             | Required Behavior       |
+| ------------------------------------------------- | ----------------------- |
+| Name with leading/trailing whitespace             | Trim                    |
+| Empty, whitespace-only or null name               | Reject                  |
+| Omitted create description                        | Store null              |
+| Blank or null description                         | Normalize to null       |
+| Omitted patch description                         | Preserve existing value |
+| Empty patch object                                | Reject                  |
+| Unknown field / supplied owner, UUID or timestamp | Reject                  |
+
+- Match the existing Folder schema conventions: trimmed nonempty name, nullable description, strict extra-field rejection and sanitized validation failures.
+- Do not add field-specific maximum lengths beyond the existing approved conventions.
+- Distinguish omitted patch fields from explicit null; only description may be cleared.
+- No owner, membership arrays, counts, pagination metadata or RAG settings in `ProjectResponse`.
+
+### CRUD Behavior
+
+| Operation                         | Required Behavior                                                    |
+| --------------------------------- | -------------------------------------------------------------------- |
+| Create                            | Server-generated UUID, authenticated owner, initial timestamps; 201  |
+| List                              | Only owned Projects; empty list valid; 200                           |
+| Inspect                           | Owned Project metadata only; 200                                     |
+| Patch                             | Supplied metadata only; preserve identity, owner and references; 200 |
+| Delete                            | Hard-delete owned Project and its associations only; 204             |
+| Repeat Delete / Missing / Foreign | Same `PROJECT_NOT_FOUND` 404 after authentication                    |
+
+- `updated_at` follows existing Folder metadata patch behavior; it is not an aggregate membership/activity timestamp.
+- Adding/removing references, canonical source renaming or cascade cleanup does not modify Project metadata timestamps.
+- Project deletion is independent of the Drive deletion pipeline. Preserve canonical resources and other Projects, even when they reference the same resource.
+- Return mutation success only after the transaction commits. No client-supplied owner or metadata snapshot is authoritative.
+
+---
+
+## 7. Direct Membership & Canonical Metadata
+
+### Typed Membership Contracts
+
+| DTO                         | Exact Shape / Composition                           |
+| --------------------------- | --------------------------------------------------- |
+| `ProjectFileResponse`       | `created_at` (attachment), `file: FileResponse`     |
+| `ProjectFolderResponse`     | `created_at` (attachment), `folder: FolderResponse` |
+| `ProjectFileListResponse`   | `{ "files": [ProjectFileResponse, ...] }`           |
+| `ProjectFolderListResponse` | `{ "folders": [ProjectFolderResponse, ...] }`       |
+
+```json
+{
+  "created_at": "2026-12-02T12:00:00Z",
+  "file": {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "name": "Architecture",
+    "description": null,
+    "original_name": "architecture.pdf",
+    "extension": "pdf",
+    "size_bytes": 245760,
+    "status": "ready",
+    "folder_id": null,
+    "created_at": "2026-12-01T09:00:00Z",
+    "updated_at": "2026-12-01T09:01:00Z"
+  }
+}
+```
+
+```json
+{
+  "created_at": "2026-12-02T12:00:00Z",
+  "folder": {
+    "id": "22222222-2222-4222-8222-222222222222",
+    "name": "Backend",
+    "description": null,
+    "parent_id": null,
+    "created_at": "2026-12-01T09:00:00Z",
+    "updated_at": "2026-12-01T09:00:00Z"
+  }
+}
+```
+
+_Synthetic membership items. The outer timestamp belongs to the association, not the referenced resource. Reuse existing canonical DTOs without altering their schemas._
+
+### Membership Eligibility & Visibility
+
+| Canonical Resource State   | New Attachment | Existing Membership Read | Future RAG Eligibility      |
+| -------------------------- | -------------- | ------------------------ | --------------------------- |
+| Owned `processing` File    | Allowed        | Current metadata visible | No                          |
+| Owned `ready` File         | Allowed        | Current metadata visible | Yes, after authorization    |
+| Owned `deleting` File      | Rejected       | Visible while row exists | No                          |
+| Physically Deleted File    | Not found      | Absent                   | No                          |
+| Existing Owned Folder      | Allowed        | Current metadata visible | Descendant resolution later |
+| Missing / Foreign Resource | Not found      | No disclosure            | No                          |
+| Logical Drive Root         | Excluded       | No stored root reference | No                          |
+
+- Membership represents user intent; it is not readiness for retrieval.
+- Any existing owned folder is eligible: empty, nested, top-level or already covered by another referenced folder.
+- Do not check Qdrant or file-content availability when reading Project metadata. A retained `deleting` row remains visible; a physically deleted row and its direct references disappear.
+- Rename preserves UUID identity and reference intent. Delete-and-reupload creates a new UUID; no automatic rebinding by name/path.
+- Lists contain only stored direct associations, including overlapping file/folder references; never expand descendant folders into the response.
+
+### Addition, Removal & Overlap
+
+| Case                                      | Required Behavior                                          |
+| ----------------------------------------- | ---------------------------------------------------------- |
+| New Eligible Direct Reference             | Create exactly one association                             |
+| Repeated Eligible Addition                | Success; preserve original association and timestamp       |
+| Repeated Addition After `deleting`        | Reject; eligibility check precedes duplicate handling      |
+| File Also Covered By Linked Folder        | Preserve explicit file and folder references independently |
+| Same Resource In Different Projects       | Independent memberships                                    |
+| Remove Existing Direct Reference          | Delete association only                                    |
+| Remove Absent / Physically Deleted Target | Idempotent success after Project authorization             |
+| Remove Last Reference                     | Project remains valid and empty                            |
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1e2e', 'primaryColor': '#45475a', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#89b4fa', 'lineColor': '#a6adc8', 'secondaryColor': '#313244', 'tertiaryColor': '#181825', 'fontFamily': 'Inter, sans-serif'}}}%%
+flowchart TD
+    Project["Project — Atlas Development"] --> PF["Direct File Reference"]
+    Project --> PD["Direct Folder Reference"]
+    PF --> File["api.md"]
+    PD --> Folder["Backend Folder"]
+    Folder --> File
+    Folder --> Other["database.md"]
+    PF -.-> Union["PLAN_03 — Expand Folders + Combine UUIDs"]
+    PD -.-> Union
+    Union -.-> Ready["Owner / Ready Gate + Deduplication"]
+    class Project,PF,PD,Union,Ready planned;
+    class Folder,File,Other verified;
+    classDef client fill:#2b3046,stroke:#89b4fa,stroke-width:1px,color:#cdd6f4;
+    classDef service fill:#2c3642,stroke:#94e2d5,stroke-width:1px,color:#cdd6f4;
+    classDef storage fill:#332e46,stroke:#cba6f7,stroke-width:1px,color:#cdd6f4;
+    classDef verified fill:#2e363c,stroke:#a6e3a1,stroke-width:1px,color:#cdd6f4;
+    classDef planned fill:#30323f,stroke:#b4befe,stroke-width:1px,color:#cdd6f4;
+    classDef caution fill:#38362e,stroke:#f9e2af,stroke-width:1px,color:#cdd6f4;
+    classDef denied fill:#39303d,stroke:#f38ba8,stroke-width:1px,color:#cdd6f4;
+```
+
+_Two stored associations, not two copies. PLAN_03 computes the effective deduplicated ready-file set at request start; PLAN_04 navigates the current canonical folder contents._
+
+- Removing a direct file reference does not exclude that file from the future effective scope if a linked folder still contains it.
+- Removal never deletes, moves, updates or marks the canonical source `deleting`.
+- No special membership-not-found or duplicate-membership failure is required.
+
+---
+
+## 8. Public API, Validation & Error Contracts
+
+### Route Inventory
+
+| Method | Endpoint                                     | Successful Status | Response                    |
+| ------ | -------------------------------------------- | ----------------- | --------------------------- |
+| POST   | `/projects`                                  | 201               | `ProjectResponse`           |
+| GET    | `/projects`                                  | 200               | `ProjectListResponse`       |
+| GET    | `/projects/{project_id}`                     | 200               | `ProjectResponse`           |
+| PATCH  | `/projects/{project_id}`                     | 200               | `ProjectResponse`           |
+| DELETE | `/projects/{project_id}`                     | 204               | No Content                  |
+| GET    | `/projects/{project_id}/files`               | 200               | `ProjectFileListResponse`   |
+| PUT    | `/projects/{project_id}/files/{file_id}`     | 201 / 204         | Empty Body                  |
+| DELETE | `/projects/{project_id}/files/{file_id}`     | 204               | No Content                  |
+| GET    | `/projects/{project_id}/folders`             | 200               | `ProjectFolderListResponse` |
+| PUT    | `/projects/{project_id}/folders/{folder_id}` | 201 / 204         | Empty Body                  |
+| DELETE | `/projects/{project_id}/folders/{folder_id}` | 204               | No Content                  |
+
+- **11 new application operations**: 5 CRUD + 3 file membership + 3 folder membership. Expected application total after full PLAN implementation: 30. Amendment 02 source/deployed inventory is 24 (19 inherited + five CRUD), with packaged/native acceptance and normal deployment complete. Amendment 02 is VERIFIED with the owner-approved default-bridge preservation exception.
+- No new Project Ask, combined membership-list endpoint, bulk mutation or membership resource-detail endpoint.
+- Project detail returns metadata only; membership lists are independent collections.
+- Existing File/Folder/Auth/System public contracts remain unchanged.
+
+### Request Validation
+
+- Every Project operation requires the existing authenticated verified user.
+- Authenticate **before** disclosing path, query or body validation failures, using existing authenticated-route and `ValidationRoute` patterns.
+- Use typed UUID path parameters and strict Project metadata requests as defined in Section 6.
+- PUT/DELETE membership identity is fully specified by path parameters; no request body or client-supplied owner.
+- Only Project creation and metadata patch accept JSON payloads. No new query selectors, pagination or sorting parameters; use existing strict query-validation conventions.
+- Addition authorizes the Project first, then the target file/folder using the same authenticated owner; check file status before conflict handling.
+- Removal authorizes the Project and deletes the matching owner-scoped association if present. Do not require an independently existing canonical resource.
+
+### Success & Idempotency
+
+| Operation                             | Success Contract                         |
+| ------------------------------------- | ---------------------------------------- |
+| New Membership PUT                    | `201 Created`, empty body                |
+| Existing Eligible Membership PUT      | `204 No Content`, original row unchanged |
+| Membership DELETE (Present Or Absent) | `204 No Content`                         |
+| Project DELETE (Present)              | `204 No Content`                         |
+| Project DELETE (Already Absent)       | `404 PROJECT_NOT_FOUND`                  |
+| Empty Owned Collection                | `200 OK`, typed empty array envelope     |
+
+- Use PUT because the caller already knows the complete identity of the desired relationship.
+- Idempotency concerns persistent effect, not identical response codes. Concurrent eligible duplicate additions produce one `201` and one `204` when both succeed.
+- Derive creation versus duplicate from the actual mutation outcome; never return a creation status for a conflict no-op.
+- For removal, a nonexistent, deleted or foreign resource UUID with no association yields the same `204` after owned-Project authorization. Do not expose target existence.
+- No content in 204 responses. Do not substitute an unrelated canonical resource DTO for a membership mutation response.
+
+### Error & Transport Boundary
+
+Amendment 02 D-AM02.01 supersedes the earlier Project-only unverified-account 403 entry: reuse protected-resource `current()` unchanged, including 401 for a valid token whose canonical user is missing or unverified. Login and other authentication-flow `403 VERIFICATION_REQUIRED` behavior remains unchanged.
+
+| Condition                            | Application Code             | HTTP | State    |
+| ------------------------------------ | ---------------------------- | ---- | -------- |
+| Missing / Invalid Authentication     | `INVALID_ACCESS_TOKEN`       | 401  | Existing |
+| Missing / Unverified Canonical User  | `INVALID_ACCESS_TOKEN`       | 401  | Existing |
+| Missing / Foreign Project            | `PROJECT_NOT_FOUND`          | 404  | New      |
+| Missing / Foreign File On Addition   | `FILE_NOT_FOUND`             | 404  | Existing |
+| Missing / Foreign Folder On Addition | `FOLDER_NOT_FOUND`           | 404  | Existing |
+| Owned Deleting File On Addition      | `FILE_DELETING`              | 409  | New      |
+| Invalid Path / Body / Query          | `UNPROCESSABLE_ENTITY`       | 422  | Existing |
+| PostgreSQL Operation Failure         | `POSTGRES_OPERATION_FAILED`  | 500  | Existing |
+| PostgreSQL Connection Failure        | `POSTGRES_CONNECTION_FAILED` | 503  | Existing |
+
+```json
+{
+  "error": "Project not found",
+  "code": "PROJECT_NOT_FOUND"
+}
+```
+
+```json
+{
+  "error": "File is being deleted",
+  "code": "FILE_DELETING"
+}
+```
+
+- Preserve established authentication failure categories and structured `{"error": "...", "code": "..."}` envelope. Missing/foreign identities remain privacy-equivalent.
+- Add only the approved Project-not-found and deleting-file categories. `FILE_NOT_READY` remains the existing ready-only operation error, not the membership admission error.
+- Preserve generic sanitized validation, database and unexpected-error handling. Do not expose submitted sensitive input, SQL, raw exception or constraint internals.
+- Use ordinary HTTP/JSON for Project metadata and membership reads/writes; no SSE, generation fallback or provider dependency.
+- Add `PUT` to the existing explicit CORS method allow-list in `server/app/core/cors.py`; retain POST/GET/PATCH/DELETE, configured origins, headers and credentials. Verify actual allowed-origin preflight and disallowed-origin behavior; CORS is not authorization.
+
+---
+
+## 9. Client Boundary, Navigation & Session Isolation
+
+### Existing Routes & APIs
+
+| Route / API                | PLAN_02 Treatment                                           |
+| -------------------------- | ----------------------------------------------------------- |
+| `/drive`                   | Preserve existing root browsing; no virtual root reference  |
+| `/drive/:id`               | Preserve direct-child navigation and Folder Ask composer    |
+| `/drive/:id/chat`          | Preserve verified Folder Chat                               |
+| `/drive/file/:id/chat`     | Preserve sole canonical File Chat route                     |
+| Old `/drive/file/:id`      | Remains unregistered; ordinary not-found, no redirect/alias |
+| `GET /folders/{folder_id}` | Preserve canonical immediate contents                       |
+| `GET /files/{file_id}`     | Preserve canonical file metadata in all lifecycle states    |
+| Project Browser Routes     | Deferred to PLAN_04                                         |
+
+### Future Project Navigation
+
+```text
+Project — Atlas Development
+├── Backend/         [Direct Folder Reference]
+│   ├── api.md       [Current Canonical Folder Content]
+│   └── database.md  [Current Canonical Folder Content]
+└── api.md           [Independent Direct File Reference]
+```
+
+| Future User Action                 | Existing / Planned API               |
+| ---------------------------------- | ------------------------------------ |
+| Open Project Metadata              | `GET /projects/{project_id}`         |
+| Load Direct File References        | `GET /projects/{project_id}/files`   |
+| Load Direct Folder References      | `GET /projects/{project_id}/folders` |
+| Open Linked Folder / Nested Folder | Existing `GET /folders/{folder_id}`  |
+| Inspect File                       | Existing `GET /files/{file_id}`      |
+
+- Illustration only; Project navigation implementation belongs to PLAN_04.
+- Current folder contents remain authoritative, even if a descendant is also directly linked to the Project.
+- No Project-specific traversal API, copied folder tree or client-computed authorization scope is needed in PLAN_02.
+- Future navigation reuses existing Drive read APIs; Project membership does not grant additional resource access.
+
+### Client & State Ownership
+
+- No new Project React routes, navigation entries, hooks, Zod DTOs, stores or UI scaffolding in PLAN_02/03.
+- Preserve current TanStack Router, Axios ordinary HTTP, native fetch SSE, TanStack Query remote state and Zustand authentication.
+- Preserve consume-once Folder Chat handoff, independent questions, no-replay behavior and visit/account-owned stream cancellation/retirement.
+- No Project chat, persistent conversation history or model memory. Browser UI must not become an authorization boundary.
+- Test relevant inherited client regressions as required; new Project browser acceptance belongs to PLAN_04.
+
+---
+
+## 10. Authorization, Concurrency & Lifecycle
+
+### Transaction & Locking Policy — LOCKED
+
+| Operation                        | Explicit Project Row Lock | Explicit Resource Row Lock                  |
+| -------------------------------- | ------------------------- | ------------------------------------------- |
+| List / Inspect / Membership Read | No                        | No                                          |
+| Create Project                   | New row                   | None                                        |
+| Patch / Delete Project           | Yes                       | None                                        |
+| Add File Reference               | Yes                       | Yes — canonical file                        |
+| Add Folder Reference             | Yes                       | No — owner lookup and native FK enforcement |
+| Remove File / Folder Reference   | Yes                       | No                                          |
+
+- Retain existing PostgreSQL isolation/session configuration and synchronous SQLAlchemy execution.
+- Use one short transaction per mutation. Resolve ownership and acquire required locks in the same transaction.
+- Lock acquisition order: **Project → Resource** where required. Reuse owner-scoped file `FOR UPDATE` semantics for lifecycle-sensitive admission.
+- Project-row locking serializes Project mutations. Different Projects may proceed concurrently, subject to shared-resource/database contention.
+- File lock ensures admission sees canonical state after a competing deletion/readiness transaction; FK existence/ownership checks alone do not enforce status.
+- Check resource eligibility before duplicate handling. Use PostgreSQL `ON CONFLICT` on the approved membership composite PK, `DO NOTHING` for an existing eligible association.
+- Roll back on failure and translate errors through existing sanitized contracts. Only acknowledge success after commit.
+- No transaction spanning Qdrant cleanup, embedding, ingestion, Gemini or browser interaction. No distributed lock, custom trigger or background worker.
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1e2e', 'primaryColor': '#45475a', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#89b4fa', 'lineColor': '#a6adc8', 'secondaryColor': '#313244', 'tertiaryColor': '#181825', 'fontFamily': 'Inter, sans-serif'}}}%%
+flowchart TD
+    Auth["Authenticate + Validate"] --> Begin["Begin Short PostgreSQL Transaction"]
+    Begin --> Project["Resolve + Lock Owned Project"]
+    Project --> File["Resolve + Lock Owned File"]
+    File --> Status{"File Status?"}
+    Status -->|processing / ready| Insert["INSERT ... ON CONFLICT DO NOTHING"]
+    Insert --> Commit["Commit"]
+    Commit --> Result["201 New / 204 Existing"]
+    Project -.->|missing / foreign| Deny["Rollback + 404"]
+    File -.->|missing / foreign| Deny
+    Status -->|deleting| Conflict["Rollback + 409"]
+    class Auth service;
+    class Begin,Project,File,Status,Insert,Commit,Result planned;
+    class Deny denied;
+    class Conflict caution;
+    classDef client fill:#2b3046,stroke:#89b4fa,stroke-width:1px,color:#cdd6f4;
+    classDef service fill:#2c3642,stroke:#94e2d5,stroke-width:1px,color:#cdd6f4;
+    classDef storage fill:#332e46,stroke:#cba6f7,stroke-width:1px,color:#cdd6f4;
+    classDef verified fill:#2e363c,stroke:#a6e3a1,stroke-width:1px,color:#cdd6f4;
+    classDef planned fill:#30323f,stroke:#b4befe,stroke-width:1px,color:#cdd6f4;
+    classDef caution fill:#38362e,stroke:#f9e2af,stroke-width:1px,color:#cdd6f4;
+    classDef denied fill:#39303d,stroke:#f38ba8,stroke-width:1px,color:#cdd6f4;
+```
+
+| Concurrent Case                        | Required Outcome                                               |
+| -------------------------------------- | -------------------------------------------------------------- |
+| Same Eligible Addition Twice           | Both succeed; exactly one association; original timestamp kept |
+| Same Removal Twice                     | Both succeed after Project authorization; no association       |
+| Add And Remove Within One Project      | Final state follows serialized transaction order               |
+| Attach Before File `deleting` Commits  | Attachment may succeed; final canonical deletion cascades      |
+| Attach After File `deleting` Commits   | Reject 409, including existing association                     |
+| Attach After Canonical File Removal    | Reject privacy-safe file 404                                   |
+| Attach Before Project Deletion         | Attachment may succeed; Project deletion removes it            |
+| Attach After Project Deletion          | Reject privacy-safe Project 404                                |
+| Rename Concurrent With Membership Read | Read current committed metadata; stable UUID reference         |
+| Failed Upload Removes Canonical File   | All direct file memberships removed atomically                 |
+
+### Security, Lifecycle & Isolation
+
+- Every request independently resolves authenticated identity; never accept a client-supplied `owner_id` or trust Qdrant/model output for ownership.
+- Authorize Project before exposing membership; authorize target on addition. Scope all reads/writes by canonical owner and IDs.
+- Treat invalid cross-owner/dangling membership as an integrity failure; never bypass constraints, expose foreign metadata or silently accept a corrupt association.
+
+| Drive Lifecycle Path                | Required Project Effect                                                             |
+| ----------------------------------- | ----------------------------------------------------------------------------------- |
+| File Created As `processing`        | Eligible for new attachment; visible but not eligible for Ask                       |
+| Successful Ingestion Finalization   | Existing association persists; metadata shows `ready`                               |
+| Drive Marks File `deleting`         | Existing references remain; reject new and repeated attachments                     |
+| Qdrant Cleanup Fails                | Preserve existing recovery row and memberships; Drive owns retry                    |
+| Normal Final Canonical Row Deletion | PostgreSQL cascades to all direct memberships atomically                            |
+| Failed Upload Compensation          | Cascade when compensation physically removes canonical row                          |
+| Incomplete Upload Compensation      | Retained recovery row retains existing references; no Project cleanup orchestration |
+
+- Preserve `pipeline/files.py` normal deletion and `pipeline/upload.py` compensation contracts. The former commits `deleting`, performs exact Qdrant cleanup, then deletes the row; the latter retains recovery metadata until existing cleanup requirements permit removal.
+- Database cascades must work for both ORM deletion and explicit SQL DELETE in compensation; no Project-owned vector cleanup or manual membership loop.
+- Removing a Project or reference never calls the Drive deletion pipeline.
+- Preserve request-start File/Folder Ask authorization: new requests exclude non-ready/deleted files; already-authorized in-flight requests may continue. No new pre-generation revalidation, polling, cancellation guarantee or lock held across streaming.
+- Existing Qdrant-cleanup race: empty retrieval may yield canonical insufficient-context fallback; genuine failures remain errors. PLAN_03 inherits this trust model; it is not implemented here.
+
+---
+
+## 11. Query Boundaries & Resource Budgets
+
+### Relational Access Policy
+
+| Table             | Key / Index Columns       | Purpose                                   |
+| ----------------- | ------------------------- | ----------------------------------------- |
+| `files`           | `(id, owner_id)`          | Approved unique membership FK target      |
+| `projects`        | `(id)`                    | Primary key                               |
+| `projects`        | `(id, owner_id)`          | Unique composite FK target                |
+| `project_files`   | `(project_id, file_id)`   | Composite PK; Project-scoped lookup       |
+| `project_files`   | `(file_id, owner_id)`     | Reverse lookup and source cascade cleanup |
+| `project_folders` | `(project_id, folder_id)` | Composite PK; Project-scoped lookup       |
+| `project_folders` | `(folder_id, owner_id)`   | Reverse lookup and source cascade cleanup |
+
+- Preserve approved indexes and existing canonical indexes. The approved File unique constraint supplies its own supporting index; do not duplicate it.
+- Use owner-scoped SQL joins for membership lists and current metadata, not application-side authorization filtering or per-resource lazy loads.
+- Membership read query count must remain bounded independently of collection size; avoid N+1 and distinguish an empty owned Project from a missing/foreign one.
+- Use a coherent owner-checked read, without explicit read locks. No stale copied membership metadata, descendant recursion or RAG scope resolution.
+- Return complete direct collections in typed envelopes. No silently truncated lists, page-size controls, cursor tokens or promised ordering contract beyond approved semantics.
+
+### Deferred Scalability Evaluation
+
+| Feature                           | PLAN_02 Policy                  |
+| --------------------------------- | ------------------------------- |
+| Project / Membership Quotas       | No fixed count quota introduced |
+| Pagination / Cursors              | Deferred                        |
+| Dedicated Pagination Indexes      | Deferred                        |
+| Total Counts / Summary APIs       | Deferred                        |
+| Advanced Sorting / Filtering      | Deferred                        |
+| Backend Caching / Materialization | Deferred                        |
+| Performance Benchmarks / Tuning   | Deferred                        |
+
+- Align collection behavior with the existing unpaginated Drive MVP. Response size and query cost can grow with collection size; document this limitation.
+- Evaluate Drive and Projects scalability holistically after the advanced MVP is operational, using measured workloads and separate approval.
+- Fundamental ownership filtering, constraints, joins and reverse indexes are **not** deferred optimizations.
+
+### Resource-Limit Semantics
+
+- Preserve File Ask default k=5 and validated 1–20 range; Folder Ask global k=12 and maximum 100 eligible files, with 101 rejecting before embedding using HTTP 409 `FOLDER_SCOPE_LIMIT_EXCEEDED`.
+- Preserve exact model input preflight, default 12,000 input tokens and existing 413 `GENERATION_INPUT_LIMIT_EXCEEDED` contract; no silent truncation.
+- Folder Ask's numeric limits are not Project storage or API collection limits.
+- Project Ask traversal bounds, effective eligible-file ceiling, global top-k, context budget, fallback and evaluation remain open for PLAN_03. Do not automatically inherit Folder Ask numbers.
+- No new retrieval experiments, provider spending, Qdrant index/configuration changes or capacity claims for PLAN_02.
+
+---
+
+## 12. Delivery Workstreams & Dependencies
+
+These are **five capability workstreams, not preassigned AMENDMENT numbers or artifacts**. Actual focused AMENDMENT prompts are authored chronologically with user approval.
+
+| Workstream                         | Cohesive Deliverable                                                       | Exit Evidence                                                       |
+| ---------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Canonical Project Persistence      | Models, composite keys/FKs, cascades, indexes, registration and migration  | Local schema checks; approved real PostgreSQL upgrades/constraints  |
+| Authenticated Project CRUD         | Five operations, DTOs, privacy, metadata rules and hard deletion           | Focused auth/CRUD tests; packaged and actual HTTP/database evidence |
+| Direct Membership Management       | Six operations, live metadata, eligibility, idempotency, locks and CORS    | Membership tests; native PostgreSQL and HTTP acceptance             |
+| Lifecycle & Concurrency Acceptance | Existing deletion/compensation integration; controlled concurrent races    | Real-store lifecycle evidence; independent PostgreSQL sessions      |
+| Integrated Acceptance & Closure    | Full API/database workflow, regressions, exact preservation, documentation | All 26 PLAN criteria reconciled with actual evidence                |
+
+- Canonical Project Persistence is `VERIFIED` under Amendment 01 packaged/disposable-native acceptance with exact preservation. Amendment 02 separately approved and completed normal upgrade/server promotion/consolidation and packaged/native authenticated CRUD acceptance. Amendment 02 is `VERIFIED` with the owner-approved default-bridge ID preservation exception; the literal comparison remains FAILED. The three later workstreams remain `PENDING`.
+- Lifecycle/concurrency workstream is primarily verification; any corrections must target observed defects under approved scope.
+
+### Dependency Rules
+
+- Apply the approved File composite uniqueness correction using the reconciled Amendment 01 preflight; recheck target evidence before authorized migration execution.
+- Establish and verify the canonical Project persistence foundation before exposing dependent CRUD.
+- Verify Project ownership/CRUD before adding dependent direct membership operations.
+- Complete membership semantics and narrow CORS extension before integrated lifecycle/HTTP acceptance.
+- Independently reconcile full PLAN acceptance after the capability workstreams; earlier verified Amendments do not automatically verify PLAN_02.
+- No recursive Project resolver, Project Ask or client integration ahead of later PLANs.
+
+### Implementation Permission
+
+- PLAN approval is planning approval, not permission to code, execute migrations, access live stores, run Docker, spend on providers or mutate Git.
+- Each AMENDMENT defines one verifiable scope and acceptance boundary; explicit implementation authorization is required.
+- Stage 01 ends at a mandatory human review **STOP**. Stage 02 requires fresh approval for the specified operations and fixtures.
+- Do not pre-create AMENDMENTS, CONTEXT or MANUAL during planning.
+
+---
+
+## 13. Verification Strategy & Evidence
+
+### Stage 01 — Local & Deterministic
+
+- Inspect branch/status/diff, applicable AGENTS, this PLAN, targeted source/tests and current CONTEXT when it exists. Read RAG SKILL only for affected RAG work.
+- Run focused model/migration, metadata validation, ownership, error, CRUD, association, eligibility and idempotency tests as applicable.
+- Exercise deterministic transaction/failure paths and existing Drive/Ask regressions. Use mocks or SQLite only at their valid evidence boundaries; they do not establish PostgreSQL FK, cascade or lock guarantees.
+- Check mutation outcomes, canonical response DTO reuse, registration, absence of unauthorized dependencies and scope discipline.
+- Run established relevant Python/static/build and applicable client checks, plus `git diff --check`. No Docker, live datastore/migration or provider execution without fresh authorization.
+- Record exact commands/results, failures, unrun checks and changed paths in Codex-owned CONTEXT/MANUAL; explain-back and **STOP** for review.
+
+### Stage 02 — Separately Authorized Runtime Acceptance
+
+- Requires fresh explicit approval for packaged FastAPI/Docker, real PostgreSQL/Qdrant, migrations, actual HTTP, browser/provider or other persistent/side-effectful work. No blanket authorization from earlier PLANs.
+- Verify fresh and predecessor schema upgrades, actual catalog constraints/indexes, invalid direct DB writes, native cascades, existing row preservation and disposable downgrade/re-upgrade.
+- Use isolated two-owner synthetic fixtures: multiple Projects, root and nested files/folders, empty folders/Projects, all three file states, overlaps and unrelated resources.
+- Exercise all 11 operations over actual HTTP; verify auth-before-validation, canonical DTOs, missing/foreign privacy, status codes, idempotence and `PUT` preflight. Compare inherited 19 operation contracts.
+- Verify normal deletion/retry and failed-upload compensation with real PostgreSQL and relevant real Qdrant state; use deterministic controlled failure injection where necessary and identify it as such.
+- Exercise concurrent operations using independent PostgreSQL sessions, controlled synchronization and bounded waits; record actual transaction ordering and outcomes, not arbitrary timing assumptions.
+- Run relevant packaged backend, Drive, File/Folder Ask and applicable existing client regressions. Preserve File/Folder readiness, scope, citation, fallback and native SSE contracts. Deterministic generation evidence is sufficient for PLAN_02; no new Project browser workflow or live Gemini call required.
+- Verify Project CRUD/membership does not invoke ingestion, embedding, Qdrant retrieval/cleanup or generation. Existing Drive lifecycle operations may use their verified external-store path.
+- Capture authoritative before/after state: existing PostgreSQL rows/schema, Qdrant collections/points and relevant Docker resources. Track exact synthetic IDs, clean only authorized fixtures and account for approved additive schema/image/container changes.
+- Verify exact preservation of unrelated data/resources; retain existing images/cache and approved normal deployment state. Never prune, reset storage, delete shared resources or reuse an old preservation waiver.
+- Record failures literally, with precise cause if established, scope and evidence. Required failed/blocked checks prevent `VERIFIED` unless a narrowly reviewed explicit disposition is recorded under existing governance; never relabel a failed comparison as passed.
+
+### Evidence & Status Rules
+
+| Status        | Meaning For This PLAN                                                |
+| ------------- | -------------------------------------------------------------------- |
+| `PENDING`     | Specification prepared; no implementation claim                      |
+| `BUILDING`    | Authorized implementation underway; required scope incomplete        |
+| `IMPLEMENTED` | Required code exists; applicable complete acceptance outstanding     |
+| `VERIFIED`    | All required PLAN criteria reconciled under proper approval/evidence |
+
+- Separate local, mocked, packaged, real PostgreSQL, real Qdrant, ASGI, actual HTTP and any browser/provider evidence; do not conflate them.
+- Historical PLAN_01 results are not PLAN_02 tests. Static source review is not runtime verification.
+- Record per-AMENDMENT and per-PLAN status separately; do not promote PHASE_03 through PLAN_02 completion.
+- CONTEXT records chronology, decisions, actual commands, failures, approvals and acceptance outcomes. MANUAL records reproducible setup, commands, expected observations and safety boundaries.
+
+---
+
+## 14. PLAN Acceptance Criteria
+
+**All applicable criteria require actual execution evidence.** These 26 approved criteria define the PLAN destination; none are represented as passed by this specification.
+
+### Persistence & Project Management
+
+- **AC-01 — Additive Migration:** Upgrade the existing Drive schema without losing canonical data; verify fresh upgrade and predecessor-state preservation.
+- **AC-02 — Exact Project Schema:** All three Project tables match approved columns, keys, types, nullability and indexes.
+- **AC-03 — Native Ownership Integrity:** Actual PostgreSQL rejects cross-owner and dangling memberships; test both typed relations independently, including missing Project/resource targets.
+- **AC-04 — Native Uniqueness:** Composite PKs prevent duplicate direct associations, independent of API idempotency.
+- **AC-05 — Reversible Migration Test:** Disposable downgrade and re-upgrade succeed without modifying the normal persistent database.
+- **AC-06 — Project Creation:** Authenticated users create Projects, including duplicate display names and empty Projects.
+- **AC-07 — Project Reads:** Users list and retrieve only their own Projects; empty collection is valid.
+- **AC-08 — Metadata Updates:** Preserve identity, owner and membership; apply approved validation, description clearing and metadata timestamp semantics.
+- **AC-09 — Project Deletion:** Delete only the selected Project and its memberships; preserve canonical resources and unrelated Projects/memberships.
+- **AC-10 — Project Privacy:** Missing and foreign Projects produce indistinguishable privacy-safe failures.
+
+### Membership, Lifecycle & Concurrency
+
+- **AC-11 — Active File Attachment:** Owned root/nested `processing` and `ready` files can be attached.
+- **AC-12 — Deleting File Rejection:** Reject attachment of owned `deleting` files with `FILE_DELETING`, including repeated attachment.
+- **AC-13 — Folder Attachment:** Existing owned folders, including empty/top-level/nested folders, can be attached; exclude virtual root.
+- **AC-14 — Idempotent Addition:** New attachment returns 201; repeated eligible attachment returns 204, preserves timestamp and creates no duplicate row.
+- **AC-15 — Independent References:** Multiple Projects may reference one resource; overlapping explicit file/folder references remain distinct.
+- **AC-16 — Idempotent Removal:** Repeated/absent removal succeeds after Project authorization; canonical resources remain untouched; last removal leaves an empty Project.
+- **AC-17 — Live Metadata:** Lists return only direct references with current canonical names/descriptions/status; all existing lifecycle states visible while row exists; deleted references absent. No recursive expansion or N+1 access.
+- **AC-18 — Metadata Timestamp Isolation:** Membership mutations, source renames and cascades do not change Project metadata-only `updated_at`.
+- **AC-19 — Drive Deletion Integration:** Existing lifecycle preserves references while canonical metadata exists and removes them automatically on final canonical deletion; preserve retry/recovery and unrelated data.
+- **AC-20 — Upload Compensation:** Physical canonical file removal cleans direct memberships; incomplete cleanup preserves recovery state and associated metadata.
+- **AC-21 — Concurrent Membership Mutations:** Controlled real PostgreSQL evidence for duplicate additions/removals and competing add/remove ordering; no duplicate or corrupt associations.
+- **AC-22 — Concurrent Parent Deletion:** Attachment versus Project/file deletion obeys approved lock order, file eligibility and cascade behavior; no dangling or cross-owner state.
+
+### API, Regressions & Verification
+
+- **AC-23 — Public API Contract:** All 11 new operations satisfy authentication-before-validation, ownership, missing/foreign resource privacy, request/response DTOs, HTTP statuses, sanitized errors and CORS preflight. Foreign targets cannot be attached; absent-reference removal does not disclose target ownership/existence.
+- **AC-24 — Inherited Regression Safety:** Existing authentication, Drive, File Ask, Folder Ask, unified citations and SSE contracts pass relevant regression verification; existing client preserved.
+- **AC-25 — Scope Discipline:** Project operations introduce no indexing, embedding, generation, recursive retrieval or external-store dependency; excluded/deferred features remain absent.
+- **AC-26 — Runtime & Preservation:** Required local, packaged, database and HTTP acceptance pass; exact synthetic cleanup and unrelated-resource preservation verified; CONTEXT/MANUAL reconciled with actual evidence and approvals.
+
+### PHASE_03 Acceptance Crosswalk
+
+| PHASE_03 Criterion                                 | PLAN_02 Evidence Owner                                 |
+| -------------------------------------------------- | ------------------------------------------------------ |
+| AC-01 File Continuity (Regression Portion)         | PLAN_02 AC-24; verified PLAN_01 baseline retained      |
+| AC-03 Folder Eligibility (Regression Portion)      | PLAN_02 AC-24; verified PLAN_01 baseline retained      |
+| AC-05 Folder API & Fallback (Regression Portion)   | PLAN_02 AC-24; verified PLAN_01 baseline retained      |
+| AC-06 Project Lifecycle                            | PLAN_02 AC-06–10, AC-18, AC-23; browser workflow later |
+| AC-07 Project Membership                           | PLAN_02 AC-02–04, AC-11–18, AC-23                      |
+| AC-14 Lifecycle & Concurrency (Reference Portion)  | PLAN_02 AC-19–22; Project Ask races later              |
+| AC-16 Cross-Owner Privacy (Project Domain Portion) | PLAN_02 AC-03, AC-07, AC-10, AC-16, AC-23              |
+| AC-17 Deployment & Regressions (PLAN_02 Portion)   | PLAN_02 AC-01, AC-23, AC-24, AC-26                     |
+| AC-18 Preservation & Evidence (PLAN_02 Portion)    | PLAN_02 AC-01, AC-05, AC-26                            |
+| AC-19 Scope Discipline (PLAN_02 Portion)           | PLAN_02 AC-25, AC-26                                   |
+
+- All 19 PHASE criteria remain unchanged; crosswalk allocates evidence, not passes.
+- PHASE AC-08/09 and Project portions of AC-11–15 depend on PLAN_03; AC-10 and integrated browser/PHASE acceptance belong to PLAN_04.
+- Verified File/Folder route, streaming and citation evidence remains attributed to PLAN_01; required affected regressions belong to AC-24.
+- PLAN_02 verification is independent of final PHASE closure.
+
+---
+
+## 15. Risks, Decision Ledger & Completion Gate
+
+### Risks & Mitigations
+
+| Risk                                    | Control                                                              |
+| --------------------------------------- | -------------------------------------------------------------------- |
+| Missing File Composite FK Target        | Approved File constraint; reconciled source/catalog preflight        |
+| Cross-Owner Or Dangling Membership      | Authenticated owner checks + native composite FKs                    |
+| Duplicate References Under Retry        | Composite PK + conflict-aware insert; actual status outcome          |
+| Attach Races Canonical Deletion         | Short Project→File lock order; status check before insertion         |
+| Project Deletion Removes Drive Data     | Cascade direction only toward associations; exact preservation tests |
+| Failed Upload Leaves Dangling Reference | Native cascade on physical compensation DELETE                       |
+| Stale Membership Metadata               | Canonical SQL joins; no metadata snapshots/cache                     |
+| Inconsistent List Or N+1                | Owner-scoped coherent reads and joined DTOs                          |
+| Unbounded Collection Growth             | Document MVP limitation; defer holistic pagination/capacity design   |
+| Browser Cannot Send PUT                 | Narrow explicit CORS extension; actual preflight verification        |
+| Scope Creep Into Project RAG/UI         | PLAN_03/04 boundaries; no new retrieval/client dependency            |
+| Incomplete Acceptance Or Cleanup Damage | Stage gates, exact fixtures, bounded concurrency and truthful ledger |
+
+### Decision Ledger
+
+| Decision Area                               | State        | PLAN_02 Boundary                                                                 |
+| ------------------------------------------- | ------------ | -------------------------------------------------------------------------------- |
+| Project Domain Model (Discussion 01)        | `LOCKED`     | Independent UUID, one owner, metadata, empty/duplicate-name allowed              |
+| Metadata-Only `updated_at`                  | `LOCKED`     | Membership/source changes do not update Project metadata timestamp               |
+| Typed Relations (D02.01–D02.08)             | `LOCKED`     | Separate tables, composite PK, owner, created_at, no descendant copies           |
+| Membership Rules (D03.01–D03.11)            | `LOCKED`     | Idempotence, active-file attachment, live metadata, owned folders                |
+| Integrity & Transactions (D04.01–D04.17)    | `LOCKED`     | Composite FKs, CASCADE/RESTRICT, locks, conflict handling, reverse indexes       |
+| File Composite Uniqueness Prerequisite      | `LOCKED`     | Add `uq_files_id_owner_id` in File/new revision; predecessor evidence reconciled |
+| Public API (D05.01–D05.24)                  | `LOCKED`     | 11 operations; separate typed lists; 201/204 PUT; validated JSON/errors          |
+| Scalability Enhancements (Discussion 06)    | Deferred     | No pagination, quotas, counts, caching or tuning in this PLAN                    |
+| Implementation & Acceptance (D07.01–D07.19) | `LOCKED`     | Five workstreams, additive migration, 26 criteria, two-stage approval            |
+| Narrow PUT CORS Extension                   | `LOCKED`     | Preserve existing configured origins, headers and credentials                    |
+| Existing Drive / File / Folder Ask          | `LOCKED`     | Preserve lifecycle, retrieval, fallback, citations and SSE                       |
+| Recursive Scope / Project Ask               | Later PLAN   | PLAN_03; exact Project retrieval/limit policy remains open                       |
+| Project Browser Experience                  | Later PLAN   | PLAN_04; no speculative integration                                              |
+| New Infrastructure / Dependencies           | Not Approved | Preserve established stack                                                       |
+
+### Amendment 02 Approved Decisions
+
+- D-AM02.01 (`LOCKED`): unchanged `current()`; missing/unverified canonical user gives 401 INVALID_ACCESS_TOKEN; supersedes only prior Project 403 wording.
+- D-AM02.02 (`LOCKED`): isolated package/native HTTP acceptance before normal backup/migration/promotion.
+- D-AM02.03 (`LOCKED`): Gate 3 accepted deployment before removal of exact approved obsolete Atlas server resources; retain one latest image/tag and normal container.
+- D-AM02.04 (`LOCKED`): retain PostgreSQL/Qdrant images, containers and volumes; additive existing PG revision only.
+- The owner separately authorized Amendment 02 Stage 02 after its plan. Gates 1–3, migration, deployment and consolidation executed; the owner accepted the default-bridge ID preservation exception and authorized VERIFIED closure. Future work still requires its own approval.
+
+### Completion & Handoff
+
+- PLAN_02 is `BUILDING` after Amendment 01 persistence verification and Amendment 02 packaged/native CRUD acceptance, normal additive migration/server promotion and exact server consolidation. Amendment 02 is `VERIFIED` with the owner-approved default-bridge ID preservation exception; the literal comparison remains FAILED. No membership/lifecycle or full PLAN acceptance is inferred; see CONTEXT/MANUAL for actual results and the literal failed comparison.
+- The approved File schema correction is deployed by existing `0003_projects`; unexpected future schema reconciliation or migration execution still requires separate approval.
+- Each authorized AMENDMENT follows Stage 01 implementation/local checks and mandatory human review **STOP**; Stage 02 requires separate approval.
+- Mark PLAN_02 `VERIFIED` only after all 26 criteria are independently reconciled with actual evidence and approved preservation dispositions. Incomplete gates leave it `IMPLEMENTED` at most after coding is complete.
+- Codex owns chronological CONTEXT and reproducible MANUAL. Review root/client/server AGENTS, RAG SKILL, PHASE and PLAN at closure; update only where necessary, document evidence-backed no-change dispositions and preserve historical failures.
+- PLAN_03 inherits verified Project ownership, typed direct references, live canonical metadata and deletion integrity; recursive expansion and authorized ready-file deduplication remain its work.
+- PLAN_04 consumes the verified Project domain and Project Ask for browser workflow and independent PHASE-wide acceptance. PHASE_03 remains `BUILDING` at PLAN_02 closure while later required work is outstanding.
+- No unapproved branch creation/switching, commits, pushes, PR or merge. Follow approved PLAN PR/merge-commit and master synchronization workflow only after independent verification and explicit authorization.
+
+---

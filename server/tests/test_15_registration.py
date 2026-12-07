@@ -121,7 +121,7 @@ class OtpConfigurationTests(unittest.TestCase):
 
     def test_lazy_independence_and_blank_defaults(self) -> None:
         values = {name: value for name, value in dotenv_values(
-            Path(__file__).resolve().parents[1] / ".env.example").items() if value is not None}
+            Path(__file__).resolve().parents[1] / ".env.test").items() if value is not None}
         values.pop("AUTH_ACCESS_TOKEN_SECRET")
         with patch.dict(os.environ, values, clear=True):
             for value in (None, "", " "):

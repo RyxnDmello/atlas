@@ -18,6 +18,7 @@ from app.routers.auth import router as auth
 
 from tests.test_21_folders import application
 from tests.folders_acceptance import acceptance
+from tests.postgres_live import installed_revision
 from tests.metadata_live import constraints, schema
 
 
@@ -63,7 +64,7 @@ def main() -> None:
         constraints(database)
         schema(database)
         print(json.dumps({**result, "postgres_constraints": "passed",
-              "head": "0002_drive"}, sort_keys=True))
+              "head": installed_revision(database.engine)}, sort_keys=True))
     finally:
         if database is not None:
             database.close()

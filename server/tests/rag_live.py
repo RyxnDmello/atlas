@@ -23,6 +23,7 @@ from app.main import app
 from tests.files_acceptance import vectors
 from tests.rag_acceptance import acceptance
 from tests.folders_acceptance import fingerprint
+from tests.postgres_live import installed_revision
 
 
 def validate(name: str) -> None:
@@ -68,7 +69,7 @@ def main() -> None:
             assert vectors(services) == points
             assert fingerprint(database) == before
         print(json.dumps({**result, "canonical_and_vector_state": "preserved",
-              "head": "0002_drive"}, sort_keys=True))
+              "head": installed_revision(database.engine)}, sort_keys=True))
     finally:
         if database is not None:
             database.close()

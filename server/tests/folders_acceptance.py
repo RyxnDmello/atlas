@@ -13,7 +13,9 @@ from app.db.postgres import Database
 from app.core.constants import constants
 
 from app.pipeline.auth.password import Password
-from app.models.postgres import Base, File, Folder, User
+from app.models.postgres import File, Folder, User
+
+from tests.postgres_live import expected_metadata
 
 
 @dataclass(repr=False)
@@ -29,14 +31,17 @@ def fingerprint(database: Database) -> str:
     """Compare every canonical row and installed revision without exposing values."""
     digest = sha256()
     with database.engine.connect() as connection:
-        for name in sorted(Base.metadata.tables):
-            table = Base.metadata.tables[name]
-            rows = connection.execute(select(table).order_by(table.c.id)).all()
-            digest.update(name.encode())
-            digest.update(repr(rows).encode())
         revision = connection.execute(
             text("SELECT version_num FROM alembic_version")).scalars().all()
-        assert revision == ["0002_drive"]
+        assert len(revision) == 1 and revision[0] in {
+            "0002_drive", "0003_projects"}
+        metadata = expected_metadata(revision[0])
+        for name in sorted(metadata.tables):
+            table = metadata.tables[name]
+            rows = connection.execute(select(table).order_by(
+                *table.primary_key.columns)).all()
+            digest.update(name.encode())
+            digest.update(repr(rows).encode())
         digest.update(repr(revision).encode())
 
     return digest.hexdigest()

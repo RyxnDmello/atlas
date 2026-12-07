@@ -29,10 +29,10 @@ class ConstantsTests(TestCase):
     """Verify environment overrides, retained defaults, and required-setting failures."""
 
     def setUp(self) -> None:
-        """Isolate configuration tests using only the safe example environment."""
+        """Isolate configuration tests using only the fake test environment."""
         self.root = Path(__file__).resolve().parents[1]
         self.values = {name: value for name, value in dotenv_values(
-            self.root / ".env.example").items() if value is not None}
+            self.root / ".env.test").items() if value is not None}
         scope = patch.dict(os.environ, self.values, clear=True)
         scope.start()
         self.addCleanup(scope.stop)

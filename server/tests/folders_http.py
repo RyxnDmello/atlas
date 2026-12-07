@@ -11,6 +11,7 @@ from sqlalchemy.orm import sessionmaker
 from app.core.constants import constants
 from app.db.postgres import Database, url
 
+from tests.postgres_live import installed_revision
 from tests.folders_acceptance import acceptance, fingerprint
 
 
@@ -34,7 +35,7 @@ def main() -> None:
         assert not any(value.encode() in logs.stdout +
                        logs.stderr for value in private if value)
         print(json.dumps({**result, "canonical_state": "preserved", "credential_log_scan": "passed",
-                          "head": "0002_drive"}, sort_keys=True))
+                          "head": installed_revision(database.engine)}, sort_keys=True))
     finally:
         database.close()
 

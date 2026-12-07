@@ -42,14 +42,16 @@ FolderErrorCode = Literal[
     "FOLDER_NOT_FOUND",
     "FOLDER_SCOPE_LIMIT_EXCEEDED",
 ]
+ProjectErrorCode = Literal["PROJECT_NOT_FOUND"]
 
-ErrorCode = CommonErrorCode | FileErrorCode | QdrantErrorCode | GenerationErrorCode | PostgresErrorCode | AuthErrorCode | FolderErrorCode
+ErrorCode = CommonErrorCode | FileErrorCode | QdrantErrorCode | GenerationErrorCode | PostgresErrorCode | AuthErrorCode | FolderErrorCode | ProjectErrorCode
 
 STATUS_BY_CODE: dict[ErrorCode, int] = {
     "BAD_REQUEST": 400,
     "FILE_NOT_READY": 409,
     "FILE_NOT_FOUND": 404,
     "FOLDER_NOT_FOUND": 404,
+    "PROJECT_NOT_FOUND": 404,
     "ACCOUNT_NOT_FOUND": 404,
     "INVALID_FILE_TYPE": 400,
     "INVALID_FILE_SIZE": 400,

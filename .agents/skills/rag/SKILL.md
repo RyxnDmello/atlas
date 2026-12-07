@@ -394,13 +394,13 @@ Historical Phase 1 returned `id`, `name`, `type`, `total`, and `chunks` from `/d
 
 ### PHASE_03 Filter Compatibility — Internal `VERIFIED`; Public Integration `VERIFIED`; accepted default-bridge preservation exception
 
-| Contract                  | Verified File Ask          | Planned Folder/Project Ask         |
-| ------------------------- | -------------------------- | ---------------------------------- |
-| Collection                | Existing dense collection  | Reuse the same collection          |
-| Embeddings                | BGE-M3, 1024-dense, cosine | Unchanged                          |
-| Payload identity          | Canonical `file_id`        | Same canonical `file_id`           |
-| Scope filter              | One exact `file_id`        | Server-authorized permitted-ID set |
-| Reindexing for membership | Not applicable             | Not required                       |
+| Contract                  | Verified File Ask          | Verified Folder / Planned Project Ask |
+| ------------------------- | -------------------------- | ------------------------------------- |
+| Collection                | Existing dense collection  | Reuse the same collection             |
+| Embeddings                | BGE-M3, 1024-dense, cosine | Unchanged                             |
+| Payload identity          | Canonical `file_id`        | Same canonical `file_id`              |
+| Scope filter              | One exact `file_id`        | Server-authorized permitted-ID set    |
+| Reindexing for membership | Not applicable             | Not required                          |
 
 - Do **not** add `project_id` or canonical folder membership to Qdrant payloads as a source of authority.
 - Do **not** duplicate chunks/vectors per Project; Project membership is live PostgreSQL state.
@@ -481,7 +481,7 @@ Authenticated user + folder/project UUID
 - File-count benchmark targets: 10, 50, 100 and 250 ready files; measure source resolution, Qdrant filtering, p50/p95 latency, context volume and answer quality.
 - A future explicit user-selected subset of ready files within a folder is **deferred**. Any such selection MUST only narrow a server-authorized scope and remain bounded; PLAN_01 implements automatic direct-folder scope.
 - All eligible files must be available to ranking; no "first N files" truncation or silent partial-search success.
-- Reject oversized authorized scopes before Qdrant, never silently truncating. A structured pre-stream error is `LOCKED` in principle; HTTP `409` and `FOLDER_SCOPE_LIMIT_EXCEEDED` are PLAN_01 proposals subject to the existing error-envelope contract and approval.
+- Reject oversized authorized scopes before Qdrant, never silently truncating. For verified Folder Ask, the approved maximum is 100 eligible ready files; 101 rejects before embedding with structured pre-stream HTTP `409` and `FOLDER_SCOPE_LIMIT_EXCEEDED`. Project-specific scope limits and overflow contracts remain pending PLAN_03 approval.
 - Select changes through **baseline → measure → targeted improvement → reevaluate**; do not silently add hybrid, sparse retrieval or reranking.
 - Existing startup-prepared Qdrant client, BGE-M3 provider and shared inference lock remain the runtime baseline. Respect current synchronous/threadpool boundaries.
 

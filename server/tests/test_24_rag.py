@@ -95,7 +95,7 @@ class RagAuthorizationTests(unittest.TestCase):
 
     def snapshot(self):
         with self.database.engine.connect() as connection:
-            return {name: connection.execute(select(table).order_by(table.c.id)).all()
+            return {name: connection.execute(select(table).order_by(*table.primary_key.columns)).all()
                     for name, table in Base.metadata.tables.items()}
 
     def test_missing_invalid_expired_credentials_precede_lookup(self):

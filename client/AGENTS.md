@@ -103,12 +103,12 @@ Use the root file's four statuses for every PHASE, PLAN, AMENDMENT and capabilit
 
 ### Development Destination
 
-- **Active direction:** PHASE_03; **first milestone:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`VERIFIED`).
+- **Active direction:** PHASE_03; **completed milestone:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`VERIFIED`); **active PLAN:** `PHASE_03_PLAN_02 — Projects Foundation & Membership` (`BUILDING`, server-only; Amendment 01 persistence `VERIFIED` in packaged/disposable-native acceptance; Amendment 02 CRUD deployed after packaged/native acceptance; Amendment 02 is VERIFIED with an accepted bridge-ID preservation exception).
 - **Verified client boundary:** Amendment 03 unified eight-field File Ask validation/rendering, escaped canonical filename/original chunk details and focused production-browser/session isolation acceptance; see [CONTEXT](../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02). Amendment 04 sole File chat route passed 36 production-browser checks; the default-bridge preservation exception is accepted and documented. Folder UI/chat and PLAN_01 are VERIFIED after Amendment 05 production-browser/runtime acceptance and exact preservation.
 - **PLAN_01 client scope:** File chat route migration; Folder page Ask field; Folder chat destination; unified citation validation/rendering for File and Folder Ask; session-safe navigation.
-- **Future:** `PHASE_03_PLAN_02` Project domain APIs (server-owned), `PLAN_03` Project RAG (server-owned), `PLAN_04` Projects UI and PHASE acceptance—all `PENDING`.
+- **Future:** `PHASE_03_PLAN_02` is `BUILDING` (server-owned CRUD VERIFIED with an accepted bridge-ID preservation exception; membership acceptance pending); `PLAN_03` Project RAG and `PLAN_04` Projects UI/PHASE acceptance remain `PENDING`. Preserve the verified client through PLAN_02/03; Project client integration belongs to PLAN_04 against verified backend contracts.
 - **Baseline:** Phase 2 and PLANs 01–04 are `VERIFIED`; the Next.js client and `/dashboard` are retired.
-- **Remote reference:** `phase-02/plan-04` last inspected; recheck actual Git state. No branch/commit operations without approval.
+- **Git reference:** Recheck actual local Git state against the approved PLAN/AMENDMENT. No branch/commit operations without approval.
 
 ### Integration Gate
 
@@ -249,7 +249,7 @@ flowchart TD
 - **Ask session:** route-local question/answer lifecycle, POST-SSE transport, source rendering and abort cleanup.
 - **Schemas:** Zod validates forms, API response bodies and SSE event payloads before state mutation.
 
-### PHASE_03 Planned Client Flow
+### PHASE_03 Verified File & Folder Chat Flow
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1e2e', 'primaryColor': '#45475a', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#89b4fa', 'lineColor': '#a6adc8', 'secondaryColor': '#313244', 'tertiaryColor': '#181825', 'fontFamily': 'Inter, sans-serif'}}}%%
@@ -263,7 +263,7 @@ flowchart TD
     FolderSSE --> Cite["Unified eight-field citations"]
     FileSSE --> Cite
     class Drive,FileLink,OldLink client;
-    class Composer,FolderChat,FileChat,FolderSSE,Cite planned;
+    class Composer,FolderChat,FileChat,FolderSSE,Cite verified;
     class FileSSE verified;
     class Missing denied;
     classDef client fill:#2b3046,stroke:#89b4fa,stroke-width:1px,color:#cdd6f4;
@@ -331,7 +331,7 @@ client/
 - `services/auth/` and `stores/auth.ts` preserve the verified single session/token owner.
 - `schemas/` owns Zod trust-boundary validation; `utils/stream/` pure SSE processing.
 - Do not recreate retired `client-legacy/`, Next.js routes or `/dashboard`.
-- Future Projects UI folders/routes belong to a later approved PLAN; do not scaffold them during PLAN_01.
+- Future Projects UI folders/routes belong to PLAN_04; do not scaffold Project routes, navigation, components, hooks, schemas or API integration during backend-only PLAN_02/03.
 
 ---
 
@@ -534,7 +534,7 @@ Write nonempty object literals across multiple lines, one property per line, inc
 
 #### Streamed Ask
 
-- Use native browser `fetch()` for verified `POST /files/{file_id}/ask` and planned `POST /folders/{folder_id}/ask` once approved and implemented.
+- Use native browser `fetch()` for verified `POST /files/{file_id}/ask` and `POST /folders/{folder_id}/ask`.
 - Do not force Axios around the SSE stream.
 - Do not wrap the live SSE stream in TanStack Query.
 - Do not use EventSource because the endpoint is POST.

@@ -95,7 +95,8 @@ class PostgresMetadataTests(TestCase):
             "sessions": {"id", "user_id", "token_hash", "expires_at", "created_at"},
         }
         self.assertEqual(set(Base.metadata.tables),
-                         set(expected) | {"folders", "files"})
+                         set(expected) | {"folders", "files", "projects",
+                                          "project_files", "project_folders"})
         for name, columns in expected.items():
             table = Base.metadata.tables[name]
             self.assertEqual(set(table.columns.keys()), columns)

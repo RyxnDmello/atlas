@@ -1,17 +1,17 @@
 # PHASE_03 — Folder & Project RAG
 
-| Field                    | Current Decision                                                                                                   |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| PHASE Status             | `BUILDING` — Amendments 01–03 verified internal foundations and unified File Ask citations; product work remains   |
-| Verified Prerequisites   | `PHASE_01 — MVP Core RAG`; `PHASE_02 — Authenticated Personal Drive`                                               |
-| First PLAN               | `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`VERIFIED`)                                                          |
-| Later PLANS              | `PLAN_02` Projects Foundation & Membership; `PLAN_03` Project-Scoped RAG; `PLAN_04` Projects UX & PHASE Acceptance |
-| Canonical State          | PostgreSQL owns identity, Drive hierarchy, readiness and future Project membership                                 |
-| Derived Retrieval        | Existing BGE-M3 dense vectors and Qdrant; trusted source provenance and native SSE                                 |
-| Implementation Authority | Approved PLAN + focused AMENDMENT + separately authorized verification stage                                       |
+| Field                    | Current Decision                                                                                                                                                                        |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PHASE Status             | `BUILDING` — PLAN_01 and PLAN_02 persistence `VERIFIED`; PLAN_02 CRUD `VERIFIED` with an accepted bridge-ID preservation exception; membership, PLAN_03–04 and PHASE acceptance pending |
+| Verified Prerequisites   | `PHASE_01 — MVP Core RAG`; `PHASE_02 — Authenticated Personal Drive`                                                                                                                    |
+| First PLAN               | `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`VERIFIED`)                                                                                                                               |
+| Later PLANS              | `PLAN_02` Projects Foundation & Membership; `PLAN_03` Project-Scoped RAG; `PLAN_04` Projects UX & PHASE Acceptance                                                                      |
+| Canonical State          | PostgreSQL owns identity, Drive hierarchy, readiness and future Project membership                                                                                                      |
+| Derived Retrieval        | Existing BGE-M3 dense vectors and Qdrant; trusted source provenance and native SSE                                                                                                      |
+| Implementation Authority | Approved PLAN + focused AMENDMENT + separately authorized verification stage                                                                                                            |
 
 - **Authority:** This PHASE specifies the product destination, cross-PLAN boundaries, decisions, dependencies and final acceptance. Each PLAN specifies its own implementation contract.
-- **Scope:** File Ask remains available; single-level Folder Ask and live, reference-based Project Ask are new capabilities.
+- **Scope:** File Ask and single-level Folder Ask are `VERIFIED`; live reference-based Projects and Project Ask remain pending across PLAN_02–04.
 - **Evidence:** PHASE_01/02 results are historical. [PLAN_01 CONTEXT](PLAN_01/PHASE_03_PLAN_01_CONTEXT.md) records verified internal resolution/retrieval, local/packaged/real-store acceptance, BGE-M3 semantic/capacity measurements and exact preservation. Folder API/File route runtime checks passed; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; Folder UI/chat and PLAN_01 are VERIFIED under Amendment 05; Projects and PHASE-wide product acceptance remain outstanding; Amendment 03 verified shared grounding, File Ask citation migration and focused browser compatibility.
 - **Amendment 02:** `VERIFIED` at the internal retrieval/evaluation boundary. Numeric policy was outstanding at that completion; Amendment 04 now has the user-approved 12,000-token default. No public Folder Ask was delivered by Amendment 02. PLAN_01 is now VERIFIED under Amendment 05; PHASE_03 remains BUILDING.
 - **Amendment 03:** `VERIFIED`; canonical source binding, request-local grounding, unified eight-field File Ask citations and client compatibility passed applicable local, packaged, real-store/HTTP/browser and preservation acceptance. Generation was deterministic; at that completion public Folder Ask/new routes were pending; Amendment 04 runtime checks passed for the Folder API and File route; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. See [CONTEXT](PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02).
@@ -45,17 +45,17 @@
 - **File Ask — `VERIFIED` baseline with approved Phase 3 presentation/citation migration**
   - One owned `ready` file; exact-file retrieval; grounded native POST-SSE.
   - Existing backend endpoint: `POST /files/{file_id}/ask`.
-  - New browser destination: `/drive/file/:id/chat`; remove `/drive/file/:id` without redirect/alias; use ordinary not-found handling.
+  - Verified browser destination: `/drive/file/:id/chat`; `/drive/file/:id` is removed without redirect/alias; preserve ordinary not-found handling.
   - Amendment 03 verified the unified citation DTO through an intentional, approved public-schema supersession; File chat routing is `VERIFIED` under Amendment 04; runtime acceptance passed, with an accepted default-bridge preservation exception.
 - **Folder Ask — `VERIFIED`, PLAN_01; Amendment 05 integrated runtime and fresh exact preservation passed**
   - Search **only immediate** owned `ready` files within the selected canonical folder.
-  - Provide an Ask composer at the bottom of `/drive/:id`; submit to `/drive/:id/chat` to show the question and stream the answer.
-  - Expose `POST /folders/{folder_id}/ask`; no folder-depth controls or descendant search.
-- **Projects — `PENDING`, later PLANS**
+  - The verified Ask composer at the bottom of `/drive/:id` submits to `/drive/:id/chat` to show the question and stream the answer.
+  - Preserve verified `POST /folders/{folder_id}/ask`; no folder-depth controls or descendant search.
+- **Projects — persistence `VERIFIED`; CRUD `VERIFIED` under PLAN_02 Amendment 02 with an accepted bridge-ID preservation exception; membership APIs pending**
   - Independent top-level logical collections outside the Drive tree; a user can create multiple Projects.
   - Store references to the user's canonical file and folder UUIDs from anywhere in Drive; do not copy files, chunks or vectors.
-  - Membership is **live**: referenced folders recursively contribute current descendant `ready` files; direct references and overlapping folder paths deduplicate by canonical file UUID.
-  - Project Ask searches only the dynamically resolved, authorized set; removing a membership or deleting a Project does not delete Drive resources.
+  - PLAN_02 stores **explicit direct memberships** and resolves live canonical metadata. PLAN_03 recursively expands referenced folders to current descendant `ready` files and deduplicates the effective scope by canonical file UUID, not stored references.
+  - PLAN_03 Project Ask searches only the dynamically resolved, authorized set; removing a membership or deleting a Project does not delete Drive resources. PLAN_04 presents direct references and the current canonical contents of linked folders.
 
 ### PHASE Boundary Diagram
 
@@ -101,19 +101,19 @@ flowchart TD
 - **Phase 2 final recorded evidence:** 424 client tests, 329 packaged backend tests, 222 production-browser checks, plus 17 PLAN_04 and 15 PHASE_02 acceptance criteria.
 - **Evidence qualification:** Final Phase 2 generation was deterministic, **not** a fresh Gemini invocation. The prior Docker builder-cache comparison **FAILED** (111 → 73 entries; 42 older IDs missing; unknown cause); the user explicitly accepted this historical exception. Do not relabel it as a passing comparison.
 - **Authority:** [PHASE_02](../PHASE_02/PHASE_02.md) · [PLAN_04 CONTEXT](../PHASE_02/PLAN_04/PHASE_02_PLAN_04_CONTEXT.md) · [PLAN_04 MANUAL](../PHASE_02/PLAN_04/PHASE_02_PLAN_04_MANUAL.md).
-- **Source boundary:** Last reviewed remote work was on `phase-02/plan-04`; local Git state, merge readiness, and retained runtime must be independently inspected before implementation. Historical source inspection does not constitute new runtime verification.
+- **Source boundary:** Inspect the expected PLAN branch, actual local Git state, remote state, and retained runtime before implementation. Historical source inspection does not constitute new runtime verification; no branch creation or switch without approval.
 
 ### Proposed PLAN Responsibilities
 
 | PLAN               | Milestone                            | Completion Boundary                                                                                                                                           | Status     |
 | ------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
 | `PHASE_03_PLAN_01` | **Single-Level Folder RAG**          | Complete authorized direct-folder RAG, unified citations, Folder Ask API, approved File/Folder chat routes, and integrated PLAN acceptance                    | `VERIFIED` |
-| `PHASE_03_PLAN_02` | **Projects Foundation & Membership** | Owner-scoped Project CRUD and live canonical UUID references with safe relational membership/deletion integrity; independently verified API/database behavior | `PENDING`  |
+| `PHASE_03_PLAN_02` | **Projects Foundation & Membership** | Owner-scoped Project CRUD and live canonical UUID references with safe relational membership/deletion integrity; independently verified API/database behavior | `BUILDING` |
 | `PHASE_03_PLAN_03` | **Project-Scoped RAG**               | Live recursive Project scope resolution; deduplicated ready-file set; reuse PLAN_01 retrieval/grounding; verified Project Ask backend                         | `PENDING`  |
 | `PHASE_03_PLAN_04` | **Projects UX & PHASE Acceptance**   | Projects browser flows and complete cross-PLAN, real-store, security, retrieval-quality, and product acceptance                                               | `PENDING`  |
 
 - **Sequential dependency:** PLAN_03 requires both PLAN_01's multi-file RAG foundation and PLAN_02's Project ownership/membership foundation.
-- **Delivery discipline:** PLAN_01's Folder Ask must be usable end-to-end before Projects are implemented. PLAN_02 must not silently build Project RAG or speculative UI features ahead of PLAN_03/04.
+- **Delivery discipline:** PLAN_01's end-to-end Folder Ask and PLAN_02 Amendment 01 persistence are `VERIFIED`. PLAN_02 Amendment 02 is `VERIFIED` with an owner-approved bridge-ID preservation exception after packaged/native CRUD acceptance, normal backup/recovery/migration/promotion and exact server consolidation (24 source/deployed operations). The owner accepted the default-bridge ID exception for closure; the literal preservation comparison remains FAILED. PLAN_02 must not silently build Project RAG or speculative UI features ahead of PLAN_03/04.
 - **Status rules:** `PENDING`, `BUILDING`, `IMPLEMENTED`, `VERIFIED` describe maturity; `LOCKED`, `PROVISIONAL`, `OPEN`, `SUPERSEDED` describe decisions. A `VERIFIED` PLAN does not automatically verify this PHASE.
 
 ---
@@ -125,7 +125,7 @@ flowchart TD
 **Single-File Continuity**
 
 - Preserve file ownership/readiness gate, dense exact-file retrieval, grounded generation, native SSE lifecycle, file fallback and upload/index/deletion behavior.
-- Migrate the browser route and **unify the citation response** under the separately approved Phase 3 supersession; reverify all affected File Ask clients and contracts.
+- Preserve the verified browser route and **unified citation response** delivered under the separately approved Phase 3 supersession; regression-test affected File Ask clients and contracts where applicable.
 
 **Single-Level Folder Ask**
 
@@ -136,11 +136,11 @@ flowchart TD
 
 **Projects**
 
-- CRUD independent owner-scoped Projects; add/remove explicit file/folder references across the owner's Drive.
-- Resolve live folder membership recursively for Project RAG; include newly added descendant files when `ready` and exclude deleted/non-ready sources from new requests.
+- PLAN_02: CRUD independent owner-scoped Projects; add/remove explicit file/folder references across the owner's Drive.
+- PLAN_03: Resolve the effective Project RAG scope from direct references and current recursive folder descendants; include newly added descendant files when `ready` and exclude deleted/non-ready sources from new requests.
 - Preserve distinct explicit references when overlapping with referenced folders; deduplicate the **effective retrieval set**, not the stored membership intent.
-- Display current canonical metadata and maintain database-enforced referential integrity for direct memberships.
-- Deliver integrated Project management and Project chat in the existing SPA during the corresponding later PLANS.
+- PLAN_02: Return current canonical metadata and maintain database-enforced referential integrity for direct memberships.
+- PLAN_04: Deliver integrated Project management, navigation through current canonical folder contents and Project chat in the existing SPA.
 
 ### Explicit Exclusions
 
@@ -158,7 +158,7 @@ flowchart TD
 | Background jobs, Redis, queues or additional frontend/backend frameworks                            | No speculative introduction                                                   |
 
 - A later PLAN must not interpret the exclusions above as permission to silently add related infrastructure.
-- Deferred scope can be revisited only through a new explicit product/architecture decision.
+- Deferred scope can be revisited only through a new explicit product/architecture decision. PLAN_02 collection pagination, caching, fixed Project/membership quotas, advanced sorting/filtering and collection performance tuning are deferred until after the advanced MVP; retain necessary relational indexes and efficient owner-scoped SQL joins. Project Ask retrieval limits remain a separate PLAN_03 decision.
 
 ---
 
@@ -199,7 +199,7 @@ flowchart TD
     classDef denied fill:#39303d,stroke:#f38ba8,stroke-width:1px,color:#cdd6f4;
 ```
 
-**Diagram status:** Internal direct-folder resolution, multi-file permitted-ID filtering and shared grounding/unified attribution are `VERIFIED`; Folder API runtime checks passed; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; Project integration remains PENDING. File Ask retains one authorized UUID and exact matching.
+**Diagram status:** Direct-folder resolution, multi-file permitted-ID filtering, shared grounding/unified attribution and end-to-end File/Folder Ask are `VERIFIED` under PLAN_01. Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; Amendment 05 independently passed integrated acceptance and exact preservation. Project integration remains PENDING. File Ask retains one authorized UUID and exact matching.
 
 ### Non-Negotiable Trust Ordering
 
@@ -225,8 +225,8 @@ flowchart TD
 - **Gate:** The referenced file must belong to the authenticated user and be `ready` when the request is authorized.
 - **Retrieval:** Existing single-file dense Qdrant filter and default `top_k=5`; existing request validation and native SSE lifecycle remain the baseline.
 - **Fallback:** Preserve exactly `I don't have enough information in this file to answer that.`
-- **Browser:** `/drive/file/:id/chat`; remove existing `/drive/file/:id` without redirect/alias; preserve reload/history on the new route and use ordinary not-found for old links.
-- **Approved supersession:** Migrate File Ask to the unified eight-field citation representation and request-local source indexes. This **changes** the existing public citation shape and requires explicit client/server/test updates and fresh acceptance. Do not claim the prior five-field DTO is the final Phase 3 contract.
+- **Browser:** `/drive/file/:id/chat` is the sole verified File chat route; `/drive/file/:id` is removed without redirect/alias; preserve reload/history and ordinary not-found for old links.
+- **Approved supersession:** PLAN_01 migrated File Ask to the unified eight-field citation representation and request-local source indexes, with explicit client/server/test updates and fresh acceptance. Preserve this verified public citation shape; the prior five-field DTO is historical and superseded.
 
 ### Folder Ask — PLAN_01
 
@@ -259,8 +259,8 @@ flowchart TD
 
 ### Reusable Authorized Multi-File Core
 
-- PLAN_01 creates an internal scoped retrieval operation that consumes a **server-validated** eligible file scope, a question and a bounded global top-k.
-- Folder scope comes from direct-file PostgreSQL resolution. Later Project scope comes from live Project membership expansion.
+- PLAN_01 verified an internal scoped retrieval operation that consumes a **server-validated** eligible file scope, a question and a bounded global top-k.
+- Folder scope comes from direct-file PostgreSQL resolution. PLAN_03 will derive Project scope from PLAN_02 direct memberships and live recursive folder expansion.
 - The exact internal Python signature/immutable scope type belongs to PLAN_01; arbitrary UUID arrays from a public request are never proof of permission.
 - Embed a question once; run one dense Qdrant search with an authorized permitted-ID filter **before ranking**; validate every returned source.
 - Keep the established BGE-M3 model, 1024-dimensional dense vectors, cosine collection, Qdrant payload shape and existing runtime reuse/encoding controls.
@@ -296,7 +296,7 @@ The same public citation object must serve File, Folder and Project Ask:
 
 _Illustrative synthetic values only; not a claim of existing API output._
 
-- The current five-field single-file Citation DTO is **VERIFIED historical behavior**, intentionally **SUPERSEDED** for Phase 3 by this approved eight-field design.
+- The former five-field single-file Citation DTO is **VERIFIED historical behavior**, intentionally **SUPERSEDED** by the eight-field design verified for File/Folder Ask in PLAN_01.
 - Every retrieved chunk receives a unique request-local source reference; original `chunk_index` values may collide between files.
 - Atlas maps source references to trusted `(file_id, original chunk_index, page, heading, section, excerpt)` plus canonical file name.
 - Preserve the exact `[[cite:N]]` marker grammar and native `answer`, `citations`, `done`, and terminal `error` semantics.
@@ -357,15 +357,16 @@ Projects
     └── notes.md             [file UUID reference]
 ```
 
-- A Project is an owned, top-level application entity separate from Drive folder placement.
-- Store **relations** to canonical files and folders, not copied source bytes, index points or per-Project embeddings.
+- A Project is an independently owned, top-level application entity separate from Drive folder placement; empty Projects and duplicate display names are allowed. Project identity is a stable UUID; no Project hierarchy or ingestion status is introduced.
+- PLAN_02 stores **explicit direct relations** to canonical files and folders in separate typed membership tables, not copied source bytes, index points, descendant membership rows or per-Project embeddings.
 - A direct file reference remains a distinct membership intention even if a referenced folder already includes it.
-- The same file/folder may be referenced by more than one Project; duplicate _effective_ file IDs are removed before retrieval.
-- A referenced folder contributes its **current descendants recursively**; new `ready` descendant files become eligible automatically on subsequent Project scope resolution.
-- References resolve current canonical names/descriptions. Renames preserve UUID identity; delete-and-reupload creates a new identity.
-- Owner-scoped Project and membership validation is mandatory. Database foreign keys and uniqueness/owner-consistency rules should enforce direct reference integrity; exact table names, keys and migrations belong to PLAN_02.
-- Physically deleting a file removes its direct Project references by database-managed referential integrity after canonical deletion. A file in `deleting` is non-queryable even before final row deletion.
-- Deleting a Project only deletes the Project and its membership records, **never** the original Drive files/folders.
+- The same file/folder may be referenced by more than one Project. Within one Project, repeated eligible additions are idempotent and preserve the original membership timestamp; repeated removals are idempotent after Project authorization. Duplicate _effective_ file IDs are removed before retrieval in PLAN_03.
+- A referenced folder may be any existing owned folder, including an empty or nested folder; virtual Drive root is excluded. In PLAN_03 a referenced folder contributes its **current descendants recursively**; new `ready` descendant files become eligible automatically on subsequent Project scope resolution. In PLAN_04 navigation shows the current canonical contents of linked folders, including explicitly linked descendants.
+- References resolve current canonical metadata, including names/descriptions and file status. Renames preserve UUID identity; delete-and-reupload creates a new identity. Project `updated_at` records Project metadata changes only, not membership changes or cascades.
+- Owner-scoped Project and membership validation is mandatory. The approved PLAN_02 architecture requires native composite owner-consistent foreign keys and uniqueness constraints, short transactions and targeted mutation locks. Detailed schema, keys, migration and transaction contracts belong to the approved PLAN_02 specification; reconcile the existing file composite uniqueness prerequisite before migration implementation.
+- New direct file attachments allow `processing` and `ready`, but reject `deleting` (including repeated attachment of a now-deleting file). Existing direct memberships expose current canonical metadata for all states while the file row exists. Only `ready` files are eligible for RAG.
+- PLAN_02 must ensure that physical canonical file-row deletion atomically removes direct Project references through database-managed referential integrity, including normal Drive deletion and failed-upload compensation. Existing membership remains while canonical metadata is retained; no separate Qdrant check is needed to display metadata.
+- Removing a membership deletes only the association. Deleting a Project only deletes that Project and its membership records, **never** the original Drive files/folders or unrelated Projects/memberships. Drive remains responsible for file deletion and recovery.
 - Folder deletion is not part of the verified baseline or current PHASE; future folder deletion must reconcile descendant and reference lifecycles deliberately.
 
 ### Scope Semantics
@@ -400,7 +401,7 @@ Projects
 - Verify empty/non-ready folders, two-owner isolation, same-index cross-file citations, deletion races, limits, streaming/cancellation and full File Ask regressions.
 - Evaluate `k=5/8/12` and scope/context budgets; lock production numerical choices only after recorded evidence.
 
-**Proposed capability sequence** (six workstreams, **not** preassigned Amendment artifact numbers):
+**Proposed capability sequence** (historical PLAN_01 planning; six workstreams, **not** preassigned Amendment artifact numbers):
 
 1. Direct-folder authorization and canonical ready-file scope resolver.
 2. Authorized multi-file retrieval and controlled retrieval/resource evaluation.
@@ -409,7 +410,7 @@ Projects
 5. Folder composer, destination chat, one-time question handoff and session-safe streaming.
 6. Integrated packaged/API/PostgreSQL/Qdrant/browser acceptance, quality evidence and PLAN closure.
 
-The precise requirements and acceptance for these workstreams belong to `PHASE_03_PLAN_01.md`, when authored and approved. No workstream is implemented by listing it here.
+The precise requirements and acceptance for these workstreams are recorded in the verified [PHASE_03_PLAN_01.md](PLAN_01/PHASE_03_PLAN_01.md), its [CONTEXT](PLAN_01/PHASE_03_PLAN_01_CONTEXT.md) and [MANUAL](PLAN_01/PHASE_03_PLAN_01_MANUAL.md). PLAN_01 reached `VERIFIED` after five Amendments; the historical workstream list is not an Amendment inventory or independent execution evidence.
 
 ### PLAN_02 — Projects Foundation & Membership
 
@@ -417,8 +418,18 @@ The precise requirements and acceptance for these workstreams belong to `PHASE_0
 - Deliver owner-scoped Project CRUD, reference add/remove operations, current metadata views and reference uniqueness/integrity.
 - Enforce same-owner resource membership and database-managed cleanup of directly referenced deleted resources.
 - Verify removal from a Project never deletes a Drive resource; multi-Project memberships do not alias ownership.
-- **Boundary:** Project management API/database behavior; no Project RAG or full browser Project workspace.
-- **OPEN to PLAN_02:** Exact tables, ownership-composite constraints, error DTOs, endpoint inventory, transaction details and feasible limits.
+- **Boundary:** Project management API/database behavior only; no recursive scope resolution, Project RAG, Project frontend integration, pagination, caching, fixed collection quotas or speculative infrastructure.
+- **LOCKED for PLAN_02:** Approved Project domain model, separate `project_files`/`project_folders` membership relations, owner-consistent composite constraints, idempotent membership and lifecycle policies, targeted transaction/locking strategy, dedicated authenticated CRUD/membership APIs, validation/error/DTO contracts and integrated acceptance strategy. Five CRUD operations are deployed; six membership operations and the narrow `PUT` CORS extension remain pending.
+- **Resolved persistence prerequisite:** Amendment 01 verified `uq_files_id_owner_id` and the additive `0003_projects` migration in packaged/disposable native acceptance. Amendment 02 separately approved and executed normal `0003_projects` migration and server promotion/consolidation. Amendment 02 is VERIFIED with an owner-approved default-bridge preservation exception; the literal comparison remains FAILED.
+- **Detailed specification:** Approved `PHASE_03_PLAN_02.md` owns exact schema/API/transaction and acceptance contracts. PLAN_02 is `BUILDING`; Amendment 01 persistence is `VERIFIED`; Amendment 02 VERIFIED five deployed CRUD operations with the accepted bridge-ID preservation exception. Six membership operations remain pending.
+
+**Approved capability sequence** (five workstreams, **not** preassigned Amendment artifact numbers):
+
+1. Canonical Project persistence.
+2. Authenticated Project CRUD.
+3. Direct membership management.
+4. Lifecycle and concurrency acceptance.
+5. Integrated PLAN acceptance and closure.
 
 ### PLAN_03 — Project-Scoped RAG
 
@@ -432,7 +443,7 @@ The precise requirements and acceptance for these workstreams belong to `PHASE_0
 ### PLAN_04 — Projects UX & PHASE Acceptance
 
 - Provide a top-level Projects overview and Project detail workspace within the verified React/Vite/TanStack Router SPA.
-- Create, list, rename and delete Projects; select/remove owned Drive file/folder references and display current metadata.
+- Create, list, rename and delete Projects; select/remove owned Drive file/folder references and display current metadata; navigate linked folders through the existing canonical Drive APIs.
 - Integrate Project Ask with the verified multi-file SSE/citation pipeline, error/cancellation handling and route/account isolation.
 - Execute the complete File, Folder, Project and Drive user journey with real PostgreSQL/Qdrant/HTTP/browser acceptance under separate approval.
 - Reconcile every PLAN outcome, security boundary, retrieval-quality metric, resource preservation comparison and Phase-wide acceptance criterion.
@@ -448,8 +459,8 @@ flowchart TD
     One --> Three["PLAN_03: Live Project RAG"]
     Two --> Three
     Three --> Four["PLAN_04: Projects Browser + PHASE Acceptance"]
-    class Base verified;
-    class One,Two,Three,Four planned;
+    class Base,One verified;
+    class Two,Three,Four planned;
     classDef client fill:#2b3046,stroke:#89b4fa,stroke-width:1px,color:#cdd6f4;
     classDef service fill:#2c3642,stroke:#94e2d5,stroke-width:1px,color:#cdd6f4;
     classDef storage fill:#332e46,stroke:#cba6f7,stroke-width:1px,color:#cdd6f4;
@@ -476,7 +487,7 @@ flowchart TD
 6. Explicit decisions and history, then clearly marked inference.
 
 - Apply [root](../../AGENTS.md), [server](../../server/AGENTS.md), [client](../../client/AGENTS.md) and [RAG skill](../../.agents/skills/rag/SKILL.md) by task boundary.
-- Current root/server/client instructions and the RAG skill reflect the approved unified Citation DTO and request-start deletion contracts, including verified Amendments 01–03. The earlier five-field citation lock and pre-generation revalidation proposal are superseded; Folder API runtime checks passed; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; Project integration remains PENDING.
+- Current root/server/client instructions and the RAG skill govern the approved unified Citation DTO and request-start deletion contracts. PLAN_01 and Amendments 01–05 are VERIFIED; the earlier five-field citation lock and pre-generation revalidation proposal are superseded. Amendment 04 retains its accepted default-bridge preservation exception; Amendment 05 passed fresh exact preservation. Project integration remains PENDING.
 - Current source and executed acceptance remain the authority for **what exists**; explicit approved supersessions govern **what is planned**. Stop and report unresolved contradictions before implementation.
 
 ### Two-Stage Verification & Human Approval
@@ -512,10 +523,10 @@ flowchart TD
 
 ### Authentication & Ownership
 
-- Every File/Folder/Project Ask requires validated current user identity.
+- Every File/Folder/Project Ask and every Project management/membership operation requires validated current user identity.
 - PostgreSQL must check both resource ownership and file readiness before a file participates in a new retrieval scope.
 - Foreign and missing resource IDs use indistinguishable privacy-safe failures where the established API contract requires them.
-- Project membership links MUST enforce owner consistency; an attacker cannot create a Project that references another user's resources.
+- Project membership links MUST enforce owner consistency in application authorization and PostgreSQL constraints; an attacker cannot create a Project that references another user's resources. Membership admission and metadata visibility are distinct from RAG readiness.
 - CORS, route guards, client filters, cached lists, Project UI and UUID opacity are not authorization controls.
 
 ### Retrieval & Provenance
@@ -530,7 +541,7 @@ flowchart TD
 
 - A new Ask cannot include a file currently `processing`, `deleting`, deleted or foreign. Retain verified File Ask privacy-safe denial and Folder/Project exclusion/fallback semantics.
 - An Ask authorized before deletion may continue; no continuous revocation or database lock spanning a provider stream is required by the approved policy.
-- Project deletion removes the Project and membership links only; physical file deletion follows the existing Qdrant-then-PostgreSQL lifecycle.
+- Project deletion removes the Project and membership links only; physical file deletion follows the existing Qdrant-then-PostgreSQL lifecycle. PLAN_02 must integrate database-managed direct reference cleanup with final canonical file deletion and failed-upload compensation without changing Drive deletion ownership.
 - Canonical metadata is read from PostgreSQL; rename does not alter identity or re-embed indexed content.
 - Browser navigation/account/logout changes suppress stale private responses, abort owned streams and prevent automatic replay of prior questions.
 - Generation errors, malformed citations or provider disconnects never emit a false terminal `done` event.
@@ -561,6 +572,7 @@ flowchart TD
 | **Documentation**            | Actual commands/results, decision provenance, failed/unrun checks, acceptance crosswalk in the relevant PLAN CONTEXT/MANUAL                                |
 
 - Unit/mock evidence supports focused logic but does not replace required actual PostgreSQL/Qdrant, packaged HTTP or browser evidence.
+- Apply verification by PLAN boundary: PLAN_02 requires packaged backend, real PostgreSQL migration/constraint/cascade and concurrency acceptance, actual HTTP (including approved `PUT` CORS), relevant Drive lifecycle/real-store and deterministic Ask regressions, and exact preservation accounting for approved additive schema changes. No Project browser workflow or fresh live Gemini call is required for PLAN_02. PLAN_03 owns Project retrieval/generation acceptance; PLAN_04 owns integrated Project browser and PHASE-wide acceptance. All applicable existing regressions remain required; no reduction of PHASE completion criteria.
 - Provider streaming may be verified deterministically; label a fresh live Gemini call only if approved and actually executed.
 - Compare current system performance with a known baseline, make a targeted change only after a demonstrated limitation, and reevaluate.
 - Every PLAN reports its acceptance independently. `IMPLEMENTED` means code exists without complete acceptance; only completed criteria with executed evidence justify `VERIFIED`.

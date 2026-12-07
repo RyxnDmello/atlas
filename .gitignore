@@ -1,5 +1,6 @@
 # ENVIRONMENT
 .env
+.env.test
 venv/
 .venv/
 server/.env

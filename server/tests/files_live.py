@@ -29,6 +29,7 @@ from app.errors.file import FileNotReadyError
 from app.main import app
 
 from tests.uploads_acceptance import scope
+from tests.postgres_live import installed_revision
 from tests.folders_acceptance import actors, fingerprint
 from tests.files_acceptance import acceptance, canonical, vectors
 
@@ -232,7 +233,7 @@ def main() -> None:
             assert vectors(services) == before
             assert fingerprint(database) == canonical_before
         print(json.dumps({**result, "delete_fault_retries": "passed",
-              "postgres_row_lock_orders": "passed", "head": "0002_drive"}, sort_keys=True))
+              "postgres_row_lock_orders": "passed", "head": installed_revision(database.engine)}, sort_keys=True))
     finally:
         if database is not None:
             database.close()

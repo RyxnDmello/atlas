@@ -4,7 +4,7 @@ from datetime import datetime
 
 from sqlalchemy.dialects.postgresql import ENUM
 from sqlalchemy.orm import Mapped, mapped_column
-from sqlalchemy import BigInteger, CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index, Text
+from sqlalchemy import BigInteger, CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index, Text, UniqueConstraint
 
 from app.models.postgres.base import Base
 
@@ -14,6 +14,7 @@ class File(Base):
 
     __tablename__ = "files"
     __table_args__ = (
+        UniqueConstraint("id", "owner_id", name="uq_files_id_owner_id"),
         ForeignKeyConstraint(
             ["folder_id", "owner_id"], ["folders.id", "folders.owner_id"],
             ondelete="RESTRICT", name="fk_files_folder_id_owner_id_folders"),

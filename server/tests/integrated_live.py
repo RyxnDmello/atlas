@@ -15,12 +15,12 @@ from sqlalchemy import create_engine, text
 from app.core.runtime import storage
 from app.core.constants import constants
 
-from app.db.postgres import Database, url
-
 from app.main import app
+from app.db.postgres import Database, url
 
 from tests.files_acceptance import vectors
 from tests.folders_acceptance import fingerprint
+from tests.postgres_live import installed_revision
 from tests.integrated_acceptance import acceptance
 
 
@@ -74,7 +74,7 @@ def main() -> None:
                     database) == before
                 assert clean, 'Integrated cleanup incomplete; preserve recovery database'
         print(json.dumps({**result, "canonical_and_vector_state": "preserved",
-              "head": "0002_drive"}, sort_keys=True))
+              "head": installed_revision(database.engine)}, sort_keys=True))
     finally:
         if database is not None:
             database.close()

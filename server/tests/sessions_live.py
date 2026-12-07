@@ -5,8 +5,8 @@ import secrets
 from uuid import uuid4
 from threading import Barrier
 from unittest.mock import patch
-from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy import create_engine, event, select, text
@@ -27,7 +27,7 @@ from app.errors.auth import CredentialError, InvalidRefreshTokenError
 
 from tests.registration_live import counts
 from tests.login_live import fixture, snapshot
-from tests.postgres_live import migrate, schema
+from tests.postgres_live import migrate, schema, installed_revision
 
 
 def credential(database: Database, email: str, expires: datetime | None = None) -> str:
@@ -222,7 +222,7 @@ def main() -> None:
         schema(engine)
         schema(source)
         assert counts(Database(source, sessionmaker(bind=source))) == baseline
-        print(json.dumps({**result, 'head': '0002_drive',
+        print(json.dumps({**result, 'head': installed_revision(engine),
               'configured_data': 'preserved'}, sort_keys=True))
     finally:
         if disposable is not None:

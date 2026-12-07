@@ -27,7 +27,7 @@ def migrate(name: str, action: str, target: str) -> None:
     """Restrict explicit migration execution to this helper's disposable names."""
     assert name.startswith("atlas_metadata_verify_") and len(name) == 54
     assert action in {"upgrade", "downgrade"}
-    assert target in {"0001_identity", "head"}
+    assert target in {"0001_identity", "0002_drive", "0003_projects", "head"}
     result = subprocess.run(
         [sys.executable, "-m", "alembic", action, target],
         env={**os.environ, "POSTGRES_DB": name}, capture_output=True, text=True,
@@ -35,9 +35,10 @@ def migrate(name: str, action: str, target: str) -> None:
     assert result.returncode == 0, "Disposable folder/file migration failed; inspect safely"
 
 
-def schema(database: Database) -> None:
+def schema(database: Database, revision: str = "0003_projects") -> None:
     """Inspect exact live columns, named constraints, actions, and browse indexes."""
-    identity_schema(database.engine)
+    assert revision in {"0002_drive", "0003_projects"}
+    identity_schema(database.engine, revision)
     inspector = inspect(database.engine)
     for name, location in (("folders", "parent_id"), ("files", "folder_id")):
         table = Base.metadata.tables[name]
@@ -64,8 +65,8 @@ def schema(database: Database) -> None:
         }
         unique = {item["name"]: item["column_names"]
                   for item in inspector.get_unique_constraints(name)}
-        assert unique == ({"uq_folders_id_owner_id": ["id", "owner_id"]}
-                          if name == "folders" else {})
+        assert unique == ({f"uq_{name}_id_owner_id": ["id", "owner_id"]}
+                          if name == "folders" or revision == "0003_projects" else {})
         indexes = {item["name"]: (item["column_names"], bool(item["unique"]))
                    for item in inspector.get_indexes(name) if not item.get("duplicates_constraint")}
         assert indexes == {f"ix_{name}_owner_id_{location}": (

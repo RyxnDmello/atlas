@@ -31,7 +31,7 @@ from app.routers.auth import router
 from app.errors.api import ApiError
 from app.errors.handlers import cast_handle_api_error
 
-from tests.postgres_live import migrate, schema
+from tests.postgres_live import migrate, schema, installed_revision
 
 
 def counts(database: Database) -> tuple[int, int, int]:
@@ -195,7 +195,7 @@ def main() -> None:
         schema(source)
         assert counts(
             source_database) == baseline, "Configured database row totals changed"
-        print(json.dumps({**result, "schema": "unchanged", "head": "0002_drive",
+        print(json.dumps({**result, "schema": "unchanged", "head": installed_revision(engine),
                           "configured_database_counts": "preserved"}, sort_keys=True))
     finally:
         if disposable is not None:

@@ -13,6 +13,7 @@ from app.pipeline.embeddings.bge_m3 import get_bge_m3_embedder
 
 from tests.uploads_acceptance import acceptance
 from tests.folders_acceptance import fingerprint
+from tests.postgres_live import installed_revision
 
 
 def main() -> None:
@@ -30,7 +31,7 @@ def main() -> None:
         assert fingerprint(database) == before
         assert qdrant.count(storage.collection, exact=True).count == count
         print(json.dumps({**result, "canonical_state": "preserved",
-              "head": "0002_drive"}, sort_keys=True))
+              "head": installed_revision(database.engine)}, sort_keys=True))
     finally:
         qdrant.close()
         database.close()
