@@ -1,0 +1,291 @@
+{
+  "provenance": "Unmodified failed Project-blocked File PUT observation from a17-atlas-reverification-01; historical FAIL, not fresh acceptance",
+  "target": {
+    "pid": 267,
+    "backend_start": "2026-12-09 15:11:42.828431+00",
+    "xid": "1363",
+    "table": "projects",
+    "relation": 18378,
+    "page": 0,
+    "tuple": 3,
+    "owner": "581389be-b89c-43e5-bd04-d137ff8c482c",
+    "identifier": "e00fea57-7cf9-4518-9aad-bf4bcc82486a",
+    "submitted": "2026-12-09 15:11:43.30422+00"
+  },
+  "snapshot": {
+    "at": "2026-12-09 15:11:43.367991+00",
+    "locks": [
+      {
+        "pid": 267,
+        "mode": "AccessShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "18388",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "RowShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "18388",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "AccessShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "12226",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "AccessShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "18390",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "RowShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "18390",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "AccessShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "18378",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "RowShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "18378",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "ExclusiveLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "virtualxid",
+        "relation": null,
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 268,
+        "mode": "RowShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "18388",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 268,
+        "mode": "RowShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "18390",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 268,
+        "mode": "RowShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "18378",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 268,
+        "mode": "ExclusiveLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "virtualxid",
+        "relation": null,
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "AccessShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "1260",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "AccessShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "2671",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 268,
+        "mode": "AccessExclusiveLock",
+        "page": 0,
+        "tuple": 3,
+        "granted": true,
+        "locktype": "tuple",
+        "relation": "18378",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "AccessShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "2672",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "AccessShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "2677",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "AccessShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "1262",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "AccessShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "relation",
+        "relation": "2676",
+        "waitstart": null,
+        "transactionid": null
+      },
+      {
+        "pid": 267,
+        "mode": "ExclusiveLock",
+        "page": null,
+        "tuple": null,
+        "granted": true,
+        "locktype": "transactionid",
+        "relation": null,
+        "waitstart": null,
+        "transactionid": "1363"
+      },
+      {
+        "pid": 268,
+        "mode": "ShareLock",
+        "page": null,
+        "tuple": null,
+        "granted": false,
+        "locktype": "transactionid",
+        "relation": null,
+        "waitstart": "2026-12-09 15:11:43.325058+00",
+        "transactionid": "1363"
+      }
+    ],
+    "sessions": [
+      {
+        "pid": 199,
+        "query": "ROLLBACK",
+        "state": "idle",
+        "blockers": [],
+        "wait_event": "ClientRead",
+        "xact_start": null,
+        "backend_xid": null,
+        "query_start": "2026-12-09 15:11:43.323989+00",
+        "backend_start": "2026-12-09 15:11:02.535271+00",
+        "wait_event_type": "Client"
+      },
+      {
+        "pid": 267,
+        "query": "SELECT clock_timestamp()::text",
+        "state": "idle in transaction",
+        "blockers": [],
+        "wait_event": "ClientRead",
+        "xact_start": "2026-12-09 15:11:43.301301+00",
+        "backend_xid": "1363",
+        "query_start": "2026-12-09 15:11:43.304153+00",
+        "backend_start": "2026-12-09 15:11:42.828431+00",
+        "wait_event_type": "Client"
+      },
+      {
+        "pid": 268,
+        "query": "SELECT projects.id, projects.owner_id, projects.name, projects.description, projects.created_at, projects.updated_at \nFROM projects \nWHERE projects.id = $1::UUID AND projects.owner_id = $2::UUID FOR UPDATE",
+        "state": "active",
+        "blockers": [
+          267
+        ],
+        "wait_event": "transactionid",
+        "xact_start": "2026-12-09 15:11:43.324883+00",
+        "backend_xid": null,
+        "query_start": "2026-12-09 15:11:43.325046+00",
+        "backend_start": "2026-12-09 15:11:43.156926+00",
+        "wait_event_type": "Lock"
+      }
+    ]
+  }
+}

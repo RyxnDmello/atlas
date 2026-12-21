@@ -31,6 +31,8 @@ class ConstantsTests(TestCase):
     def setUp(self) -> None:
         """Isolate configuration tests using only the fake test environment."""
         self.root = Path(__file__).resolve().parents[1]
+        self.environment = Path(os.environ.get(
+            'ATLAS_TEST_ENV_FILE', self.root / '.env'))
         self.values = {name: value for name, value in dotenv_values(
             self.root / ".env.test").items() if value is not None}
         scope = patch.dict(os.environ, self.values, clear=True)
@@ -166,7 +168,7 @@ class ConstantsTests(TestCase):
         optional = set(AuthConstants.model_fields) | set(
             OtpConstants.model_fields) | set(RefreshConstants.model_fields)
         self.assertEqual(set(self.values), expected | optional)
-        local = set(dotenv_values(self.root / ".env"))
+        local = set(dotenv_values(self.environment))
         self.assertEqual(local - optional - {"GEMINI_MAX_INPUT_TOKENS"},
                          expected - {"GEMINI_MAX_INPUT_TOKENS"})
         placeholder = self.values["GEMINI_API_KEY"]
@@ -368,7 +370,7 @@ class ConstantsTests(TestCase):
             text = re.sub(r"^# (?!.*===).*\n", "", text, flags=re.MULTILINE)
             return re.sub(r"^([A-Z][A-Z0-9_]*)=.*$", r"\1=<value>", text, flags=re.MULTILINE).rstrip()
 
-        self.assertEqual(layout(self.root / ".env"),
+        self.assertEqual(layout(self.environment),
                          layout(self.root / ".env.example"))
 
     def test_unrelated_environment_values_are_not_loaded(self) -> None:

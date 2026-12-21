@@ -234,9 +234,9 @@ def acceptance(database: Database, client: Client, private: list[str]) -> dict[s
                 response = client.options("/folders/"+root["id"], headers={"Origin": origin,
                                                                            "Access-Control-Request-Method": method, "Access-Control-Request-Headers": "Authorization, Content-Type"})
                 assert response.status_code == (200 if approved and method in {
-                                                "GET", "POST", "PATCH", "DELETE"} else 400)
+                                                "GET", "POST", "PATCH", "PUT", "DELETE"} else 400)
                 assert set(
-                    response.headers["access-control-allow-methods"].split(", ")) == {"GET", "POST", "PATCH", "DELETE"}
+                    response.headers["access-control-allow-methods"].split(", ")) == {"GET", "POST", "PATCH", "PUT", "DELETE"}
                 assert response.headers.get(
                     "access-control-allow-origin") == (origin if approved else None)
                 assert response.headers["access-control-allow-credentials"] == "true"

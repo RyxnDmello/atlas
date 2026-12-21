@@ -20,7 +20,7 @@ Current evidence-backed baseline from PLAN_03 CONTEXT and MANUAL (recheck curren
 - PLAN_03 Amendment 01: IMPLEMENTED & VERIFIED; its original session controller and grouped API service are historical and SUPERSEDED.
 - PLAN_03 Amendment 02: IMPLEMENTED & VERIFIED; Zustand, direct endpoint hooks, three non-React auth services, shared Axios/fetch, boolean isProtected, safe single-flight refresh and encrypted persistence are current.
 - PLAN_03 Amendment 03: IMPLEMENTED & VERIFIED; actual /register and /verify static routes, registration/resend/verification forms, operation-prefixed auth-hook returns and canonical Zustand profile card passed local and separately approved Chromium/live FastAPI testing.
-- Amendment 03 final recorded local results: 128 auth tests / 189 full client tests; frozen Bun install, lint, strict typecheck, whole-client formatting, static export, final browser smoke and Git whitespace checks passed. These are HISTORICAL baseline counts, not Amendment 04 test targets or evidence that its checks have run.
+- Amendment 03 prerequisite checks are recorded in [CONTEXT](../PHASE_02_PLAN_03_CONTEXT.md); historical counts are not Amendment 04 test targets or fresh evidence.
 - Amendment 03 Stage 02 used real form interaction, cookie/CORS, encrypted reload and exact fixture cleanup. Fresh full PostgreSQL/Qdrant/catalog/Docker resource fingerprints matched. Its synthetic browser test environment was temporary and removed; do not assume a retained harness exists.
 - PLAN_03 and PHASE_02 remain IMPLEMENTED, UNVERIFIED. /login, logout UI, /dashboard and protected navigation are NOT YET BUILT. PLAN_04 remains NOT YET BUILT.
 

@@ -499,3 +499,1706 @@ Amendment control and all 27 checkboxes align with this ledger. The failed resou
 - `server/.venv/Scripts/python.exe server/.venv/am02-stage02-7636c326f9e3480cab70977189463914/closure_audit.py`: **PASS**, exit 0. Fresh entry baseline and exact changed-path review show eight documentation files changed; all 50 other pre-existing dirty/untracked files, production/test source, environment/build inputs, RAG skill, original failed/pending audit artifacts and private backups remain byte-identical. Earlier CONTEXT bytes preserved exactly; no added non-ignored path.
 - All 27 checked criteria retain their exact original wording. Ordered 26 PLAN/19 PHASE IDs and BUILDING statuses retained. Active contracts contain no stale pending bridge disposition. Encoding/whitespace, relative links, private-credential scan and unchanged branch/HEAD/empty index pass. New report: `closure-20261207/documentation-audit.json`; accepted disposition: `closure-20261207/accepted-exception.json`. Original runtime `final-resource-audit.json` still reports **FAIL**.
 - `.\node_modules\.bin\prettier.exe --check AGENTS.md` from client: **PASS**, exit 0. `git -c core.safecrlf=false diff --check`: **PASS**, exit 0. Documentation-only checks establish closure consistency; no claim that runtime tests were rerun. Amendment 02 **VERIFIED with the accepted exception**, PLAN_02/PHASE_03 **BUILDING**; no later workstream started.
+
+## Amendment 03 — 2026-12-08 — Stage 01 implementation, local compatibility STOP
+
+### Authorization, checkout and starting evidence
+
+- Owner instruction: **“Implement the plan.”** This authorizes the proposed Stage 01 only. Stage 02, Docker/live stores, deployment/cleanup and Git mutations remain unauthorized.
+- Branch `phase-03/plan-02`, HEAD `8e9c77c89dd13a915c66f386457fb55b44c9fd03`; index empty, no tracked entry edits. The only initial untracked path was the owner-provided `AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`. Its content is preserved except the active BUILDING status and evidence-backed local checkboxes. No checkout/stash/reset/stage/commit/push occurred.
+- Fresh source inspection/import established eight metadata tables, Alembic head `0003_projects`, five Project CRUD routes and exactly 24 OpenAPI operations. Pre-change snapshot contains 27 component schemas. No live schema/image/container observation was performed.
+- Private ignored evidence: `server/.venv/am03-stage01-c39205cac29e42059f7a34811787f1b1/`. `entry.json`, `entry-hashes.json`, `openapi-before.json` capture the entry boundary. The reviewable test fixture `server/tests/fixtures/projects_api_before_membership.json` is derived from that pre-change snapshot, not regenerated from changed source. It contains no credentials or runtime data.
+
+### Source implementation and boundaries
+
+- Existing Project pipeline/router extended with six typed operations; source inventory 30 (system 2, auth 7, folders 5, files 5, Projects 11). Last verified deployed inventory remains 24. Existing CRUD operation names and DTOs preserved.
+- New composed file/folder membership items and typed envelopes reuse unchanged FileResponse/FolderResponse. GET uses one Project-rooted owner-scoped outer-join statement, no explicit locks, limits, ordering or per-item loads. Missing/foreign Project returns PROJECT_NOT_FOUND; an owned empty Project returns an empty list. Missing/foreign canonical targets behind retained associations fail closed.
+- File PUT locks Project then the owned File, checks deleting before conflict handling, and uses composite-PK PostgreSQL DO NOTHING RETURNING. Folder PUT locks only Project explicitly and reuses unlocked Folder ownership lookup. Both acknowledge actual committed 201/204 outcomes. DELETE locks Project and removes only the exact owner-scoped association without target lookup. Existing session rollback and sanitized operation/connection errors remain.
+- ProjectRoute authenticates once before strict UUID/query validation. Membership routes declare/consume no body; malformed/unsolicited bodies confer no authority. Mutation bodies are empty. FILE_DELETING is 409 with exact message “File is being deleted”. CORS adds only PUT, keeping origins, headers and credentials.
+- Changed production scope: Project pipeline/router/schema modules, File error registration and CORS only. Models, migrations, auth, Drive orchestration, retrieval/generation/SSE, dependencies, environment, Docker/Compose and client application are unchanged. No future Project Ask or UI scaffold.
+- Tests add 19 membership cases and three native-helper guard cases. Existing CORS assertions/helpers now recognize the approved method addition while retaining negative checks using TRACE or unapproved headers. New helper `tests/project_membership_http.py` is import-safe and opt-in: exact disposable DB/loopback/ledger guards, typed concurrent duplicates, independent observed Project/File lock waits and one queued PUT→DELETE ordering. No native probe was executed; mocks/SQLite do not establish PostgreSQL concurrency or constraints.
+
+### Mandatory contract discrepancy — owner decision pending
+
+- The new error registration expands shared ErrorCode, which is referenced by existing DiagnosticError, QdrantHealth and PostgresHealth schemas. All three gain the FILE_DELETING enum value. This conflicts with AM03 R01/R06/A08's exact inherited-schema preservation requirement; the discrepancy is not waived by changing test expectations.
+- An asynchronous owner decision was requested: permit only this additive value in those three health schemas, or preserve their exact schemas by separating their existing error-code type from the expanded application type. **No answer has been received at this checkpoint.** The captured baseline assertion remains failing. No schema exception, alternate error architecture or completed local acceptance is claimed.
+
+### Executed checks, failures and corrections
+
+| Command / evidence                                                                            | Actual outcome                                                                                                                                                                                                                 |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Fake `.env.test` pre-import process setup; HF_HUB_OFFLINE=1 and TRANSFORMERS_OFFLINE=1        | Applied to local test/import processes; no environment file edit or model download                                                                                                                                             |
+| Initial focused loader (membership/API/CRUD/CORS/Folder/File modules), `focused.log`          | 107 tests, 11 failing assertions, exit 1. New tests had fixture/message/injection errors and imported a TestCase class into discovery; an old CORS helper also rejected PUT                                                    |
+| Corrected focused loader plus persistence module, `focused-final.log` / `focused-result.json` | 103 tests, one failure, exit 1: exact inherited-schema comparison exposed shared error-enum expansion                                                                                                                          |
+| First full deterministic loader, `full-first.log` / `full-first-result.json`                  | 415 tests, 26 failures and one error, exit 1. Private runner incorrectly disabled all logging, breaking inherited log assertions; additional inherited CORS expectations rejected PUT. Results retained                        |
+| Corrected full deterministic loader, `full-final.log` / `full-result.json`                    | **415 tests, 414 passing, one failing, zero errors/skips; exit 1.** Sole failure: `test_all_twenty_four_pre_membership_contracts_match_captured_baseline`. All 392 inherited cases and all 22 new membership/helper cases pass |
+| Cached Pyright, all changed Python/test/helper paths, `pyright-final.log`                     | PASS, exit 0, zero errors/warnings. Initial test fixture aliasing produced 76 missing-attribute typing errors; explicit fixture attribute annotations corrected them without suppressions                                      |
+| `git -c core.safecrlf=false diff --check`                                                     | PASS, exit 0 at this checkpoint                                                                                                                                                                                                |
+
+- Full loader is the MANUAL selection: `test_01` and every `test_06` onward, including configuration classes. Tests 02–05 and `tests.run` are NOT RUN. Included inherited extraction fixtures use synthetic Markdown/cached tokenizer/fake embeddings; the inherited loopback disconnect regression uses mocked provider and lifespan off. This is local deterministic regression, not native production startup, datastore, model/provider or deployment acceptance.
+- The local runner initially suppressed too much logging; this was a harness mistake, not an application regression. It now suppresses only routine httpx logs and retains application log assertions. All failed logs remain available; no failed result is rewritten as PASS.
+- Packaged/native PostgreSQL/actual production HTTP/CORS/locking, normal target inspection/backup, deployment/consolidation and preservation Gates 1–3 are **NOT RUN**. No Docker inspection/start/build, live datastore connection, live fixture/migration, provider call or resource deletion occurred.
+
+### A01–A26 checkpoint and PLAN contribution
+
+| Criteria | Local disposition         | Evidence / limit                                                                                                                           |
+| -------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| A01–A07  | PASS at Stage 01 boundary | Entry/source/DTO/coherent-read/eligibility/idempotence/transaction/privacy/CORS tests and compiled PostgreSQL statements; no native claims |
+| A08      | FAIL                      | Source has exact 30 operations and inherited operation documents match, but three inherited health error-code schemas expand               |
+| A09      | BLOCKED                   | Typing and patch checks pass; full suite retains the one required compatibility failure                                                    |
+| A10      | BLOCKED                   | Reviewable implementation/proposal exists; local acceptance awaits required owner contract decision                                        |
+| A11–A24  | NOT RUN                   | Stage 02 not authorized; no runtime acceptance inferred                                                                                    |
+| A25      | BLOCKED                   | Eight-document local audit below; final local/human review and Stage 02 reconciliation outstanding                                         |
+| A26      | NOT RUN                   | Independent Amendment acceptance unavailable; PLAN/PHASE remain BUILDING                                                                   |
+
+- AC-11–18/21–24 have local implementation/test contributions only. AC-19–22's full lifecycle/compensation/concurrency matrix and independent AC-24–26 PLAN closure remain outstanding. Exactly 26 PLAN and 19 PHASE criterion IDs/wording are preserved. Amendment 03, PLAN_02 and PHASE_03 remain **BUILDING**.
+
+### Eight-document reconciliation at compatibility STOP
+
+| Path                                                 | Inspected section / change or justified no-op                                                  | Disposition                                                                                 |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| AGENTS.md                                            | Sections 2/7: local membership BUILDING and source 30 versus last verified deployed 24         | Updated active state only; prior bridge exception preserved                                 |
+| server/AGENTS.md                                     | Sections 1/2/7/11: local membership and CORS maturity; native gates still pending              | Updated active state; no deployed identity/schema claim                                     |
+| client/AGENTS.md                                     | Sections 1/2, route/auth/transport and deferred Project UI boundary                            | NO-OP; byte-identical to entry. No client app change or new frontend acceptance requirement |
+| .agents/skills/rag/SKILL.md                          | Header/contract map, PostgreSQL membership authority, retrieval/provenance/SSE/provider limits | NO-OP; byte-identical to entry. No RAG workflow, scope or provider change                   |
+| prompts/PHASE_03/PHASE_03.md                         | Active local milestone, source/deployed distinction and later PLAN boundaries                  | Added AM03 BUILDING checkpoint; 19 criteria unchanged                                       |
+| prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md         | Decisions, current membership/API maturity, handoff and acceptance                             | Added D-AM03.01–06 and local boundary; 26 criteria unchanged                                |
+| prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_CONTEXT.md | Latest AM02 closure and new chronology                                                         | This appended checkpoint; all entry bytes retained                                          |
+| prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_MANUAL.md  | Sections 3/8/10/11 and new Section 12                                                          | Reproduction and guarded fresh Stage 02 proposal appended; earlier procedures retained      |
+
+- Agent source/evidence audit is recorded; owner code review and compatibility disposition remain pending. No-op documents are inspected, not presumed irrelevant. No status promotion or broader criterion completion is inferred.
+
+### Exact proposed Stage 02 boundary — NOT AUTHORIZED
+
+- Proposed run `113713a5377a4453ad952b1e9ddefd29`: candidate `atlas-server:projects-am03-113713a5377a4453ad952b1e9ddefd29`, temporary rollback tag `atlas-server:am03-rollback-113713a5377a4453ad952b1e9ddefd29`, isolated DB `atlas_projects_verify_113713a5377a4453ad952b1e9ddefd29`, temporary production server `atlas-projects-am03-113713a5377a4453ad952b1e9ddefd29`, loopback `http://127.0.0.1:18003` and private evidence/backup root `server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29`. These are reserved proposal names only; none were created or live-inspected. Prove absence and port availability after separate GO; stop on collision.
+- Base target `atlas-server:latest` and normal container `atlas-server-1` require fresh exact image/container IDs, complete references/config/layers/source hashes and installed schema inspection. Historical prefixes `962f21851046`/`f7212556cac8` are references only. Retained datastore targets are existing `atlas-postgres-1` / `atlas-qdrant-1`, Atlas network and existing volumes; no replacement/pull/download.
+- Before any Docker mutation, capture full Docker inventory/config/states/cache and default bridge ID; start only approved retained stores, then capture complete normal PG schema/rows/roles/privileges/globals/DB inventory and Qdrant configuration/aliases/indexes/payloads/vectors before fixtures. Maintain exclusive IDs/namespaces and ledger absent-before resources, then record created/returned IDs immediately. Normal and isolated fixture ledgers remain distinct.
+- Build only server using a freshly verified compatible current latest base, retained dependency/model layers and ignored retained-layer Dockerfile (`--pull=false --network=none`). Verify immutable app/Alembic/migration inventory/hashes/config parity, no app overlay, packaged deterministic regression and 30-operation contracts before native startup.
+- Apply existing `0003_projects` only to approved isolated DB, verify exact eight-table catalog and production startup/image/actual DB connection. Execute AM03 native six-route/security/DTO/>100/eligibility/live metadata/idempotence/timestamp/CORS matrix and guarded duplicates for both relation types, Project/File wait observations, removal lock and one controlled add/remove ordering. Log controlled SQL setup separately from Drive lifecycle. No Qdrant writes or provider calls.
+- **Gate 1:** exact isolated fixture cleanup/container/DB absence and full normal PG/Qdrant/resource preservation must pass before promotion work. Settle workers/dispose connections before exact cleanup, no FORCE or global prune.
+- **Gate 2:** fresh protected full normal logical dump plus globals, checksum/archive-readability and prior recovery artifact retained; verify normal target already at unchanged `0003_projects`/eight-table catalog and maintenance window. No normal DDL/migration, restore/downgrade or repeated recovery rehearsal is approved by this proposal.
+- Promote accepted candidate to latest, recreate only normal `atlas-server-1`, verify exact accepted image/config/normal connection/native health and 30 operations using ledgered synthetic fixtures. Repeat full applicable normal membership matrix and inherited smoke, then exact cleanup/full normal PG/Qdrant comparison. Retain old image and backup until **Gate 3 PASS**.
+- Only after Gate 3 and exact reference inspection remove specifically approved obsolete server image/tags/container, candidate/rollback references safely; never force/prune or remove datastore/volume/network/cache/unrelated resources. Retain one new latest server image/tag and one replacement normal server container. Restore original service states unless explicitly changed by owner.
+- Capture default-bridge checkpoints before/after approved starts, candidate build/start, promotion/recreation, cleanup and final restoration. Preserve complete resources/data and original cache IDs except exact approved server replacement/removal and additive build records. New mismatch is literal FAIL and blocks dependent work; no inherited waiver or network repair.
+- Scope-specific approval must cover fresh resource identities, datastore starts/stops, isolated creation/migration/HTTP/fixtures/cleanup, server build, backup, maintenance, promotion/recreation and exact obsolete-server deletion. No action is authorized by this proposal.
+
+**STOP — awaiting owner resolution of the inherited-schema conflict. Local acceptance is incomplete. Human code review and separate Stage 02 GO remain mandatory after that resolution.**
+
+### Final local source/document audit at STOP
+
+- Private `audit.py`: PASS, exit 0. Exactly 27 intended changed/new paths, no removed files, all 398 other entry files byte-identical, including client application/instructions, RAG skill, models/migrations/auth/Drive/RAG/build/dependency inputs. Branch/HEAD/empty index preserved. AST syntax passes for all 19 changed/new Python paths; JSON fixtures parse; changed files are UTF-8 without BOM, have final newlines and no trailing whitespace, and the targeted credential-pattern scan passes. `audit.json` retains exact inventory/hashes boundary.
+- Exactly 26 PLAN and 19 PHASE criterion definitions retain original order and wording; prior CONTEXT/MANUAL text is preserved. Client and RAG no-op hashes match entry. `git -c core.safecrlf=false diff --check`: PASS. Cached Pyright over all 19 Python paths: PASS, exit 0, zero errors/warnings.
+- Initial private audit pattern expected bullet-prefixed PHASE criteria, whereas PHASE criteria are numbered; it failed on the audit itself. The corrected pattern checks both actual document forms and passes; no criterion content was changed to satisfy it.
+- These static/preservation checks do not resolve the one failing OpenAPI contract test. A08/A09/A10 remain incomplete pending owner decision. No Stage 02 operation or additional authority is inferred.
+
+## Amendment 03 — 2026-12-08 — D-AM03.07 approved; Stage 01 human-review STOP
+
+### Owner decision and exact compatibility boundary
+
+- The owner explicitly selected **Option 1** and approved **D-AM03.07 — Shared ErrorCode Additive Compatibility**, then instructed **“Continue with Stage 01”**. Preserve shared ErrorCode and allow exactly one additive FILE_DELETING enum value in each of DiagnosticError, QdrantHealth and PostgresHealth. All other schema definitions, enum values/order, operation contracts, response structures and runtime behavior remain exact. No separate health error-code type and no broader regression waiver are authorized. **Stage 02 remains unauthorized.**
+- This decision resolves the earlier pending compatibility disposition. The earlier 415-test run still has its literal one failure; its logs, snapshot and audit are retained unchanged. This appended checkpoint supersedes its current A08/A09/A10 disposition without rewriting that history.
+- Fresh evidence lives under `server/.venv/am03-stage01-c39205cac29e42059f7a34811787f1b1/d-am03-07/`. Copies/hashes protect the pre-decision CONTEXT/MANUAL/Amendment and original API fixture. Branch remains `phase-03/plan-02`, HEAD `8e9c77c89dd13a915c66f386457fb55b44c9fd03`, index empty; no Git mutation.
+
+### Changes and health execution evidence
+
+- `test_26_api.py` compares every one of the 24 captured inherited operation documents exactly and all 27 captured component schemas completely. It deep-copies only the three approved expected schemas, identifies exactly one original File error enum branch, asserts FILE_DELETING absent in the captured schema and present exactly once in the current schema, then prepends that value in the expected branch. Full-schema equality preserves all other branches/fields/attributes/values/order. The exact set of changed inherited schemas must equal the three approved names; all other schemas remain exact. The original fixture is byte-identical, never regenerated from changed source. The existing independent inherited-contract and inventory assertions remain in place.
+- `test_06_system.py` retains existing exact health response/code assertions and explicitly excludes FILE_DELETING from serialized responses across healthy, missing collection, transport/connection failures, unavailable runtime, supplementary telemetry failures and malformed/missing telemetry metadata. Two new tests cover liveness and actual runtime-unavailable guards plus the existing Database.check connection-exception translation through a mocked engine. PostgreSQL retains POSTGRES_CONNECTION_FAILED; Qdrant retains QDRANT_COLLECTION_ERROR/QDRANT_CONNECTION_FAILED, with INTERNAL_SERVER_ERROR for unavailable storage. No file admission error is injected into health.
+- Source inspection confirms health depends on prepared runtime resources, Qdrant check/details and PostgreSQL check, whose existing error paths produce their established codes. Liveness has no error-code field. Production health router/schemas, runtime and both datastore modules are byte-identical to entry; no health execution, response, error architecture or dependency changed.
+- Membership implementation remains the six previously recorded routes: coherent owner-scoped canonical reads, Project→File mutation locks, native composite-key conflict handling with committed empty 201/204 outcomes, exact association removal and eligibility before duplicate handling. PUT is the sole CORS method addition. Models/migrations/auth/Drive/RAG/client/build/dependency/environment inputs remain unchanged; source inventory is 30 and last verified deployment remains 24.
+
+### Executed local checks
+
+| Check / command                                                                                                           | Actual result                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| From `server/`: `.venv/Scripts/python.exe .venv/am03-stage01-c39205cac29e42059f7a34811787f1b1/d-am03-07/check.py focused` | **PASS**, exit 0: 118 tests, zero failures/errors/skips; `focused-final.log`, `focused-result.json`                                                                                                                    |
+| Same runner with `full`                                                                                                   | **PASS**, exit 0: 417 tests, zero failures/errors/skips; unittest execution 67.609 seconds; `full-final.log`, `full-result.json`, `full-process.log`                                                                   |
+| Cached Pyright with existing interpreter/typeshed over all 20 changed/new Python paths                                    | **PASS**, exit 0: zero errors/warnings; `pyright.log`                                                                                                                                                                  |
+| From root: `server/.venv/Scripts/python.exe server/.venv/am03-stage01-c39205cac29e42059f7a34811787f1b1/audit-d07.py`      | **PASS**, exit 0: syntax for all 20 Python paths, JSON/encoding/whitespace/credential-pattern checks, exact change/preservation inventory, criteria/history/fixture/health-source checks; fresh `d-am03-07/audit.json` |
+| `git -c core.safecrlf=false diff --check`                                                                                 | **PASS**, exit 0; also executed inside the fresh audit                                                                                                                                                                 |
+
+- Complete deterministic selection remains test_01 and every test_06 onward, including configuration classes. Fake `.env.test` is loaded before imports with process-only HF_HUB_OFFLINE=1 and TRANSFORMERS_OFFLINE=1. Tests 02–05 and `tests.run` are NOT RUN. Inherited synthetic Markdown/cached tokenizer/fake embedding and mocked-provider loopback-disconnect fixtures are local deterministic evidence, not native store/model/provider acceptance. No dependency installation or environment-file edit.
+- The fresh audit finds exactly 28 intended changed/new paths, zero removed files and 397 other entry files byte-identical. All 26 ordered PLAN criteria, 19 PHASE criteria and 26 Amendment criterion definitions retain their wording. Prior CONTEXT/MANUAL bytes and original captured fixture remain intact. Client instructions/application and RAG skill remain unchanged. No fresh Bun/browser check is required for this server-only source scope.
+- Packaged acceptance, native PostgreSQL constraints/locks, production HTTP/CORS/startup, live stores/providers, backup, deployment/consolidation and preservation Gates 1–3 are **NOT RUN**. No Docker action, live datastore connection, resource creation/deletion or normal DDL occurred. SQLite/mocks and compiled SQL do not establish native concurrency.
+
+### Superseding Stage 01 acceptance ledger
+
+| Criteria | Current disposition                                  | Evidence / remaining boundary                                                                                                       |
+| -------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| A01–A07  | PASS at Stage 01 boundary                            | Previously recorded implementation and local cases, rerun in the passing full selection                                             |
+| A08      | PASS at Stage 01 boundary under D-AM03.07            | Exact 30-operation inventory, all 24 inherited operation documents and complete schemas with only the approved three enum additions |
+| A09      | PASS at Stage 01 boundary                            | Focused/full deterministic regression, typing, syntax and scoped patch/preservation checks pass                                     |
+| A10      | PASS as the required review STOP                     | Reviewable code, exact Stage 02 proposal, actual results and eight-document checkpoint recorded; human review has not been granted  |
+| A11–A24  | NOT RUN                                              | Stage 02 remains unauthorized                                                                                                       |
+| A25      | Stage 01 document audit PASS; full criterion pending | Stage 02 reconciliation and final acceptance remain outstanding                                                                     |
+| A26      | NOT RUN                                              | Independent Amendment acceptance remains outstanding                                                                                |
+
+Amendment 03, PLAN_02 and PHASE_03 remain **BUILDING** at this local checkpoint. No PLAN acceptance or maturity automatically rolls up. Full lifecycle/compensation/race coverage and later Project RAG/UI remain outside this implementation.
+
+### Eight-document reconciliation and next boundary
+
+| Governing document | Current disposition                                                                                                                          |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Root AGENTS        | Active source/deployed maturity and narrow owner-approved D-AM03.07 recorded; mandatory review and unauthorized Stage 02 retained            |
+| Server AGENTS      | Shared ErrorCode/schema-only compatibility boundary and unchanged health execution recorded; no native/deployment claim                      |
+| Client AGENTS      | **NO-OP**, reviewed API consumption/current state/Project UI boundary; exact entry bytes retained, no client contract changes required       |
+| RAG SKILL          | **NO-OP**, reviewed canonical membership and retrieval/provenance/SSE/provider boundary; exact entry bytes retained, no RAG workflow invoked |
+| PHASE_03           | Active local checkpoint reconciled with D-AM03.07 and source 30/deployed 24; 19 criteria unchanged                                           |
+| PLAN_02            | D-AM03.07 LOCKED decision and sole schema-preservation qualification recorded; 26 criteria unchanged                                         |
+| PLAN_02 CONTEXT    | This superseding approval/results/ledger appended; prior failures/history retained                                                           |
+| PLAN_02 MANUAL     | Section 13 records current safe reproduction and narrowly permitted delta; historical Section 12 retained                                    |
+
+The Amendment ledger now includes D-AM03.07 and checks only A01–A10. A11–A26 remain unchecked. The exact proposed candidate/rollback image, isolated DB/server/port, fixtures, native probes, protected backup, normal replacement/consolidation and Gates 1–3 remain as recorded above and in MANUAL Section 12; none are created or authorized. The prior Amendment 02 bridge exception does not transfer.
+
+Final source recheck: three redundant FILE_DELETING exclusion assertions were removed, retaining one per response. The health-only runner `.venv/Scripts/python.exe .venv/am03-stage01-c39205cac29e42059f7a34811787f1b1/d-am03-07/health.py` from `server/` then passed **12 tests**, zero failures/errors/skips, exit 0 (`health-final.log`, `health-result.json`). Production source is unchanged since the passing 417-test run. Repeated complete 20-path Pyright passed, zero errors/warnings, exit 0 (`pyright-final.log`). MANUAL Section 13 includes the exact invocation. The final scoped audit requires these results and exactly A01–A10 checked, preserving every criterion definition and earlier evidence.
+
+**STOP — awaiting human code review and separate Stage 02 GO.**
+
+## Amendment 03 — 2026-12-09 — Stage 02 approved; fresh baseline preservation FAIL
+
+### Authority, attempted execution and mandatory STOP
+
+The owner released the Stage 01 checkpoint with “Stage 02 is approved, plan”, then approved the exact proposed resources/gates with “Yes implement Stage 02”. This authorizes the previously recorded isolated database, retained-store starts/stops, source-matched candidate, native fixtures/probes, protected normal backup, server-only promotion/recreation and exact obsolete-server consolidation, subject to Gates 1–3 and S02-P7 preservation. No normal DDL, restore, provider spend, downloads, topology repair or Git mutation is authorized.
+
+Fresh private evidence directory: `server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/`. A new guarded `execute.py` reuses only inspected read-only inventory/snapshot helpers through AST-selected imports/functions; no predecessor dispatcher is executed. Exact resource names remain those in MANUAL Section 12. No candidate tag/image, rollback tag, temporary server or disposable database was created.
+
+Executed from root: `server/.venv/Scripts/python.exe server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/execute.py baseline`. **FAIL, exit 1**, at `network_checkpoint('baseline')`. The baseline/source/image/approval files were captured before the checkpoint failed; logs/events and the literal failed report are retained. The baseline performs read-only Docker/Git queries, socket availability probing and private evidence writes. It does not start services, build/tag/remove images, connect to stores, create fixtures or deploy.
+
+| Default Docker bridge field | Initial full resource inventory                                    | Subsequent baseline checkpoint                                     |
+| --------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| ID                          | `df9c9099c424e57fdc7d46b8e4007a9c3fc16ecba16eb819b2d78e6a89f83e6c` | `dbc69b19fd89acc09cfb015c499d16caa17ecc2cfc92d6e704226cb226c625ae` |
+| Created (UTC)               | `2026-12-09T12:11:04.096998781Z`                                   | `2026-12-09T12:30:17.96044917Z`                                    |
+
+Only ID and creation time differ in the captured network comparison; all other compared bridge configuration and all other network identities/configuration match. Atlas network remains `ccb55c0061005cc3d98117514acd0fea679533d28c455515014bfe458a989217`. **Cause unestablished.** Observation during read-only inspection establishes timing, not cause. No bridge repair/recreation or preservation waiver was attempted. Earlier exceptions do not transfer. S02-P7 and Section 11 require dependent mutations to STOP pending fresh owner disposition.
+
+### Read-only post-failure verification and evidence limits
+
+A separate read-only inventory/comparison executed successfully, exit 0; `resources-stopped-after-baseline-failure.json` and `baseline-failure-resource-comparison.json` retain the full private evidence. All four container IDs/images/stopped states/mounts, image/tag inventory, volume inventory and original cache IDs match the first baseline. Cache records remain **95 → 95**. Atlas/host/lightning/none networks match; the default bridge retains the new ID/creation time above. PostgreSQL and Qdrant were never started, and unrelated MongoDB remains stopped. No state restoration or fixture cleanup is needed because no such mutation occurred.
+
+Normal server remains container `f7212556cac818cabb1c2c3a7364434ea73e74d7f0875aa0ae52637cea4546bb`, referencing `atlas-server:latest` image `962f21851046ec42d887cb955b0414fa750680bad6c38bcbe088d67f33b2322c`. PostgreSQL container remains `13d42b7c02d111fb9983c8a20cc181f631eda26b797eb7a36870105eb6383e5d`; Qdrant remains `4c32dc05e90db456310df87e995385b947fefbcf336510bdb2e7e24491d11720`. All are stopped. Branch/HEAD/index remain the reviewed values, with the same 28 changed/new task paths and no staged changes.
+
+No live PG/Qdrant snapshot, isolated migration/catalog/startup, package/regression run, native HTTP/CORS/concurrency probe, fresh backup, normal promotion, server consolidation or full final datastore comparison was run. Existing normal `0003_projects`/eight-table and deployed 24-operation acceptance remains historical; Docker inspection confirms the retained prior image/container identity, not fresh endpoint/schema execution. Stage 01's 417-test/12-health-test/20-path typing results remain historical and unchanged. A fresh document/source/syntax/diff audit is recorded below; it does not establish Stage 02 runtime acceptance.
+
+### Current acceptance disposition
+
+| Criterion | Actual current disposition                                                                                                                       |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A01–A10   | Prior Stage 01 PASS retained; owner subsequently supplied Stage 02 GO                                                                            |
+| A11       | **FAIL**: fresh approval/source/Docker inventory captured, but new bridge checkpoint fails; live datastore baselines and fixture ledgers NOT RUN |
+| A12–A24   | **NOT RUN**: dependent work stopped under S02-P7; no package/native/backup/deployment/cleanup acceptance inferred                                |
+| A25       | Stage 02 failure/approval/document reconciliation recorded; full criterion incomplete pending execution/closure                                  |
+| A26       | **BLOCKED** by unresolved A11 preservation FAIL; no independent verification claim                                                               |
+
+Amendment 03 is **IMPLEMENTED**: required source exists, complete acceptance remains incomplete. PLAN_02 and PHASE_03 remain **BUILDING**. Only A01–A10 remain checked; every criterion definition and all 26 PLAN/19 PHASE criteria are preserved. Lifecycle/compensation/full competing-operation acceptance, independent PLAN closure and PLAN_03/04 remain pending.
+
+### Eight-document reconciliation
+
+| Document / inspected boundary                                       | Disposition and evidence                                                                                                               |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Root AGENTS — current milestone/API inventory                       | Updated approval, IMPLEMENTED membership, source 30/deployed 24 and literal baseline FAIL/STOP; no runtime promotion                   |
+| Server AGENTS — current membership/API/health                       | Same active approval/failure boundary; D-AM03.07 and existing health behavior retained                                                 |
+| Client AGENTS — current state, API consumption, Project UI          | Reviewed **NO-OP**: no client/API consumption change; bytes equal entry; Project UI remains deferred                                   |
+| RAG SKILL — canonical membership, retrieval/provenance/SSE/provider | Reviewed **NO-OP**: no pipeline change or RAG workflow invoked; bytes equal entry; no Project Ask contract                             |
+| PHASE_03 — active Project milestone                                 | Updated approved runtime attempt and baseline STOP; PHASE BUILDING, 19 criterion definitions unchanged                                 |
+| PLAN_02 — active Amendment checkpoint                               | Updated membership IMPLEMENTED and approved Stage 02 failure; PLAN BUILDING, 26 criterion definitions unchanged                        |
+| CONTEXT                                                             | This chronological entry preserves prior records and the new literal failure; private evidence unchanged                               |
+| MANUAL                                                              | Appended Section 14 records actual commands, failure, guarded continuation and unrun operations; historical proposals/results retained |
+
+The Amendment control table/scope now records the approval and STOP. These documentation updates report evidence; they do not dispose of the failure. **STOP — owner disposition required for this new baseline mismatch before dependent Stage 02 work.**
+
+### Post-STOP document/source verification
+
+Executed from root: `server/.venv/Scripts/python.exe server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/document_audit.py`, then the same command with `--record`: **PASS**, exit 0. Seven current documents changed since Stage 02 entry; all **420 other entry files** (including app/tests/models/migrations/dependencies/deployment/private env inputs and client/RAG no-ops) are byte-identical. Syntax parsing passed for all **20 task Python paths** and both new private helpers; JSON/UTF-8/whitespace/targeted credential-pattern checks passed. All 26 PLAN, 19 PHASE and 26 Amendment criterion definitions are exact, with only A01-A10 checked; branch/HEAD/index and the 28-path task inventory are unchanged. Prior CONTEXT/MANUAL bytes are exact prefixes. `git -c core.safecrlf=false diff --check` passed. Fresh report: `documentation-audit.json`. No source/test changes occurred, so prior typing/deterministic results were retained without claiming a fresh rerun.
+
+The initial document audit failed because a repeated STOP marker placed the new section before later history. The exact protected prefixes were restored and the entries appended at the end. Intermediate diagnostics also failed on a rejected prefix assumption, Windows default encoding and trailing blank lines; a slow text comparison was interrupted. These tooling failures/corrections remain recorded in `audit-correction-ledger.json`; they do not alter the literal Docker network FAIL or any production behavior. Final exact-prefix/syntax/diff checks pass.
+
+## Amendment 03 - 2026-12-09 - narrow first bridge exception approved; subsequent baseline FAIL
+
+The owner explicitly accepted a preservation exception exclusively for the already observed default Docker bridge ID/creation-time delta (`df9c9099...` to `dbc69b19...`), required every other original resource field to remain exact, and authorized continuation from a fresh authoritative baseline. The original literal FAIL, its full before/after snapshots and unestablished cause remain unchanged. The exception grants no future waiver and no network repair authority.
+
+Executed from root: `server/.venv/Scripts/python.exe server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/execute.py resume_baseline`. **FAIL, exit 1**, at the subsequent `network_checkpoint('authoritative-baseline')`. The first complete resumed inventory (`resources-resume-inspected.json`, also retained as `resources-authoritative.json`) exactly matched every original container object, image/tag inventory, volume object and all 95 builder-cache records, and every network field other than the two specifically excepted original bridge fields. It also exactly matched all network fields in the prior post-failure inventory, including the then-observed bridge ID/creation time. Atlas network identity was exact. Reviewed application source, expected branch/HEAD/empty index, old latest image identity and free loopback port were confirmed. `resume-authority.json` records that successful initial eligibility comparison only; it is not an overall passing baseline/gate. The following checkpoint failed before any mutation.
+
+| Subsequent default bridge field | Resumed full inventory                                             | Following fresh-baseline checkpoint                                |
+| ------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| ID                              | `dbc69b19fd89acc09cfb015c499d16caa17ecc2cfc92d6e704226cb226c625ae` | `f70284fac4f22fb6eb081e67e0dba04d7fc3163967fca9706a328c58d5355149` |
+| Created (UTC)                   | `2026-12-09T12:30:17.96044917Z`                                    | `2026-12-09T12:43:42.620277864Z`                                   |
+
+`networks-authoritative-baseline.json` retains the new literal **FAIL** and full observed network objects. Only bridge ID/creation time differ in this checkpoint; all other network configuration fields and Atlas/host/lightning/none identities/configuration match. Cause remains **unestablished**. Read-only timing is not causal proof. `resume-attempt-result.json` explicitly records the overall failed attempt and that the first exception does not cover this new change. No baseline failure file was overwritten or relabeled, no bridge repair was attempted, and no subsequent discrepancy was waived.
+
+Per the owner's explicit conditions and S02-P7, dependent Stage 02 work stopped again for separate disposition. No service start/stop, build/tag/image removal, datastore connection/write, fixture/migration, backup, HTTP/native probe, promotion or consolidation occurred. All four containers were observed stopped in the resumed full inventory, with exact original image/config/mount/resource objects. No restoration/fixture cleanup was needed because no such mutation occurred. The `start` action now additionally requires the fresh baseline checkpoint itself to PASS, preventing use of the initial eligibility report as a bypass. No new Docker mutation command was executed.
+
+Current disposition: A11 **FAIL** on the subsequent unexcepted mismatch; A12-A24 **NOT RUN**; A25 reconciliation partial; A26 blocked pending acceptance/disposition. The first baseline FAIL is accepted only by the owner's narrowly recorded exception, not converted to PASS. A01-A10 remain checked. Amendment 03 stays **IMPLEMENTED**; PLAN_02 and PHASE_03 stay **BUILDING**. No new deterministic/typing/runtime pass is claimed. Full native/package/deployment/consolidation/cleanup requirements and every intermediate bridge checkpoint remain mandatory on continuation.
+
+Eight-document review: root/server AGENTS, PHASE_03, PLAN_02 and Amendment active checkpoints now distinguish the accepted first delta from the subsequent unexcepted FAIL; this CONTEXT and MANUAL append the actual attempt/limits. Client AGENTS and RAG SKILL remain reviewed byte-identical no-ops with unchanged frontend/retrieval/provenance/SSE/provider boundaries. Prior CONTEXT/MANUAL bytes remain exact prefixes; no criterion wording or historical result is rewritten. The previous explicit Stage 02 approval remains valid within its gates; separate disposition is required only for this new preservation failure.
+
+**STOP - subsequent bridge identity/creation-time discrepancy is outside the accepted exception.**
+
+Resumed scoped audit executed from root: `server/.venv/Scripts/python.exe server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/document_audit.py --resume-record`: **PASS**, exit 0 (`documentation-audit-resume.json`). All 420 non-document entry files are byte-identical; syntax for 20 task Python paths and two private helpers, exact original and pre-resume CONTEXT/MANUAL prefixes, unchanged 26 PLAN/19 PHASE/26 Amendment definitions, only A01-A10 checked, branch/HEAD/index, JSON/encoding/whitespace/credential-pattern checks and `git diff --check` pass. The report explicitly distinguishes the initial full resource comparison PASS from the following unexcepted network checkpoint FAIL. Prior original and post-STOP audits are retained. No subsequent preservation failure is accepted and no runtime criterion is promoted.
+
+## Amendment 03 - 2026-12-09 - conditional bridge exception; Stage 02 isolated concurrency STOP
+
+### Owner authority and governing exception
+
+The owner superseded the two occurrence-limited dispositions with a conditional preservation exception throughout **Amendment 03 Stage 02 only**. Only default Docker `bridge` ID and creation timestamp may change, with every other protected network configuration field exact. Preserve Atlas network identity/configuration, canonical data, datastore resources/volumes, original builder-cache records and unrelated resources; retain every intermediate checkpoint, each literal FAILED comparison and cause **unestablished**. No bridge repair/modification/recreation, automatic carry-forward to another Amendment or waiver of connectivity/application acceptance is authorized. Repeated approval is unnecessary only inside these exact conditions. Outside discrepancies, unreliable preservation evidence or failed acceptance require STOP. All package/native/deployment/consolidation/cleanup/documentation requirements remain binding.
+
+Fresh continuation evidence: `server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/continued/`; guarded private `../continue.py` uses new non-overwriting output names. Prior failure reports, partial inventories, exception decisions and original source/history bytes are retained. The exact candidate/DB/server/loopback names remain the approved Section 12 targets.
+
+### Fresh baseline, bridge occurrences and checker correction
+
+`continue.py baseline`: **PASS protected configuration/resource comparison**, exit 0. Every original container object, image/tag inventory, volume object and all 95 original cache records were exact; all protected network configuration and Atlas identity exact. The fresh baseline was captured before mutation, followed by a separate network checkpoint. One additional observed bridge ID/creation-time change occurred; its identity comparison remains **FAILED**, now reconciled under the conditional exception. No cause is asserted.
+
+| Observed occurrence                    | Before ID / Created (UTC)                                                                             | After ID / Created (UTC)                                                                              | Literal comparison / disposition                                                                                     |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Initial baseline (earlier entry)       | `df9c9099c424e57fdc7d46b8e4007a9c3fc16ecba16eb819b2d78e6a89f83e6c` / `2026-12-09T12:11:04.096998781Z` | `dbc69b19fd89acc09cfb015c499d16caa17ecc2cfc92d6e704226cb226c625ae` / `2026-12-09T12:30:17.96044917Z`  | **FAILED**; original report unchanged; occurrence-limited disposition superseded by AM03-only conditional exception  |
+| First resumed baseline (earlier entry) | `dbc69b19fd89acc09cfb015c499d16caa17ecc2cfc92d6e704226cb226c625ae` / `2026-12-09T12:30:17.96044917Z`  | `f70284fac4f22fb6eb081e67e0dba04d7fc3163967fca9706a328c58d5355149` / `2026-12-09T12:43:42.620277864Z` | **FAILED**; original report unchanged; reconciled under current conditional exception                                |
+| Fresh continuation baseline            | `f70284fac4f22fb6eb081e67e0dba04d7fc3163967fca9706a328c58d5355149` / `2026-12-09T12:43:42.620277864Z` | `fd833c6afd57ead0244f8b984cb84abcf9dae656cfa1c88ebca95222a660d86c` / `2026-12-09T12:53:16.577653618Z` | **FAILED** in `continued/networks-fresh-baseline.json`; protected configuration exact, conditional exception applies |
+
+These are observed occurrences, not a claim about unseen transitions. Atlas network remains `ccb55c0061005cc3d98117514acd0fea679533d28c455515014bfe458a989217`. The continuation full-inventory, corrected store-start, candidate-build, isolated-start, failed-run isolated-cleanup and service-restoration checkpoints showed no further bridge ID/creation-time delta. Full objects and exact before/after pairs remain in the network observations/checkpoint files and command events. No required checkpoint was silently removed; normal-recreation/obsolete-image-removal checkpoints are NOT RUN because those actions were blocked.
+
+The first `continue.py start` attempt started only retained PostgreSQL/Qdrant, both healthy, then exited 1 because an overbroad checker treated Docker `Status.IPAM` runtime address-use counters as immutable network configuration. Read-only evidence proved the exact authorized two-endpoint delta: Atlas IPsInUse **3 -> 5**, DynamicIPsAvailable **65533 -> 65531**; configuration and identity exact. The corrected checker retains all configuration comparisons, explicitly validates counter changes against the exact observed authorized endpoints and permits no unrelated telemetry drift. `startup-checker-attempt.json` and full network observations retain the original harness failure; this is not a new configuration waiver. Corrected startup/full logical baseline completed, exit 0. Restoration reverses the endpoint/counter delta and passed the same invariant.
+
+### Package and native execution results
+
+| Action (from root using existing venv)           | Actual result / evidence                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `continue.py baseline`                           | Protected original resources/configuration exact; fresh authoritative baseline, conditional bridge identity FAILED retained                                                                                                                                                                                                                                                                                                                              |
+| Corrected retained-store start and full baseline | Actual configured normal DB, installed `0003_projects`, eight app tables plus Alembic table, no other normal client connections; complete normal schema/rows/ownership/privileges/globals/database inventory and Qdrant collections/config/indexes/aliases/payloads/vectors captured; one existing compatible 1024-dimensional cosine collection, zero points                                                                                            |
+| `continue.py build` (corrected preflight)        | PASS, exit 0: image `sha256:ef57d1b4c7558c304ef0d42bb6633d7234f600335b3c3179221e06c66572c78b`, tag `atlas-server:projects-am03-113713a5377a4453ad952b1e9ddefd29`; base `962f21851046...` retained; all 27 base layers are exact prefix of 31 candidate layers; complete packaged Python/Alembic/requirements inventory hashes and production configuration match reviewed source; no app overlay, dependency/model download or Dockerfile/Compose change |
+| `continue.py regression`                         | **417 packaged tests PASS**, 15.072 seconds unittest execution, zero failures/errors/skips, exit 0; full approved test_01/test_06-onward selection including config classes, fake settings, offline flags, network none; exact 30 operations, inherited 24 contract/schema regression with only D-AM03.07; `packaged-regressions.log/json`                                                                                                               |
+| `continue.py isolated_prepare`                   | PASS, exit 0: approved DB absent-before, exclusive ledger, only existing `alembic upgrade 0003_projects` applied there; exact native eight-table catalog/constraints/indexes parity; immutable production entrypoint/lifespan temporary server on `127.0.0.1:18003`, actual image/no mounts verified                                                                                                                                                     |
+| `continue.py health isolated`                    | PASS, exit 0: actual HTTP PostgreSQL/Qdrant healthy, no FILE_DELETING health response; actual container SQL connection targets exact isolated DB                                                                                                                                                                                                                                                                                                         |
+| `continue.py matrix isolated`                    | **FAIL**, exit 1: required sixth concurrency probe did not observe the queued DELETE lock wait before its bounded deadline; 143 actual HTTP response log entries retained; no passing aggregate assertion/result report is generated                                                                                                                                                                                                                     |
+| `continue.py abort_cleanup`                      | PASS, exit 0: bounded workers settled, exact fixture rows equal entry, temporary server stopped/removed, owned DB dropped without FORCE after zero-connection check, independent absence proof, complete normal PG/globals/inventory/Qdrant equality, protected Docker comparison, original stopped states restored; `abort-result.json`                                                                                                                 |
+
+Initial build preflight exited 1 before building because the probe assumed a safetensors filename and byte equality of an old whole temporary constants snapshot. Read-only inspection found cached `pytorch_model.bin`, existing Docling assets and unrelated older config classes in that temporary file. Corrected compatibility requires exact current runtime constants, exact AST of cached/current EmbeddingConstants, existing weight files and retained build input hashes; all passed. The failed preflight and correction remain in `build-preflight-attempt.json`, `cached-assets-inspection.json` and `cached-assets-compatibility.json`. No incompatibility was hidden by a download or production change.
+
+### Native matrix boundary and required failed probe
+
+Executed checks before the STOP covered all six routes' auth-before-malformed-path/query/body for missing/invalid/expired/signed-missing-user/unverified-user credentials, sanitized authorized 422s, Project-first foreign/missing equivalence, target privacy and absent/foreign removal 204s with full negative-row preservation. Actual processing/ready root/nested admissions returned empty 201/204; deleting new/duplicate 409s, exact nested canonical DTO/timestamps, complete 103-file and 103-folder direct lists, no virtual root/descendant expansion, independent shared/overlapping references, removal/re-add timestamps, actual file/folder metadata PATCH visibility, committed status transitions and controlled SQL canonical-deletion cascades passed. SQL fixture setup/bulk associations/status changes/canonical deletes are explicitly not Drive ingestion/deletion/compensation execution. Actual allowed/disallowed-origin PUT preflight, exact method/header/credential policy and actual authenticated/unauthenticated PUT passed.
+
+Five targeted native probes completed: duplicate File and Folder PUT each one 201/one 204 with one committed row/original duplicate timestamp; observed Project-locked File PUT and Folder DELETE; observed File-row-locked File PUT. Independent blockers, `pg_stat_activity`/`pg_blocking_pids`, controlled release and committed results were recorded. The sixth ordered Folder PUT/DELETE probe acquired its independent Project blocker and observed PUT waiting on it, but `waiting(observer, pid, futures[1], {first['pid']})` did **not** observe the required DELETE wait within ten seconds. It raised `AssertionError: Required native lock wait was not observed`. Finally released the blocker and settled both workers; response logs subsequently show empty 201/204. Those responses do not establish the required ordering observation, so **A17 remains FAIL**. No unobserved wait, timeout or inferred lock chain is relabeled a pass. The cause of the missing observation has not been established; no production defect or harmless harness explanation is asserted without further evidence.
+
+The matrix STOP occurred before its final Project DELETE/last-link/inherited native auth/Drive/Ask smoke section. Those later checks, especially exact native File/Folder fallback/citations/done, remain NOT RUN for this fresh Stage 02 run, despite packaged regression coverage and historical acceptance. No Gemini call or Qdrant write occurred. Actual observed HTTP response counts: **143** total: 200=17, 201=33, 204=25, 400=2, 401=31, 404=18, 409=3, 422=14. This is request/response logging, not 143 passing assertions. No aggregate successful native assertion count is claimed.
+
+### Safe failure cleanup, preservation and retained state
+
+The native matrix finally block proved all canonical rows exactly equal its entry snapshot; workers/sessions were settled/disposed. The authorized abort action then stopped/removed only run-owned temporary server, checked no remaining isolated DB sessions, dropped only `atlas_projects_verify_113713a5377a4453ad952b1e9ddefd29` without force and independently proved absence. Full normal logical schema/rows/ownership/privileges/globals/database inventory and complete Qdrant state equal the fresh pre-fixture baseline. Resource/config/volume/unrelated-container checks passed before and after restoring retained PG/Qdrant to stopped. All original 95 cache IDs/content identity fields remain; seven additive build records give **95 -> 102**. Cache use-age/usage telemetry changes from the authorized build are not record deletion or content changes.
+
+All four original containers remain, stopped, with original identities: normal server `f7212556cac818cabb1c2c3a7364434ea73e74d7f0875aa0ae52637cea4546bb`, PostgreSQL `13d42b7c02d111fb9983c8a20cc181f631eda26b797eb7a36870105eb6383e5d`, Qdrant `4c32dc05e90db456310df87e995385b947fefbcf336510bdb2e7e24491d11720`, unrelated MongoDB `39d9c19e6434d198aeafad3bcce1934cb262c0caa34cf6fa3d5ac3c5d30827fd`. Datastore/unrelated images/volumes and Atlas/other protected network configuration are exact. Normal server image/tag remains `atlas-server:latest` / `962f21851046ec42d887cb955b0414fa750680bad6c38bcbe088d67f33b2322c`; current deployment has not been replaced or freshly endpoint-tested. The new candidate image/tag remains retained for review; five total images now exist. No rollback tag was created, no obsolete image removed, no normal DDL/restore/provider call/download/Git mutation occurred.
+
+Gate 1 did not pass because A17 and remaining inherited safety checks are incomplete. Fresh backup/Gate 2, normal promotion/normal matrix/Gate 3, obsolete-image consolidation and their dependent checkpoints are **NOT RUN**. Prior backup/recovery artifacts remain protected; no fresh backup/restore-testing claim. Safe abort cleanup/preservation/restoration is not a substitute for successful gates or the required final normal-deployment sequence.
+
+### Criterion and document disposition
+
+| Criteria | Current evidence-backed disposition                                                                                                       |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| A01-A10  | Prior Stage 01 acceptance retained; full packaged selection freshly passes                                                                |
+| A11      | PASS protected full baselines/authority under explicit conditional bridge exception; identity comparisons remain FAILED and reconciled    |
+| A12-A14  | PASS immutable package/full regressions, isolated native target/catalog/startup/health, direct reads/eligibility/DTO/complete collections |
+| A15      | Partial native idempotence/reference evidence; final last-link/Project preservation section NOT RUN, unchecked                            |
+| A16      | PASS native all-six security/body authority/negative rows and actual PUT CORS                                                             |
+| A17      | **FAIL** ordered PUT/DELETE required wait not observed; five other probes passed; unchecked                                               |
+| A18      | Partial controlled cascades and cleanup/preservation; final inherited smoke and Gate 1 incomplete, unchecked                              |
+| A19-A23  | NOT RUN; dependent normal backup/promotion/acceptance/consolidation blocked                                                               |
+| A24      | Safe abort cleanup/full normal preservation/restoration passed; full post-normal final sequence remains incomplete, unchecked             |
+| A25      | Current eight-document failure/exception reconciliation and scoped audit; full closure criterion remains unchecked                        |
+| A26      | Blocked by A17 and remaining mandatory acceptance; unchecked                                                                              |
+
+Only A01-A14 and A16 are checked. Amendment 03 remains **IMPLEMENTED**; PLAN_02 and PHASE_03 remain **BUILDING**. Source 30/deployed 24 remains qualified; no verified rollout or PLAN acceptance is inferred.
+
+Eight-document ledger: root/server AGENTS now record packaged/partial native maturity, conditional AM03-only bridge exception and native-probe STOP; PHASE_03/PLAN_02 active checkpoints reflect the same limits and preserve all 19/26 criterion definitions; CONTEXT appends this chronological record and MANUAL adds actual guarded reproduction/failure cleanup; client AGENTS and RAG SKILL are reviewed byte-identical no-ops (no client/Project Ask/retrieval/provenance/SSE/provider/limit contract changed). The Amendment control/scope and criterion checkboxes follow actual evidence. Prior history, failed reports and user edits are retained. Further native acceptance requires investigation/review of the failed ordered-wait probe; no retry or assertion bypass was performed after the STOP.
+
+**STOP - required native ordered PUT/DELETE lock-observation acceptance failed. Normal promotion and obsolete-image removal remain blocked.**
+
+### Final failed-checkpoint review
+
+Fresh cached Pyright over all **20 task Python/test/helper paths** passed, exit 0, **zero errors/warnings/informations** (`continued/pyright-final.log`), using the exact existing interpreter/typeshed command in MANUAL Section 13. No dependencies were installed. All app/test/config files are unchanged from Stage 02 entry. A final read-only offline immutable-artifact review verified **106 complete packaged files**, including the non-Python Alembic `script.py.mako` template, with exact reviewed source hashes (`complete-package-parity.json`). This did not resume application acceptance. The following resource/network checkpoint confirmed all original stopped containers/protected resources and original cache records preserved, with no further bridge delta (`resources-post-stop-artifact-review.json`, `networks-post-stop-artifact-review.json`).
+
+From root, `server/.venv/Scripts/python.exe server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/continued/closure_audit.py --record` passed, exit 0 (`closure-audit.json`). It verifies seven reconciled documents, **420 other entry files byte-identical**, syntax for **20 task Python paths plus three new private continuation helpers**, JSON/UTF-8/whitespace/targeted credential-pattern checks, exact pre-closure history prefixes, all 26 PLAN/19 PHASE/26 Amendment criterion definitions, only A01-A14/A16 checked, reviewed client/RAG no-op bytes, unchanged branch/HEAD/empty index and 28-path task inventory, passing packaged/typing evidence, retained prior backup/recovery hashes and original literal bridge failures, exact abort cleanup and stopped states. `git -c core.safecrlf=false diff --check` passed. The audit explicitly retains **native acceptance FAIL** and all unrun dependent gates; its own PASS is not Amendment verification. No production source fix, native retry, normal promotion or obsolete-image removal was made after the mandatory STOP.
+
+## Amendment 03 - 2026-12-09 - approved A17 native investigation; correction review STOP
+
+### Authorization and exact scope
+
+The owner approved implementation of the presented investigation plan after the read-only findings. Execution was limited to one native SQL control and one actual HTTP ordered Folder PUT/DELETE diagnostic in the approved disposable database, using the retained immutable candidate and existing datastores/network. This approval did not resume remaining Stage 02 acceptance, backup, promotion or image consolidation. The proposed shared-helper correction has a separate post-diagnostic review boundary and was not implemented. Amendment 03 remains **IMPLEMENTED**, PLAN_02/PHASE_03 **BUILDING**; A17 remains the original **FAIL**, with no newly checked criteria.
+
+New private evidence: `server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/a17-investigation-01/`. Private `../investigate.py` reuses the prior guarded inventory/snapshot/startup/cleanup functions with its output directory redirected exclusively to this new non-overwriting namespace. `../a17_diagnostic.py` adds private instrumentation; application source, `tests/project_membership_http.py`, original matrix/orchestrators, original failed results and earlier private evidence remain unchanged. Exact source/hash comparisons passed before mutation and after cleanup.
+
+### Executed commands and outcomes
+
+All commands from root, using `server/.venv/Scripts/python.exe server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/investigate.py <action>`:
+
+| Action     | Actual result                                                                                                                                                                                                                                                                                                                                                         |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `baseline` | Exit 0; all four stopped container objects, five image/tag entries, volumes, 102 cache identities/content fields and protected network configuration match the last actual resource checkpoint; branch/HEAD/empty index and source hashes exact; temporary server absent, loopback 18003 available; fresh authoritative baseline captured                             |
+| `start`    | Exit 0; only retained PostgreSQL/Qdrant started healthy; actual normal DB/0003/nine total tables/exclusive normal clients and existing 1024-cosine Qdrant confirmed; full normal PG/schema/rows/globals/database inventory/Qdrant snapshot exactly equals the previous pre-fixture baseline                                                                           |
+| `prepare`  | Exit 0; approved DB absent-before; existing migration to 0003 applied only there; eight-app-table native catalog/constraints/indexes match; production candidate startup on approved Atlas network and loopback 18003, no app mounts                                                                                                                                  |
+| `health`   | Exit 0; actual production HTTP PG/Qdrant health and exact isolated SQL connection identity pass; no FILE_DELETING in health response                                                                                                                                                                                                                                  |
+| `diagnose` | Exit 0; exactly two diagnostic cases; native indirect chain established in each, original direct predicate **FAILED** at unchanged ten-second observation deadline; actual HTTP empty 201/204 and final association absence; no A17 acceptance pass claimed                                                                                                           |
+| `cleanup`  | Exit 0; exact fixture rows equal entry; workers/sessions settled; only owned temporary server/DB removed, zero DB sessions and independent absence proved without FORCE; full normal PG/globals/inventory/Qdrant exact, protected Docker resources and all original stopped states restored; all entry files still byte-identical before documentation reconciliation |
+
+Candidate: `sha256:ef57d1b4c7558c304ef0d42bb6633d7234f600335b3c3179221e06c66572c78b`, retained tag `atlas-server:projects-am03-113713a5377a4453ad952b1e9ddefd29`. Normal server/latest remain original `f7212556cac818cabb1c2c3a7364434ea73e74d7f0875aa0ae52637cea4546bb` / `sha256:962f21851046ec42d887cb955b0414fa750680bad6c38bcbe088d67f33b2322c`. Disposable DB/server names and origin are the existing approved Section 12 targets. No rebuild, dependency/model download, normal DDL/restore, provider call, Qdrant write, bridge repair, backup, promotion, image removal or Git mutation occurred.
+
+### Confirmed native evidence and transaction ordering
+
+One pre-ledgered synthetic verified owner `5014e1e7-fb7f-4022-a0a2-d97c3b22098b`, Project `c5da5e87-8f64-464f-9b62-5bdf6b4c1f63` and Folder `4da69a17-fc07-45d3-a0d7-42ecbf34761a` were independently proved absent before SQL setup. The SQL control has three actor sessions plus a read-only observer; it runs the same owner-scoped Project SELECT FOR UPDATE sequence without application mutations. The HTTP case uses two real workers, the unchanged helper request path and immutable production application. Exclusive fixtures, sequential dispatch, one PUT already observed waiting before DELETE submission, exact owner/Project query and the unique additional waiting backend correlate HTTP DELETE without application instrumentation.
+
+| Case        | Native actor graph                                                                   | Lock evidence                                                                                                                                                                   | Original direct predicate                                           |
+| ----------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| SQL control | DELETE-role PID **334** -> PUT-role PID **327** -> blocker PID **325**, XID **1344** | DELETE waits on Project tuple; PUT waits on blocker's transaction ID                                                                                                            | **FAILED**, 170 ordered-wait samples, unchanged ten-second deadline |
+| Actual HTTP | DELETE PID **354** -> PUT PID **239** -> blocker PID **327**, XID **1347**           | DELETE tuple AccessExclusiveLock ungranted on `projects` page 0/tuple 1; PUT holds that tuple lock and waits on ShareLock for XID 1347; blocker holds ExclusiveLock on XID 1347 | **FAILED**, 169 ordered-wait samples, unchanged ten-second deadline |
+
+In HTTP, blocker acquisition at **14:15:30.153100 UTC** selected the exact owned Project FOR UPDATE. Native Project tuple `(0,1)` had `xmin=1343`, `xmax=1347`, matching the blocker XID. Immediately before DELETE submission, **14:15:30.286617**, the transaction remained active and exact row identity/header unchanged. DELETE was submitted **14:15:30.291815** and its worker dispatched **14:15:30.292606**. At **14:15:30.352112**, the full native graph showed both HTTP futures pending, PUT 239 blocked by 327 (`transactionid`), DELETE 354 blocked by 239 (`tuple`), and blocker 327 `idle in transaction` with backend_xid 1347. `idle in transaction` is an open transaction holding the intended lock; it is not a committed/released blocker.
+
+Every observation asserts the same live blocker backend XID/open transaction. Row/header proof was repeated immediately before controlled release at **14:15:40.337772**. Blocker commit recorded **14:15:40.359471**; HTTP PUT completed **14:15:40.370154**, empty 201, then DELETE **14:15:40.371957**, empty 204. Independent committed association query returned `[]`. Native snapshots retain backend_start, xact/query/state timestamps, direct blocking-PID arrays, all relevant pg_locks fields/waitstart and pending-worker state. PostgreSQL can reuse a pooled backend across separate transactions; recorded backend_start/XID/case disambiguate PID 327's SQL-worker and later HTTP-blocker roles.
+
+Evidence: `fixture-ledger.json`, `sql-snapshots.jsonl` / `sql-result.json`, `http-snapshots.jsonl` / `http-result.json`, `diagnostic-process.stdout.log` / `.stderr.log`, `diagnostic-exit.json`, actual production `isolated-server.stdout.log` and `isolated-server.stderr.log`. Raw unfiltered isolated-session/lock observations are saved before applying the original direct-blocker filter. Its exact SQL is also executed and saved each poll. Ten-second observation, 25-second HTTP and 30-second future deadlines were retained; no mocked evidence, skipped probe, arbitrary blocked row, or extended timeout substitutes for the missing observation.
+
+### Established defect, source trace and historical limits
+
+**Confirmed cause of the reproduced observation failure: the verification harness assumes DELETE must directly name the initial blocker in pg_blocking_pids.** PostgreSQL's tuple-lock queue instead makes DELETE directly wait on the already queued PUT; PUT directly waits on the original blocker. The original `:blocker=ANY(pg_blocking_pids(pid))` filter sees PUT but excludes it as the first worker, and never returns DELETE. Captured native arrays and granted/ungranted locks establish the missed chain in both SQL-only and actual application cases. This is an observer defect, not evidence that the application failed to lock or that the HTTP worker never ran.
+
+Source trace, verified unchanged: `ProjectRoute` authenticates via `current` in the thread pool before parsing/dispatch; `current` decodes the bearer credential and resolves a verified canonical User in its own closed session. `folder_detachment` invokes `detach_folder` using that captured owner. In a fresh mutation session, `owned(..., lock=True)` resolves exact Project plus owner with SELECT FOR UPDATE; only after it returns does the exact ProjectFolder/Folder/owner DELETE execute, followed by explicit commit. Empty 204 is returned after successful completion. The database session boundary rolls back exceptions and closes sessions. Runtime snapshots show the DELETE mutation reached that Project lock query, supporting the trace without changing application instrumentation.
+
+The original failed run recorded blocker **1044**, PUT **890** waiting on that blocker, and later HTTP 201/204 after the timeout. Its DELETE PID/blocking arrays, blocker XID, dispatch times and release timestamps were not retained. Consequently the exact original historical DELETE chain cannot be retroactively proved. The reproduced harness defect is confirmed and explains the observed symptom; attributing that exact original interleaving remains an inference. No application/environment defect was established, and diagnostics do not certify the remaining membership/lifecycle matrix.
+
+The prior Docker-log wrapper returned stdout only after successful commands, so the original retained server log omitted stderr. Missing original stderr cannot be recovered from the removed temporary container or treated as proof of no errors. This diagnostic captures stdout and stderr independently. No original log was overwritten.
+
+Primary explanation references: PostgreSQL 18 `pg_blocking_pids` [session functions](https://www.postgresql.org/docs/18/functions-info.html#FUNCTIONS-INFO-SESSION), [pg_locks](https://www.postgresql.org/docs/18/view-pg-locks.html), and exact PostgreSQL 18.6 [tuple-lock implementation notes](https://raw.githubusercontent.com/postgres/postgres/REL_18_6/src/backend/access/heap/README.tuplock). Native observations above, rather than documentation alone, establish this reproduction.
+
+### Bridge evidence reconciliation and preserved resources
+
+Read-only inspection found a discrepancy between the preceding prose and its retained post-stop artifact report: that report actually recorded a further bridge delta. The earlier prose saying no further delta is retained verbatim as history and corrected here. This was already within the explicit AM03 conditional exception; no new protected-field discrepancy or repair occurred. Both the previously omitted occurrence and this investigation's fresh occurrence are recorded exactly:
+
+| Observed checkpoint                                                                  | Before bridge ID / Created (UTC)                                                                      | After bridge ID / Created (UTC)                                                                       | Literal result / disposition                                            |
+| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Prior post-stop artifact review, `continued/networks-post-stop-artifact-review.json` | `fd833c6afd57ead0244f8b984cb84abcf9dae656cfa1c88ebca95222a660d86c` / `2026-12-09T12:53:16.577653618Z` | `9d944f6c59b58939c258576098e2a327aeeeb6740ed8ec86052d92d997d4586e` / `2026-12-09T13:10:32.203215745Z` | **FAILED**, protected configuration exact; approved AM03-only exception |
+| Investigation fresh baseline, `a17-investigation-01/networks-fresh-baseline.json`    | `9d944f6c59b58939c258576098e2a327aeeeb6740ed8ec86052d92d997d4586e` / `2026-12-09T13:10:32.203215745Z` | `aa2f454ab893385fff8afcd5ef090c291580bf22c86b1bf9d18bafb834856e47` / `2026-12-09T14:12:53.218902662Z` | **FAILED**, protected configuration exact; approved AM03-only exception |
+
+Both causes remain **unestablished**. All preceding literal identity failures remain untouched; these are observations, not claims of every unseen transition. Fresh/store-start/isolated-start/cleanup/restoration network checkpoints remain in the new evidence directory. After the fresh baseline no further bridge delta was observed. Atlas identity `ccb55c0061005cc3d98117514acd0fea679533d28c455515014bfe458a989217` and all protected configuration remain exact; endpoint/IP-counter changes were restricted to the exact authorized live endpoints and reversed on cleanup.
+
+`cleanup-result.json` and `datastore-comparison-investigation-cleaned.json` establish complete normal schema/rows/globals/inventory/Qdrant equality and exact run-owned cleanup. Final four original container identities/configuration/mounts and original stopped states, all five image references, volumes and all **102** builder-cache IDs/content fields are preserved; no additive build occurred. Prior protected backup/recovery files remain unchanged. Existing source/test/config/client/RAG bytes matched entry before document edits. No new discrepancy outside the conditional bridge exception was observed.
+
+### Minimal correction proposal and exact re-verification requirements
+
+**Proposed, not implemented:** change only `tests/project_membership_http.py` and focused verification tests. For the ordered-remove observation, correlate the exact DELETE backend and allow either DELETE -> original blocker or DELETE -> identified PUT -> still-active original blocker. Require owner/Project identity, relevant Project tuple/transaction locks, pending actual workers and a same-snapshot valid chain; reject unrelated waiters, mismatched backend identities/XIDs, released blockers, wrong relations and premature completion. Preserve direct-blocker checks for the other probes, all existing response/row/timestamp requirements and ten/25/30-second bounds. Capture raw session/lock graphs and timestamped worker/release checkpoints before filtering and on failure. Preserve stdout and stderr for future temporary-server evidence.
+
+After review/authorization, re-verification requires:
+
+1. Focused deterministic observer tests for direct/indirect exact-worker chains, unrelated/mismatched row/session, released blocker, premature completion, missing observation and unchanged timeout failure; these tests do not replace native proof.
+2. Fresh guarded source/image/resource/datastore baselines and ledgered isolated setup; all six original native probes, including this ordered Folder PUT/DELETE, must observe required real waits before controlled release and verify committed statuses/rows/timestamps. Retain the old FAIL and keep new attempts separate.
+3. Complete isolated functional/native inherited Auth/CRUD/Drive/Ask/CORS and final last-link/Project association-only cascade matrix, then exact cleanup/full preservation and genuine Gate 1. This was not run during the two-case investigation.
+4. Full applicable deterministic immutable-candidate selection (historical baseline 417, report actual new count if tests are added), cached typing for all affected paths, syntax and diff checks; fresh package parity with unchanged production application.
+5. Only with the separately restored deployment authorization and all existing gates: protected normal backup/Gate 2, normal promotion/acceptance/Gate 3, authorized obsolete-image removal and final preservation/document reconciliation. Investigation approval does not resume these actions.
+
+Seven applicable documents have scoped active investigation updates plus appended CONTEXT/MANUAL evidence. Client AGENTS and RAG SKILL were reviewed as unchanged compatibility boundaries; hashes match entry, no client/retrieval/provenance/SSE/provider contract changes. Amendment criteria remain A01-A14/A16 checked only, 26 PLAN/19 PHASE/26 Amendment definitions preserved. A17 FAIL, A15/A18/A24 partial and A19-A23 NOT RUN remain unchanged; A25/A26 closure incomplete. Fresh full application regression/typing and corrected native acceptance were not run because no application/shared-helper implementation changed and this is the required diagnostic-review STOP.
+
+Final investigation audit: `server/.venv/Scripts/python.exe server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/investigation_audit.py` passed, exit 0 (`a17-investigation-01/investigation-audit.json`). Seven changed governing documents, **420 other entry files byte-identical**, syntax for **20 task Python paths and four private helpers**, exact original CONTEXT/MANUAL prefixes, unchanged 26 PLAN/19 PHASE/26 Amendment definitions and checkboxes, branch/HEAD/index, JSON/UTF-8/whitespace/credential-pattern checks and `git diff --check` passed. Raw native graph/lock/worker/release evidence, both original direct-filter failures, original A17 FAIL, normal preservation, stopped restoration and prior backup/recovery hashes were verified. Application/shared-helper source remains unchanged; full regression/typing and corrected native acceptance are not fresh results and remain behind correction review.
+
+**STOP - diagnostic findings and the minimal observer correction require review. Original A17 FAIL retained; Amendment IMPLEMENTED; backup, promotion and obsolete-image removal remain blocked.**
+
+## Amendment 03 - 2026-12-09 - A17 harness correction local PASS; unrelated Mongo baseline FAIL
+
+### Approval, implementation and local verification
+
+The owner approved the exact A17 verification-harness correction and all six native concurrency probes, with unchanged deadlines, strict expected-chain evidence, no production/configuration/infrastructure changes, preservation of all prior evidence, reuse of the retained candidate only after exact parity, and STOP before backup/promotion/consolidation. The additional instruction prohibits deleting any pre-existing image/container/volume/cache record and rebuilding/recreating PostgreSQL/Qdrant. Fresh preservation discrepancies outside the AM03-only bridge ID/Created exception still require immediate STOP.
+
+New private correction namespace: `server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/a17-correction-01/`. Original helper/test bytes and hashes of every retained file in `continued/` and `a17-investigation-01/` were captured before editing. Prior failed A17, SQL/HTTP diagnostic graphs, both diagnostic direct-filter failures and previous cleanup records are untouched.
+
+Implementation changes only `server/tests/project_membership_http.py` and supporting `server/tests/test_35_project_membership.py`. Production app, migrations, schema/contracts, PostgreSQL configuration, Docker files/infrastructure and shared application locking behavior are unchanged. The helper now captures isolated pg_stat_activity/pg_locks/blocking arrays in one observation statement; verifies the original backend identity/XID and its native transaction lock; pins the intended owned row by table OID/tuple/xmax; checks exact tuple and transaction locks; rejects ambiguous workers or unrelated/additional blockers; correlates controlled dispatch with server-clock query timestamps; and requires both real HTTP futures pending. Ordered removal accepts precisely DELETE -> identified PUT -> original Project blocker. Existing non-ordered probes retain direct-blocker requirements. Independent row/DB/loopback/fixture guards and serialization caller interface remain.
+
+The ten-second observation, 25-second HTTP and 30-second future bounds, duplicate/status/body/committed row/timestamp assertions and controlled release are retained. Raw snapshots precede filtering, and rollback occurs before worker join even when observation/checkpoint handling fails. New deterministic tests cover the exact chain/direct path, unrelated/additional/incomplete edges, ambiguous identities, changed/released transactions, wrong/missing tuple/transaction locks, early DELETE identity, wrong-query non-observation, premature worker completion, original deadline failure and release-before-join on failure. Deterministic fixtures do not substitute for native acceptance.
+
+| Check / command                                                                                                            | Actual outcome                                                                                                                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| From `server/`: `.venv/Scripts/python.exe .venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/correction_local.py focused` | Exit 0; **35 tests**, zero failures/errors/skips; `focused.log/json`                                                                                                                                           |
+| Same runner `full`                                                                                                         | Exit 0; **430 tests**, zero failures/errors/skips, 39.930s unittest execution; full approved test_01 and test_06-onward selection, fake settings/offline, config classes included; prior 417 baseline retained |
+| Cached Pyright over all 20 task Python paths, MANUAL Section 13 command                                                    | Initial exit 1, four new-test typing errors: optional result indexing, heterogeneous mutation-fixture inference and invariant list of Mock futures; `pyright.log` retained                                     |
+| Narrow supporting-test correction, then same runner `full-final`                                                           | Exit 0; **430 tests**, zero failures/errors/skips; `full-final.log/json`, console captured separately; no production behavior change                                                                           |
+| Same cached Pyright over all 20 task Python paths, final                                                                   | Exit 0; **0 errors, 0 warnings, 0 informations**; `pyright-final.log`; annotations narrowed, real Future objects used in premature-completion test; no suppressions/dependency installation                    |
+
+Full local selection excludes test_02-05 and `tests.run` as before; fake startup/storage/providers, SQLite and compiled/offline migration SQL are deterministic evidence only. No live migration, provider generation or Qdrant write is claimed from these tests.
+
+### Fresh authoritative baseline failure and immediate live STOP
+
+From root, `server/.venv/Scripts/python.exe server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/correction.py baseline` exited **1** at exact container-object equality against the previous actual investigation-restored snapshot. This controller made only read-only Docker inventory/inspect/cache/context calls. No datastore/application service start, container creation, migration, fixture write, new image, fresh package run or native probe followed. The failed observed inventory remains `resources-inspected.json`; full differences are `container-baseline-discrepancy.json` and `additional-baseline-comparison.json`, with disposition `baseline-failed.json`.
+
+Unrelated Mongo container `lightning-mongodb-1`, unchanged ID `39d9c19e6434d198aeafad3bcce1934cb262c0caa34cf6fa3d5ac3c5d30827fd`, differs from the last restoration evidence:
+
+| Field                                            | Previous recorded value          | Fresh observed value                                               |
+| ------------------------------------------------ | -------------------------------- | ------------------------------------------------------------------ |
+| State.Status / Running                           | `exited` / `false`               | `running` / `true`                                                 |
+| State.Pid                                        | `0`                              | `460`                                                              |
+| State.StartedAt                                  | `2026-12-08T13:17:50.243012323Z` | `2026-12-09T14:41:32.809693661Z`                                   |
+| State.ExitCode / Health.Status                   | `137` / `unhealthy`              | `0` / `healthy`; health log also changed                           |
+| NetworkSettings.SandboxID                        | empty                            | `8f73c2e6919c2109361a245effdd758ca2a36d49ed9182bfc07e563e83e12a82` |
+| SandboxKey                                       | empty                            | `/var/run/docker/netns/8f73c2e6919c`                               |
+| Runtime port `27017/tcp`                         | null                             | `127.0.0.1:27017`                                                  |
+| lightning EndpointID                             | empty                            | `4beda50d60eddbcff3810eff2e4a78cd00aa45289cb2fa3ed680741ee85b2a7b` |
+| lightning IP / prefix / gateway                  | empty / 0 / empty                | `172.19.0.2` / 16 / `172.19.0.1`                                   |
+| lightning MAC                                    | empty                            | `ea:c3:f2:e9:05:07`                                                |
+| lightning network endpoint map                   | empty                            | Mongo endpoint added; full exact object retained                   |
+| lightning runtime IPsInUse / DynamicIPsAvailable | 3 / 65533                        | 4 / 65532                                                          |
+
+**Literal preservation comparison FAILED.** This unrelated workload state/endpoint discrepancy is outside the default-bridge exception. The current workflow did not issue a Mongo start or modification; its cause is **unestablished**. Do not assume a benign external restart, silently accept a replacement baseline, stop Mongo to repair comparison, or otherwise modify the resource. Owner disposition is required. Atlas server, PostgreSQL and Qdrant were observed still stopped with original identities; no fresh logical datastore baseline could be established without violating the STOP, so full fresh PG/Qdrant preservation is **NOT RUN**, not a new PASS.
+
+The same saved inventory contains another default bridge ID/Created delta. Before: `aa2f454ab893385fff8afcd5ef090c291580bf22c86b1bf9d18bafb834856e47` / `2026-12-09T14:12:53.218902662Z`; after: `cb8e4fdfae8bcc0e9d969cabe18830706c3a1410c9997c044f14147e721e89fe` / `2026-12-09T14:41:32.301517795Z`. Identity comparison remains **FAILED**, cause **unestablished**. All protected network configuration fields and the complete Atlas network object are exact. Only those two bridge fields fall within the owner-approved AM03 conditional exception; it does not reconcile Mongo's discrepancy. Prior occurrences/reports remain unchanged.
+
+Image/tag and volume inventories match exactly. All **102** cache IDs are present with no additions/removals; raw cache differences are eight elapsed `LastUsedAt` display strings (`About an hour ago` -> `2 hours ago`), with stable record content/identity unchanged. No build/cache use occurred. Current unrelated Mongo remains running as observed; this turn makes no fresh all-four-stopped restoration claim.
+
+### Unrun acceptance, documentation and required review
+
+Candidate remains retained and unpromoted. Full fresh immutable-package parity/packaged regression and all **six corrected native probes are NOT RUN** because the initial preservation guard failed before starts. There were no fresh native fixtures/temporary resources requiring cleanup; none were created. No original resource was removed, stopped, repaired or recreated. Backup, promotion and obsolete-image removal remain NOT RUN/blocked. No Gate 1 is claimed.
+
+Only verification helper/supporting tests and applicable evidence/current-state documentation changed; client/RAG compatibility documents and production/config/source bytes are unchanged. CONTEXT/MANUAL append evidence while preserving prior prefixes; root/server/PHASE/PLAN/Amendment active notes distinguish local correction from blocked native verification. All criterion definitions and existing checkboxes remain: A17 original FAIL, A01-A14/A16 checked only; no criterion is newly passed. Amendment remains **IMPLEMENTED**, PLAN_02/PHASE_03 **BUILDING**.
+
+Final offline audit: root `server/.venv/Scripts/python.exe server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/correction_audit.py` passed, exit 0 (`a17-correction-01/correction-audit.json`). Exactly two verification implementation files plus seven governing/evidence documents changed; **418 other entry files** are byte-identical. Original tests and unaffected helper functions remain AST-identical; serialization caller arguments are unchanged. All **115 protected prior evidence files** retain exact hashes. Syntax for **20 task Python files and five private helpers**, JSON/UTF-8/whitespace/credential-pattern checks, exact history prefixes, unchanged 26 PLAN/19 PHASE/26 Amendment definitions and checkboxes, branch/HEAD/empty index and `git diff --check` passed. All 106 local production/package-input hashes remain exact; fresh immutable-package execution and corrected native acceptance remain NOT RUN. The audit verifies only read-only Docker inventory commands were issued and no fresh runtime fixtures/resources were created; it retains the literal outside-exception baseline FAIL and does not establish fresh logical datastore preservation.
+
+**STOP - unrelated Mongo container state/network-endpoint preservation mismatch requires owner disposition. Corrected native A17 acceptance is not established; no retry, backup, promotion or obsolete-image removal.**
+
+## Amendment 03 - 2026-12-09 - Lightning boundary approved; Atlas-only A17 native observer FAIL
+
+### Owner disposition and revised preservation contract
+
+The owner confirmed Lightning is an independently developed concurrent project and explicitly excluded its independently initiated container/image/network/volume/project-runtime changes from **Amendment 03** Atlas preservation acceptance. Atlas must not stop/start/restart/recreate/remove/modify Lightning resources. Atlas canonical data, PostgreSQL/Qdrant, containers/images/configuration/volumes/network and protected builder-cache records remain strictly preserved, subject only to previously approved bridge and explicitly authorized Atlas changes. Shared resources stay protected; no global prune/destructive cleanup. The owner authorized a fresh Atlas-specific baseline and the six corrected native concurrency probes, followed by review STOP before backup/normal promotion/obsolete-image removal. Local checks are reused unless invalidated; Amendment IMPLEMENTED, PLAN/PHASE BUILDING remain mandatory.
+
+This explicitly disposes of the previously observed Mongo stopped -> running/network-endpoint discrepancy as excluded independently initiated Lightning activity. It does **not** relabel the prior comparison as PASS: `a17-correction-01/resources-inspected.json`, `container-baseline-discrepancy.json`, `additional-baseline-comparison.json`, `baseline-failed.json` and its literal FAILED/STOP chronology remain exact. The owner statement identifies the applicable project boundary; no new technical cause for the historical startup or bridge changes is asserted. The AM03-only exclusion is not a future-Amendment waiver or authority to interfere with Lightning/shared resources.
+
+### New checker, baseline and package evidence
+
+Fresh evidence: `server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/a17-atlas-reverification-01/`. New ignored private helpers: `../atlas_reverification.py`, `../atlas_native_probes.py`, `../test_atlas_boundary.py`. They preserve earlier controllers/evidence, write new names, never alter production app or the corrected shared test harness, and expose no deployment/image-cleanup operation.
+
+The checker partitions using actual `com.docker.compose.project` labels plus immutable identities and verified image references. Proven Lightning containers/networks/volumes/exclusive images are excluded. Shared or unknown objects stay protected; Atlas use overrides Lightning image ownership. The fresh inventory excludes `/lightning-mongodb-1` and its exclusive Mongo image `sha256:f1b57601c315dbb22d46f14d937e3895a57644cd1fd6c6dac92436705a3712`, Lightning network and three labelled Mongo volumes. It retains exact Atlas/shared configuration/identities and all protected cache content records. Runtime Atlas endpoints and address counters are validated against the exact authorized Atlas IDs; independent Lightning endpoints/counters on shared networks can only be normalized using proven ownership, never on the protected Atlas network. No mutation command targets a Lightning ID/name, image, network or volume.
+
+| Action / command                                                                          | Actual result                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `server/.venv/Scripts/python.exe .../test_atlas_boundary.py` from root                    | **6 focused checker tests PASS**, zero failures/errors: independent Lightning lifecycle/network/volume/exclusive-image changes allowed, Atlas-shared image protected, Atlas container/volume/network/shared config rejection, narrow bridge fields, protected cache loss/content rejection with elapsed-age/additions allowed, and name-only unknown-resource exclusion rejected |
+| Cached Pyright for the three new private helpers                                          | Exit 0; zero errors/warnings/informations; `private-pyright.log`; syntax checks passed; no dependencies installed                                                                                                                                                                                                                                                                |
+| `server/.venv/Scripts/python.exe .../atlas_reverification.py initialize`, then `baseline` | Exit 0 each; protected evidence/source/doc bytes captured, fresh authoritative Atlas/shared inventory and ownership classification PASS; original Atlas identities/configuration/stopped states exact; Lightning excluded without modification; bridge exact against prior actual observation                                                                                    |
+| Same controller `parity`                                                                  | Exit 0; fresh offline immutable **106-file** candidate/source parity PASS; retained image `sha256:ef57d1b4c7558c304ef0d42bb6633d7234f600335b3c3179221e06c66572c78b`, existing production configuration, no rebuild; original 430 local tests/20-path zero-error typing reused with source/mtime/entry-hash guards, not reported as freshly rerun                                 |
+| `start`                                                                                   | Exit 0; only retained Atlas PostgreSQL/Qdrant started, healthy; actual normal DB/0003/nine total tables/exclusive normal-client state and existing 1024-cosine Qdrant verified; complete logical PG/schema/rows/globals/DB inventory/Qdrant snapshot equals previous normal baseline                                                                                             |
+| `prepare`, then `health`                                                                  | Exit 0 each; approved disposable DB absent-before, only existing 0003 migration applied there; native eight-table catalog matches; immutable production candidate on existing Atlas network/loopback18003, no app mounts, actual isolated connection target and real PG/Qdrant healthy; no FILE_DELETING health response                                                         |
+| `probes`                                                                                  | **Exit 1 / FAIL**; duplicate File PUT and duplicate Folder PUT passed; third Project-blocked File PUT failed the new observer exact-row/transaction assertion; remaining three probes NOT RUN; no six-probe PASS result generated                                                                                                                                                |
+| `cleanup`                                                                                 | Exit 0; workers settled after blocker rollback, exact fixture rows equal entry; only run-owned temporary server/DB removed after zero-session and absence checks without FORCE; full normal PG/globals/inventory/Qdrant exact; Atlas/shared resource/cache preservation and original Atlas stopped states restored; Lightning untouched                                          |
+
+The actual controller path is `server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/atlas_reverification.py`; all action invocations above ran from root with the existing interpreter. Approved disposable target/origin/server names remain unchanged. Native driver uses one fresh verified owner, six Projects, three processing Files and three Folders with explicit pre-ledger/absence proof and SQL-only setup. Fresh fixtures are distinct from all prior runs; controlled SQL setup is not Drive ingestion/lifecycle acceptance.
+
+### Native failure and confirmed representation defect
+
+Duplicate File Project `8bee08ea-7c4c-4f3a-97fd-fbbf0b8fa3fd` and Folder Project `f3bcda54-943d-45ef-b0ca-ce21b12d80d7` each completed competing empty 201/204, one committed row and unchanged row/timestamp after duplicate replay. Those are two passing probes, not six or aggregate A17 acceptance.
+
+Third probe Project `e00fea57-7cf9-4518-9aad-bf4bcc82486a`, File `3396d3b9-0102-4432-9935-d9f6b0dbbdb8`, owner `581389be-b89c-43e5-bd04-d137ff8c482c`: independent blocker PID **267**, backend_start `2026-12-09 15:11:42.828431+00`, XID **1363**, relation OID **18378**, tuple **(0,3)**. The raw **15:11:43.367991 UTC** snapshot shows worker PID **268** executing owner-scoped Project SELECT FOR UPDATE, blocked directly by **267**, waiting on transactionid1363, HTTP future still pending. Worker268 holds a granted tuple AccessExclusiveLock at relation18378/page0/tuple3 and waits on ungranted ShareLock for transaction1363; blocker267 retains its granted ExclusiveLock for1363 and is idle in the same open transaction.
+
+The observer raises `AssertionError: Worker is not waiting on the exact ledgered row/transaction` at `tests/project_membership_http.py:174`. **Confirmed harness cause:** `jsonb_agg(pg_locks)` serializes the PostgreSQL OID scalar `relation` as string **`"18378"`**, while the blocker location lookup supplies Python integer **`18378`**. The equality test rejects these different scalar types despite matching native row/transaction evidence. The failure is immediate assertion rejection, not an expired/extended ten-second deadline or absent HTTP worker.
+
+Read-only offline evaluation of the exact recorded snapshot with the unchanged `observed` function reproduces the assertion. Converting only relation scalars in a copied snapshot to integers selects the expected PID268. `oid-serialization-analysis.json` records that analysis as **NOT an acceptance pass**. It does not alter original snapshots or source, and does not establish the unrun ordered DELETE chain. Proposed minimal correction for review: explicit `relation::bigint AS relation` in the snapshot SQL so JSON has numeric OIDs matching the blocker lookup, plus a regression for real OID JSON representation and continued wrong-OID rejection. Keep every other identity/lock/ordering/deadline assertion unchanged. No production/shared-locking/configuration change is justified.
+
+On failure, rollback event **15:11:43.372115 UTC** released the blocker before settling its worker; actual PUT subsequently returned empty201. That response is not a passing lock probe. Exact fixture cleanup recorded **15:11:43.403139**. The required STOP was observed; no assertion bypass, harness modification, timeout increase or live retry followed. Remaining Project-blocked Folder DELETE, File-blocked File PUT and ordered Folder PUT/DELETE are **NOT RUN** in this attempt. Original A17 failure and both earlier diagnostic chains/direct-filter failures remain unchanged; A17 still FAIL.
+
+### Cleanup, preservation and next review boundary
+
+`cleanup-result.json`, `datastore-comparison-atlas-cleaned.json` and resource snapshots/comparisons establish exact owned fixture/DB/server absence and full unchanged normal PostgreSQL schema/rows/privileges/globals/database inventory plus complete Qdrant state. Original Atlas server container `f7212556cac818cabb1c2c3a7364434ea73e74d7f0875aa0ae52637cea4546bb`, retained PG/Qdrant containers/images/volumes/configuration and Atlas network `ccb55c0061005cc3d98117514acd0fea679533d28c455515014bfe458a989217` are preserved; all three original Atlas containers restored stopped. Normal latest remains `sha256:962f21851046ec42d887cb955b0414fa750680bad6c38bcbe088d67f33b2322c`; candidate retained unpromoted. All **102** protected cache IDs/content records remain, no new build records; image/volume inventories under the approved boundary match. Lightning state is excluded and was not restored/modified; no global all-project preservation or all-four-stopped claim is made.
+
+Intermediate `comparison-fresh-baseline`, `candidate-parity`, `stores-started`, `isolated-started`, `isolated-cleaned` and `atlas-restored` reports all PASS Atlas/shared preservation with literal bridge identity **PASS** (no new observed ID/Created change this attempt). Bridge remains `cb8e4fdfae8bcc0e9d969cabe18830706c3a1410c9997c044f14147e721e89fe`, Created `2026-12-09T14:41:32.301517795Z`; all prior bridge FAILED comparisons, exact values, causes unestablished and narrowly approved AM03 disposition remain intact. The original Mongo FAILED comparison is separately reconciled by the explicit project exclusion, not converted to PASS.
+
+Application/shared-harness/supporting-test source and 106 package inputs are unchanged; prior local checks remain valid and were not repeated. Governing active notes/S02-P1/P7 now apply the AM03-only Lightning boundary, while CONTEXT/MANUAL append actual failure/reproduction. Client/RAG compatibility contracts remain byte-identical no-ops. All criterion definitions/checkboxes remain unchanged: A17 FAIL unchecked, A01-A14/A16 checked only; no all-six/Gate1 claim. No backup, normal promotion, obsolete-image removal, normal DDL/restore, provider call, Qdrant write, datastore rebuild/recreation, Lightning mutation or Git mutation occurred.
+
+Final offline audit: root `server/.venv/Scripts/python.exe server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/atlas_reverification_audit.py` passed, exit0 (`atlas-reverification-audit.json`). Seven governing documents changed, **420 other entry files byte-identical**, all **141 protected prior evidence files** exact, syntax for20 task Python paths/five new private helpers, exact history prefixes and 26 PLAN/19 PHASE/26 Amendment definitions/checkboxes, branch/HEAD/empty index, JSON/UTF-8/whitespace/credential-pattern and diff checks passed. It verifies package106 parity, six boundary tests/three-helper typing, reused430-test/20-path evidence, native **2 PASS / 1 FAIL / 3 NOT RUN**, exact cleanup/full Atlas preservation/restoration, six unchanged bridge checkpoints and no Lightning mutation. Original native/Mongo/bridge failures and owner dispositions remain; its audit PASS does not establish A17 acceptance or Gate1. No production/harness/supporting-test source changed or live retry occurred after this native STOP.
+
+**STOP - native observer OID scalar representation failure requires review. No corrected A17 PASS; remaining probes/deployment blocked. Amendment IMPLEMENTED; PLAN_02/PHASE_03 BUILDING.**
+
+## Amendment 03 - 2026-12-09 - OID correction PASS; controlled native preflight recorder FAIL
+
+### Authority and protected entry evidence
+
+The owner approved `relation::bigint AS relation`, comprehensive observation-boundary review, retained-snapshot regression coverage, small native preflight, fresh deterministic/immutable-package verification, all six native probes and complete isolated functional acceptance. After genuine Gate1/Gate2/Gate3, backup/server-only promotion/normal acceptance/exact obsolete Atlas image consolidation are conditionally authorized without another human-review stop. Every new mandatory failure still requires immediate STOP and only exact authorized failure cleanup. No production application change, normal DDL, datastore rebuild/recreation, dependency/model download, provider call, Git mutation or Lightning interference is authorized.
+
+Exclusive evidence directory: `server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/completion-01/`. Before editing, `entry-hashes.json` captured 427 source/config paths, `entry/` retained exact earlier documents/helper/tests, and `protected-evidence-hashes.json` protected all **245** existing private evidence/controller files. Original A17 timeout, SQL/HTTP diagnostics, Mongo FAILED comparison and owner disposition, OID native failure, prior bridge failures and cleanup records remain unchanged. New private controllers are `completion.py`, `completion_local.py`, `completion_native_probes.py`, `completion_preflight.py`, `completion_telemetry.py` and prepared-but-unexecuted `completion_matrix.py`; earlier controllers were not edited.
+
+### Narrow correction, producer/consumer audit and fresh checks
+
+Only verification source changed: `tests/project_membership_http.py` casts `pg_locks.relation` to bigint before JSON aggregation. All other functions/assertions, ownership/identity checks, exact DELETE -> PUT -> Project recognition, release ordering and ten/25/30-second bounds remain. `test_35_project_membership.py` adds three tests; `fixtures/project_membership_oid_observation.json` is an exact retained failed snapshot/target copy with provenance. Regression reproduces the actual string/int rejection, checks the explicit numeric SQL producer contract, rejects wrong numeric relation OIDs and scalar mismatches, and preserves original tests. Historical copied/numerically transformed snapshots are deterministic regression evidence only, never current native acceptance.
+
+`telemetry-boundary-audit.json` records every consumed or retained field: relation numeric/null; transactionid/backend_xid/xmax explicit decimal text/null; native PID integers and blocking integer arrays; page/tuple numeric/null; timezone-bearing backend/transaction/query/dispatch/observation/waitstart text with PostgreSQL nullability; exact state/query/lock type/mode and boolean granted. Root identity/XID, PUT identity, exact tuple/transaction locks, unique expected worker and exact blocking edges remain strict. No permissive runtime coercion, broad exception catch, arbitrary matching or timeout extension was introduced. `completion_telemetry.validate` checks actual preflight snapshots without rewriting them. OID representation was the only established PostgreSQL serialization defect; preflight did not complete, so no full observation-boundary native acceptance is claimed.
+
+| Executed check                                                                                                          | Actual result / evidence                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| From server: `.venv/Scripts/python.exe .venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/completion_local.py focused` | **38 PASS**, zero failures/errors/skips; focused.log/json                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Same runner `full`                                                                                                      | **433 PASS**, zero failures/errors/skips; full.log/json; existing test_01/test_06-onward deterministic selection including configuration classes, fake settings/offline; tests02–05/tests.run excluded at their established live-model boundary                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Cached MANUAL Section13 Pyright, all20 task Python paths                                                                | Exit0, **0 errors/0 warnings**; pyright.log; no dependency installation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Root completion.py `baseline`                                                                                           | First wrapper attempt exit1: compared against stale a17-correction-01 pre-previous-run snapshot. Original comparison remains FAILED; resources-inspected.json and baseline-reference-correction.json retain disposition. Offline exact inspection shows current three Atlas container objects equal latest a17-atlas-reverification-01/resources-atlas-restored.json; only stale prior PG/QD start/finish/health timestamps differed because of the already authorized previous run. No runtime mutation preceded resolution. Corrected reference, same full comparator with no ignored protection fields, exit0; fresh resources-before/ownership/bridge evidence captured |
+| Root completion.py `parity`                                                                                             | Exit0, **106-file exact immutable production parity**; image sha256:ef57d1b4c7558c304ef0d42bb6633d7234f600335b3c3179221e06c66572c78b reused unchanged; no rebuild, app overlay or package input change                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Root completion.py `regression`                                                                                         | Exit0, **433 packaged PASS**, zero failures/errors/skips, exact30 operations; approved read-only test/reference mounts/fake settings/offline/network none; packaged-regressions.log/json                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Syntax/evidence/diff before native work                                                                                 | PASS,20 task Python paths and new controllers,245 old evidence hashes exact; pre-native-static.json; git diff --check                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Cached Pyright for all six new private completion controllers                                                           | Exit0, **0 errors/0 warnings**; private-pyright-final.log; earlier three-controller pass retained                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Root completion.py `start`, `prepare`, `health`                                                                         | Exit0 each; retained PG/QD healthy, complete normal PG/schema/rows/globals/database inventory/Qdrant baseline exact, exclusive normal target; absent-before disposable DB only migrated to existing0003/eight-table catalog; unchanged candidate production startup/no mounts/actual isolated DB connection/health passed                                                                                                                                                                                                                                                                                                                                                   |
+| Root completion.py `preflight`                                                                                          | **Exit1 / mandatory FAIL**; direct Project-blocked File PUT PASS; ordered case failed before DELETE dispatch on private recorder TypeError; no full six-probe result or Gate1 generated                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Root completion.py `failure_cleanup`                                                                                    | Exit0, **PASS** exact fixture/server/DB absence, full normal datastore preservation, Atlas/shared/cache protection and original Atlas stopped states; failure-cleanup.json                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+
+### Established preflight failure and evidence limits
+
+Actual fresh owner `0506fc4f-ea7d-4ea4-97de-43f57f96e455`. Direct File PUT Project `05e8ab6a-456a-4bb7-941a-a4ce4fc75883`, File `648144a9-1277-4a08-98a1-a77a91cd02d2`: blocker PID317/backend_start `2026-12-09 16:06:10.262546+00`, XID1372, relation18564, tuple(0,3). Real worker PID215 was observed blocked by[317] on the owned Project FOR UPDATE; controlled blocker commit `16:06:10.821235+00:00`, empty201 and one committed association, workers settled, case PASS at `16:06:10.838176+00:00`. Five raw observation snapshots were captured across both cases; every nonnull relation OID is now Python int, with null retained where appropriate. Strict telemetry validation passed for those observations.
+
+Ordered Folder case Project `f8f8a4cf-c197-49f0-bd39-f35d65994912`, Folder `2d5d0faf-f2f5-49b2-a657-977bc6fd30f3`: independent blocker317/XID1374/Project relation18564/tuple(0,6), actual PUT215 blocked by[317] observed at `16:06:10.913657+00:00`. Then `serialization` calls its timestamped `delete_submitted` checkpoint before submitting the DELETE future. The private driver inherited `dict(utc=datetime.now(...), monotonic_ns=..., **value)` from the earlier retained driver. This checkpoint itself contains `utc`, causing **TypeError: dict() got multiple values for keyword argument 'utc'** in `completion_preflight.py:39`. The earlier original A17/OID runs had never reached this recorder/checkpoint combination. This defect was missed during the preparation audit; the 433-test suite covers the shared harness but does not exercise this private recorder adapter.
+
+Confirmed root cause is the private verification recorder's duplicate keyword, not a PostgreSQL telemetry mismatch, timeout or established production defect. The traceback and source order establish DELETE was not dispatched. On exception the blocker rolled back at `16:06:10.918090+00:00`, PUT completed201, workers settled at `16:06:10.924695+00:00`; ordered acceptance is **FAIL/incomplete**, not PASS. Exact all-row fixture cleanup completed at `16:06:10.947351+00:00`. The retained earlier blocker target object includes the subsequently assigned dispatch-bound timestamp because that driver stores the same dictionary reference; it is not evidence that DELETE was submitted. Raw observations/logs are preserved, with this limitation explicit.
+
+Evidence: preflight/fixture-ledger.json, preflight.stdout.log, preflight.stderr.log, preflight-exit.json, isolated-server.stdout.log/stderr.log and command events.jsonl. No preflight PASS result, full six-probe execution, isolated functional matrix or gate result exists. No post-failure correction/retry or deployment occurred.
+
+### Exact cleanup, preservation and proposed correction
+
+Only the ledgered temporary candidate server and successfully created disposable DB were stopped/removed, after worker settlement and zero-session checks, without FORCE. All synthetic rows equal the entry snapshot; full normal PG/schema/rows/privileges/globals/database inventory/Qdrant equals the fresh baseline. Old normal container f7212556cac818cabb1c2c3a7364434ea73e74d7f0875aa0ae52637cea4546bb and latest image sha256:962f21851046ec42d887cb955b0414fa750680bad6c38bcbe088d67f33b2322c remain unchanged. Candidate retained unpromoted. PG/QD identities/images/configuration/volumes, Atlas network ccb55c0061005cc3d98117514acd0fea679533d28c455515014bfe458a989217, protected shared resources and all102 cache records/content fields remain protected. All three Atlas services restored stopped; Lightning untouched under its approved independent-activity exclusion.
+
+All six checkpoint comparisons (fresh-baseline, candidate-parity, stores-started, isolated-started, isolated-cleaned, failure-restored) report protected preservation PASS and literal bridge identity PASS. Default bridge remains cb8e4fdfae8bcc0e9d969cabe18830706c3a1410c9997c044f14147e721e89fe / 2026-12-09T14:41:32.301517795Z, no new occurrence. Earlier literal bridge FAILED records/cause unestablished and AM03-only Id/Created exception remain unchanged, as do the Mongo FAILED/STOP and owner disposition.
+
+**Proposed, not implemented after STOP:** correct only private recorder assembly so callback-owned `utc` remains exact and the recorder receipt time uses a distinct field. Freeze recorded event payloads to avoid later target-dictionary mutation. Add focused adapter tests using the actual `delete_submitted` payload, preservation of both timestamp meanings, immutable prior checkpoints and unmodified raw snapshots. Apply consistently to the copied native/preflight drivers before any retry. Re-verification needs a fresh exclusive baseline/fixtures, passing controlled native preflight with observed DELETE -> PUT -> Project chain, all six fresh probes and the complete functional matrix/Gate1. Only then may the already conditionally approved Gate2/Gate3/deployment/consolidation proceed. Do not rebuild unchanged candidate or rerun successful application checks unless relevant source/evidence changes invalidate them.
+
+### Independent criteria and governing documents
+
+No acceptance checkbox changed: A01–A14/A16 retain their historical supported boundaries; A17 remains FAIL, A15/A18/A24 partial, A19–A23 NOT RUN and A25/A26 incomplete. Gate1/Gate2/Gate3 NOT RUN; no backup, promotion, normal HTTP acceptance or obsolete-image removal. All26 PLAN/19 PHASE/26 Amendment criterion definitions remain exact. Amendment IMPLEMENTED, PLAN_02/PHASE_03 BUILDING; no next workstream.
+
+Eight-document review: root/server AGENTS, PHASE, PLAN active notes updated to current native-preflight STOP; CONTEXT/MANUAL append fresh evidence/reproduction. client/AGENTS.md and RAG SKILL are exact hash-backed no-ops: client routes/auth/transport and retrieval/scope/provenance/citations/SSE/providers/limits unchanged, Project UI/Ask deferred. Amendment control/current authority updated separately, retaining earlier checkpoints and failures. Production source/config/migrations/package inputs and all pre-existing unrelated edits remain unchanged.
+
+**STOP - new mandatory native preflight evidence-recorder failure; exact authorized cleanup complete. Amendment remains IMPLEMENTED, not VERIFIED. No retry or dependent deployment.**
+
+Final offline audit: root `server/.venv/Scripts/python.exe server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/completion_audit.py --record` passed, exit0 (`completion-01/completion-audit.json`). It verifies418 untouched entry paths, exactly seven changed documents/two verification Python files plus one raw-snapshot fixture, all245 protected prior evidence files exact, original helper assertions/test methods unchanged except explicit SQL OID cast/three added tests,20 task/eight private Python syntax paths,433 local/433 packaged passes, typing results,106 package hashes, exact criterion definitions/checkboxes/history prefixes, JSON/encoding/whitespace/credential-pattern/diff checks and unchanged branch/HEAD/index. Six bridge checkpoints remain exact; actual preflight1 PASS/ordered FAIL and absence of all-six/gate/deployment artifacts are enforced. Audit PASS is not native acceptance; mandatory STOP remains.
+
+## Amendment 03 - 2026-12-09 - Recorder correction PASS; isolated startup ExecIDs preservation FAILED
+
+### Current owner authority and protected evidence
+
+The owner approved the duplicate-utc recorder correction, deep payload isolation, focused tests of actual private tooling and evidence consumers, reuse of unchanged 433 local/433 packaged tests/typing, fresh candidate parity, direct/ordered preflight, six probes and the full functional matrix. Successful Gates 1–3 authorize backup, server-only promotion, normal HTTP acceptance and exact obsolete-image/tag consolidation without another successful-gate review. Confirmed reproducible verification-only defects permit at most two additional corrective retry cycles after this recorder correction, each with preserved failure evidence, unchanged acceptance assertions, passing focused/static checks, exact cleanup/preservation and fresh exclusive baseline/ledger. This is not an exception for an unexplained preservation discrepancy. No production, PostgreSQL/Qdrant configuration, shared locking, infrastructure, provider/download, normal DDL or Git change was authorized.
+
+Fresh exclusive namespace: `server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/completion-02/`. Entry source/config hashes and all prior private evidence/controller hashes were captured before edits. Prior files/controllers, original A17 timeout, indirect-chain diagnostics, OID failure, duplicate-utc failure, historical bridge FAILED comparisons and Mongo FAILED/STOP with Lightning disposition remain exact. New driver copies are `completion2.py`, `completion2_native_probes.py`, `completion2_matrix.py`, with `completion2_recorder.py` and `test_completion2_tooling.py`; executed copies retained in `executed-tooling/`. No prior controller was edited.
+
+### Implemented private correction and actual checks
+
+The actual shared private recorder now deep-copies each callback event before storing it. Callback `utc` remains unchanged; receipt uses `recorder_received_utc` and monotonic receipt uses `recorder_monotonic_ns`. Reserved recorder metadata collisions fail explicitly. Serialization must succeed before the event enters the in-memory ledger. The native/preflight driver and functional matrix call this exact implementation. Actual raw telemetry is validated without coercion, normalization or replacement. Historical mutable payload limitations remain documented; old evidence is not rewritten.
+
+The actual probe consumer requires complete named probe sequences, timestamp metadata/order, raw snapshots and pending futures, the same shared strict `observed` evaluation for exact direct and DELETE -> PUT -> Project edges, controlled commit before responses, exact statuses/final rows, settled workers and exact cleanup. Count-only PASS files and incomplete historical failures are rejected. Shared authentication, ownership, lock, worker identity, transaction ordering and ten/25/30-second deadlines remain unchanged. Preflight reuses the native driver with an explicit mode instead of generating a stale source copy. Prepared matrix/deployment wiring was inspected and adapted for the current evidence paths, explicit reused-regression provenance, protected AM02 recovery hashes, Atlas/Lightning boundary and authorized replacement identities; none of its functional or deployment actions executed.
+
+| Command from root                                                                                                        | Actual result                                                                                                                                                                                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `server/.venv/Scripts/python.exe server/.venv/am03-stage02-113713a5377a4453ad952b1e9ddefd29/test_completion2_tooling.py` | Initial 6-test run: 5 PASS, 1 ERROR because the negative test expected AssertionError while missing receipt metadata raised KeyError; tooling-tests.log/json preserved. Added explicit metadata completeness assertion and positive/negative consumer coverage. Final **7 PASS**, zero failures/errors/skips, tooling-tests-02.log/json |
+| Cached existing Pyright, same interpreter/typeshed, five new private tooling/test files                                  | **0 errors/0 warnings**, exit0; tooling-pyright.log                                                                                                                                                                                                                                                                                     |
+| AST syntax, prior evidence hashes and `git -c core.safecrlf=false diff --check`                                          | PASS; pre-native-tooling-audit.json                                                                                                                                                                                                                                                                                                     |
+| `.../completion2.py reuse_checks`                                                                                        | PASS; unchanged **433 local/433 packaged**, existing 20-path typing reused with exact inputs/evidence; no unnecessary full suite repeat; reused-checks.json                                                                                                                                                                             |
+| `.../completion2.py baseline`                                                                                            | Exit0; latest authoritative completion-01/resources-failure-restored.json reference, exact Atlas/shared baseline and protected original states; Lightning excluded by approved ownership boundary                                                                                                                                       |
+| `.../completion2.py parity`                                                                                              | Exit0; retained immutable image **sha256:ef57d1b4c7558c304ef0d42bb6633d7234f600335b3c3179221e06c66572c78b**, exact **106** production files, no rebuild                                                                                                                                                                                 |
+| `.../completion2.py start`                                                                                               | Exit0; retained PG/Qdrant healthy and complete normal schema/rows/globals/inventory/Qdrant equals authoritative earlier baseline                                                                                                                                                                                                        |
+| `.../completion2.py prepare`                                                                                             | **Exit1 / preservation FAILED** at isolated-started checkpoint, after disposable existing-0003 migration/catalog and isolated candidate creation, before HTTP health/preflight or fixture writes                                                                                                                                        |
+| `.../completion2.py failure_cleanup`                                                                                     | Exit0; exact owned disposable server/DB absence, full normal preservation and original stopped Atlas states PASS                                                                                                                                                                                                                        |
+
+Focused tests cover the real timestamped delete_submitted shape, every shared harness checkpoint shape, raw retained snapshots, independent nested payloads, serialization/read-back, positive dispatch/observation/release/completion interpretation and rejection of missing observations, premature completion, wrong blocker identities/statuses, rollback substituted for commit, missing cleanup and retroactively mutated targets. Recorder write failure is propagated through actual shared serialization orchestration; rollback precedes worker join. These are offline verification-tooling regressions, not current native acceptance.
+
+### New literal preservation failure and STOP
+
+At `atlas_reverification.py:83`, the unchanged full comparator found PostgreSQL container field `ExecIDs` differed from the fresh stopped entry object:
+
+- Before: **null**.
+- After: **["5beac89ecb104cf5a2a9f1123fc03cb5ccb73e5e252f8493b8b178ce7b769390"]**.
+- Container: `/atlas-postgres-1`, original ID **13d42b7c02d111fb9983c8a20cc181f631eda26b797eb7a36870105eb6383e5d**.
+- Literal result: **FAILED**. Cause: **unestablished**. Evidence: resources-before.json, resources-isolated-started.json, prepare-preservation-failure.json, comparison-isolated-started.json and command events.jsonl.
+
+Confirmed: this is the exact field rejected by the protected comparison; no HTTP preflight, six-probe or functional fixture driver ran. It does not establish an application defect. A transient Docker exec/healthcheck observation is a hypothesis only; no live exec-identity diagnostic was executed to prove it. The failure was not converted to PASS, ignored, normalized away or covered by the bridge exception. Automatic retry authority was not invoked because an assertion-preserving verification-only root cause is not established. Additional corrective retry cycles used: **0 of 2**. The initial recorder-corrected attempt remains failed/stopped.
+
+Proposed next scope for review: read-only inspection of the retained exact Docker exec identity and existing controller command/health timelines, without starting/recreating containers, DB/fixture writes, changing configuration/comparators or running acceptance. Establish whether this identity belongs to an already authorized transient execution and whether an evidence-consistent observation correction is justified. No new preservation exception or retry is inferred. If live diagnostic execution is approved, preserve its raw output and separately review the established cause/minimal correction before any broader continuation outside existing bounded authority.
+
+### Exact authorized cleanup and current resource state
+
+Only this run's ledgered isolated candidate container and absence-guarded disposable database were removed, after exact identity checks and zero-session proof; no FORCE. No synthetic owner/project/file/folder fixture was created. Full normal PostgreSQL schema/rows/globals/database inventory and Qdrant comparison is PASS after cleanup. The normal database remains existing `0003_projects`, eight application tables; no normal migration/restore occurred.
+
+The original normal server **f7212556cac818cabb1c2c3a7364434ea73e74d7f0875aa0ae52637cea4546bb**, old latest **sha256:962f21851046ec42d887cb955b0414fa750680bad6c38bcbe088d67f33b2322c**, retained candidate, PG/Qdrant container/image/configuration/volumes, Atlas network **ccb55c0061005cc3d98117514acd0fea679533d28c455515014bfe458a989217**, protected shared resources and **102** cache records/content are preserved at cleanup/restoration. All three original Atlas containers are stopped. Lightning was untouched; its independent activity remains excluded under the owner disposition.
+
+Fresh-baseline, candidate-parity, stores-started, isolated-cleaned and failure-restored protected comparisons PASS. The intervening isolated-started comparison remains **FAILED** as above; final equality does not erase it or establish its cause. All six bridge checkpoint observations, including the retained failed-checkpoint snapshot, have exact ID/Created: **cb8e4fdfae8bcc0e9d969cabe18830706c3a1410c9997c044f14147e721e89fe**, **2026-12-09T14:41:32.301517795Z**. No new bridge exception occurrence. Every earlier literal bridge FAILED comparison/cause unestablished and AM03-only disposition remains unchanged.
+
+No Gate1/Gate2/Gate3, fresh AM03 backup, normal server promotion/recreation, obsolete-image/tag removal or consolidation occurred. No datastore image/container/volume recreation, infrastructure modification, network repair, prune, provider call/download, Lightning mutation or Git mutation occurred. Retained candidate and old deployment remain available.
+
+### Criteria and eight-document reconciliation
+
+No acceptance checkbox changed. A01–A14/A16 retain their prior supported evidence boundaries; A15/A18/A24 partial, A17 FAIL/unresolved, A19–A23 NOT RUN and A25/A26 incomplete. Amendment **IMPLEMENTED**, PLAN_02 and PHASE_03 **BUILDING**; no Amendment04. All 26 Amendment criteria, 26 PLAN criteria and 19 PHASE criteria remain unchanged.
+
+Root/server AGENTS, PHASE and PLAN current notes and Amendment control now record the corrected private tooling and new preservation STOP. CONTEXT/MANUAL append actual execution, failures, commands and limitations. client/AGENTS.md and RAG SKILL are exact hash-backed no-ops: client routes/auth/transport and retrieval/scope/provenance/citations/SSE/provider/limit contracts unchanged; Project UI/Ask deferred. Original application/shared-harness/supporting-test/config/migration/package bytes and every pre-existing unrelated edit remain unchanged. Governing-document ledger and final static audit are retained separately in this exclusive attempt.
+
+**STOP — unexplained PostgreSQL ExecIDs preservation mismatch outside the approved bridge/Lightning dispositions. Exact authorized failure cleanup complete. Amendment remains IMPLEMENTED, not VERIFIED; native acceptance and deployment incomplete.**
+
+## Amendment 03 — 2026-12-10 — Approved clean reset; pre-destruction cache feasibility and preservation STOP
+
+### Authority, scope and exclusive evidence
+
+The owner explicitly authorized the Atlas-only reset and accepted the implementation plan: capture validated recovery assets before destruction; delete application data while preserving the existing database/schema/revision/volumes and Qdrant definitions; replace exclusively owned containers/images; reconstruct from cache; run fresh Stage 01 and Stage 02 Gates 1–3; deploy/consolidate only after mandatory passes. Successful gates require no repeated approval. This one-time authority supersedes original Atlas container/image identity and pre-existing application-data retention only for the authorized reset. It does not supersede network/volume/cache/shared-resource preservation, Lightning exclusion, application acceptance or failure STOP rules. No data restoration, normal migration, Git mutation, provider call, dependency/model upgrade, prune or new Amendment is authorized.
+
+Fresh exclusive private directory: `server/.venv/am03-reset-48c1eeac50334650ba26c7971270f83d/`. It contains entry source/config/Git hashes, exact historical-evidence hashes, nine entry-document copies, ownership allow-list, raw Docker inspections, image histories, cache/build history, preflight command failures, cache-probe command/log/result and literal stop-preservation/result reports. Existing controllers and evidence were neither overwritten nor rerun. The read-only inventory script, isolated cache-feasibility script and stop comparator are retained. Recovery/runtime controllers were not implemented after STOP.
+
+### Fresh read-only inventory
+
+- Expected branch `phase-03/plan-02` confirmed; existing tracked/untracked changes preserved. Context `desktop-linux` confirmed. About 285.5 GB host free space was observed before the probe; no recovery archive was created.
+- `atlas-server-1`: `f7212556cac818cabb1c2c3a7364434ea73e74d7f0875aa0ae52637cea4546bb`, deployed image `sha256:962f21851046ec42d887cb955b0414fa750680bad6c38bcbe088d67f33b2322c`.
+- Retained AM03 candidate: `sha256:ef57d1b4c7558c304ef0d42bb6633d7234f600335b3c3179221e06c66572c78b`, existing candidate tag unchanged.
+- `atlas-postgres-1`: `13d42b7c02d111fb9983c8a20cc181f631eda26b797eb7a36870105eb6383e5d`, image `sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42` (`postgres:18.6`); `atlas_postgres_storage` remains mounted at `/var/lib/postgresql`.
+- `atlas-qdrant-1`: `4c32dc05e90db456310df87e995385b947fefbcf336510bdb2e7e24491d11720`, image `sha256:d277592721d2e3b73f9b797b53cf05e6a5bb2134f6d13fdbda4ca51782afbcac` (`qdrant/qdrant:latest`, inspected version v1.20.2); `atlas_qdrant_storage` remains mounted at `/qdrant/storage`.
+- Ownership capture used actual Compose project/service/config-path labels, exact container/image references, mounts and network attachments. The separately owned MongoDB image/resources were excluded; the Atlas candidate has actual Atlas Compose image labels. No cleanup selector was executed.
+- All three Atlas services were stopped. Lightning was also stopped at this new entry, independently of Atlas; it was untouched. Both Atlas volumes, all three Lightning volumes and all five networks compare exactly after the probe.
+- Atlas network remains `ccb55c0061005cc3d98117514acd0fea679533d28c455515014bfe458a989217`; default bridge remains `cb8e4fdfae8bcc0e9d969cabe18830706c3a1410c9997c044f14147e721e89fe`. No new bridge exception occurrence or network repair.
+
+### Actual cache-feasibility probe and limits
+
+Before any datastore start, backup or destructive action, inspected current BuildKit inventory (102 records: 99 immutable, three mutable) and existing build histories. Initial historical-inspection commands using the fully qualified build reference failed with `no record found`; both failures remain. Corrected builder-local record `pr0132m9ocxpa3t6m5fu1wjdl` succeeded. This read-only CLI-reference correction is not an acceptance repair/retry. Historical production-build logs show earlier downloads/cancellation; they are not a new build result.
+
+Ran `cache_probe.py` once using the unchanged production `server/Dockerfile`, original cached Python digest `5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b` through a named build context, `PORT=8080`, `--pull=false`, `--network=none`, `--progress=plain`, `--load` and exclusive proposed tag `atlas-server:reset-cache-preflight-48c1eeac50334650ba26c7971270f83d`. Exact argv is in `cache-probe-authority.json`. No production configuration file was edited. Purpose was feasibility before destruction, not a Stage 01/02 acceptance build.
+
+Actual result: **exit 1**, BuildKit record `nxx79ix2qff003ei2w6vgzges`; WORKDIR was cached, OS-package RUN was not. With RUN networking disabled, Debian resolution failed and apt could not locate `libglib2.0-0`, `libgl1` or `libxcb1` (apt exit 100). The build stopped before Torch, requirements, Docling or BGE steps. Registry authentication/metadata resolution for the exact pinned Python source did occur; no dependency/model download step ran. No image/tag was produced.
+
+**Conclusion is bounded:** this particular offline invocation failed. Build-network and named-source-context options can affect cache reuse; this result does not establish that every compatible cached layer is absent, or that an unrestricted build would preserve versions. Safe cached reconstruction under the requested constraints remains unproven. No online fallback, alternate Dockerfile, retained-layer build or automatic retry was attempted. The two previously authorized corrective retry cycles remain unused; this was a pre-reset feasibility attempt, not native acceptance.
+
+### Literal preservation outcome and mandatory STOP
+
+`stop_audit.py` captured raw post-probe inspections and `stop-preservation.json`. Full container/image/volume/network objects, source/configuration hashes and all hashed prior private evidence compare exactly. No resources were removed/recreated; no services were started; no datastore exec, SQL, Qdrant HTTP, migrations or fixtures ran. Therefore no newly measured datastore content/catalog equality is claimed; the datastores were not accessed.
+
+Cache count **102 → 102**, with no missing/added IDs and no immutable-record protected-field changes. One existing mutable record changed:
+
+- ID `ssgtp8ieonvvp3orboa4417wj`, type `source.local`, description `local source for context`, Mutable true.
+- Size **565.2 kB → 569.3 kB**; UsageCount **1 → 2**; LastUsedAt updated. Protected Size comparison is literal **FAILED**, and the stop comparator exited 1. It was not normalized away or covered by a new exception.
+- The probe used the record; exclusive causation of its Size delta is not established. No cache repair, removal or compensating mutation was attempted. No historical cache or ExecIDs discrepancy was explained by this attempt.
+
+No pre-reset PostgreSQL/Qdrant recovery backup or image archive was created, so there are no new backup checksums. The earlier Amendment 02 recovery artifact remains hash-protected. No destructive reset, empty baseline, reconstruction, fresh Stage 01/application/tooling acceptance tests, Pyright acceptance, packaged suite, concurrency preflight/probes, functional matrix, Gate1/Gate2/Gate3, promotion or consolidation ran. Previously recorded 433/433 tests are historical and were not substituted for fresh execution. All original service states remain stopped; Lightning untouched.
+
+### Independent A01–A26 fresh-attempt disposition
+
+Original criterion definitions and historical checkboxes remain unchanged. The following is the new attempt's independent ledger, not promotion of historical evidence:
+
+| Criterion | Fresh reset-attempt disposition                                                                       |
+| --------- | ----------------------------------------------------------------------------------------------------- |
+| A01       | PARTIAL — branch/edits/ownership captured; complete Stage 01 not run                                  |
+| A02       | NOT RUN — no fresh DTO acceptance                                                                     |
+| A03       | NOT RUN — no fresh coherent-read acceptance                                                           |
+| A04       | NOT RUN — no fresh File attachment acceptance                                                         |
+| A05       | NOT RUN — no fresh Folder/removal acceptance                                                          |
+| A06       | NOT RUN — no fresh transaction/timestamp acceptance                                                   |
+| A07       | NOT RUN — no fresh security/CORS acceptance                                                           |
+| A08       | NOT RUN — no fresh OpenAPI/30-operation check                                                         |
+| A09       | NOT RUN — full local/static acceptance not reached                                                    |
+| A10       | Historical review/STOP retained; owner authorized conditional continuation; no new completed Stage 01 |
+| A11       | PARTIAL — new authority/resource ledger exists; datastore/recovery baselines not reached              |
+| A12       | NOT RUN — failed feasibility probe is not immutable-package acceptance                                |
+| A13       | NOT RUN — no isolated database/startup                                                                |
+| A14       | NOT RUN — no native functional acceptance                                                             |
+| A15       | NOT RUN — no native idempotence/reference acceptance                                                  |
+| A16       | NOT RUN — no native security/transport acceptance                                                     |
+| A17       | NOT RUN fresh — all six probes unrun; original FAIL retained                                          |
+| A18       | NOT RUN — Gate1 and inherited native safety incomplete                                                |
+| A19       | NOT RUN — no fresh normal backup/Gate2                                                                |
+| A20       | NOT RUN — no server replacement                                                                       |
+| A21       | NOT RUN — normal deployment remains historical 24 operations                                          |
+| A22       | NOT RUN — no fixtures/Gate3                                                                           |
+| A23       | NOT RUN — no consolidation                                                                            |
+| A24       | FAILED literal protected cache Size comparison; other captured resources exact                        |
+| A25       | PARTIAL — STOP/reproduction/docs reconciled; full acceptance closure unavailable                      |
+| A26       | NOT SATISFIED — mandatory prerequisites/gates incomplete; no VERIFIED promotion                       |
+
+Root/server AGENTS, PHASE, PLAN and Amendment control gained current STOP notes; CONTEXT/MANUAL append actual evidence/procedure. Client AGENTS and RAG SKILL are hash-backed no-ops because no client or RAG source/contract changed. All original 26 Amendment, 26 PLAN and 19 PHASE definitions/checkboxes and previous failures remain intact. No production code, dependencies, migrations, configuration, historical controller or evidence was changed.
+
+**STOP before destruction — safe cache reconstruction unproven and literal mutable-cache Size preservation FAILED. Amendment 01 VERIFIED; Amendment 02 VERIFIED with its existing disposition; Amendment 03 IMPLEMENTED; PLAN_02 and PHASE_03 BUILDING. No Amendment 04.**
+
+Final static closure checks: three private Python scripts parse; `git -c core.safecrlf=false diff --check` passes; branch/HEAD/index unchanged; all entry production/configuration/migration/dependency paths and prior private evidence hashes remain exact. Seven documentation paths changed; client/RAG are exact no-ops. Both historical CONTEXT/MANUAL byte prefixes are preserved, all 26 Amendment checkboxes and all 26 PLAN/19 PHASE criterion definitions are unchanged. Initial inline definition audit used numbered-line syntax for the bullet-based PLAN list and failed; corrected selector passes without changing definitions. Evidence: documentation-audit.json and criterion-definition-audit.json. These static passes do not satisfy fresh application/native acceptance or erase either preflight/cache-preservation failure.
+
+## Amendment 03 — 2026-12-10 — Owner manual deletion, authorized online reconstruction/reset; model-download build STOP
+
+### Superseding authority and fresh baseline
+
+The owner reported manual deletion of all Atlas containers/images while retaining volumes, then approved this fresh execution plan. That environmental replacement is authorized, not a preservation discrepancy. No comparison against deleted container/image identities is required. The latest authority permits necessary pulls, OS/dependency/model downloads from unchanged declarations when cache is insufficient, configured Atlas network creation when absent, scoped permanent data reset after recoverable backups, fresh fixtures, conditional Gates 1–3/deployment and running healthy final services. Prior exact-resolved versions were not established from protected evidence; the owner's explicit fallback permits fresh download/install/build. No claim of historical dependency/model-resolution equality is made. Tracked Dockerfile/requirements/settings/model identifiers remain exact. No Git mutation, upgrade edit, normal migration, volume deletion, prune, default-bridge repair or Lightning operation is authorized or executed.
+
+Strict preservation now covers post-reset canonical data, schema/integrity, Qdrant configuration, persistent volumes, source/configuration, shared resources and historical evidence. Authorized identities/network creation, runtime timestamps/endpoints/transient ExecIDs, builder-cache size/usage accounting and independent Lightning activity are recorded rather than independent blockers. Temporary executions must settle. This supersedes older incompatible stop/restore-stopped/offline-only requirements for this attempt; original A17, bridge, Lightning, OID, timestamp/payload, ExecIDs and cache comparisons remain literal historical results. The reset does not establish their causes.
+
+Exclusive evidence: `server/.venv/am03-fresh-f8dfbeca239447729df421311beadbad/`. Branch `phase-03/plan-02`, HEAD/index and all pre-existing changes protected. Docker context `desktop-linux`; entry has no Atlas images/containers/network, both positively Compose-labeled Atlas volumes, one unrelated stopped Lightning container/image, three Lightning volumes and four shared/unrelated networks. Fresh cache entry is **34** records, not the historical 102. No full prior runtime dependency freeze was found in targeted private evidence; the authorized fresh-resolution fallback was used. No old one-time controller was rerun.
+
+### Actual reconstruction and failures
+
+`reconstruct.py` uses original Compose/Dockerfile/env with process-local PostgreSQL/Qdrant digest references. Qdrant pull passed. PostgreSQL pull first failed CloudFront DNS, then passed on one bounded transfer retry after host DNS resolved. Digests retained: PostgreSQL18.6 `sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42`; Qdrant1.20.2 `sha256:d277592721d2e3b73f9b797b53cf05e6a5bb2134f6d13fdbda4ca51782afbcac`.
+
+Three normal-network builds used existing cache, without --no-cache, no offline probe and no tracked configuration edit. First failed at Debian DNS/apt100 (record ivivlx1kco3v6hs450on2iw6l). Second completed OS installation then failed pinned Torch transfer with read timeout (b58ru0wuome6060sv5ct5fnht). Final completed pinned Torch/torchvision and fresh requirement installation, then failed Docling RapidOCR download from `cdn-lfs-cn-1.modelscope.cn` with read timeout at 3.89/20.3MB (sgq2rzaviw0c4p8uwjnfdrmwv). The normal Dockerfile resolved python:3.12-slim digest `5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`; base/OS/Torch/requirement layers were retained as available build cache. Final requirement-install log records resolved versions including docling2.157.0 and transformers5.27.0; no complete runtime freeze or runnable image exists. BGE build step was not reached. All logs and literal exits remain. No acceptance deadline was increased; these were build/network retries, not fabricated acceptance.
+
+Only `atlas-postgres-1` and `atlas-qdrant-1` were recreated, using retained `atlas_postgres_storage:/var/lib/postgresql` (PGDATA `/var/lib/postgresql/18/docker`) and `atlas_qdrant_storage:/qdrant/storage`. Both healthy. New container IDs: PG `a5e15b5bee83f110aae41fe3fdbd5c34ba5101a8a7b6a35975cb558b734f5c4c`; Qdrant `1a1b48939c516eab6b0a72eb10ab807db0b9ab52679c20ec0297ad405a434dcc`. Only missing configured Atlas network was created: `08d60ca32e56eb20f07f1711bb5eea3f6abe3c079a3d671492079fc4dbf83c8f`. No Atlas resource was removed by this execution; owner deletion preceded entry. Normal server stayed absent.
+
+### Recovery assets and authorized data reset
+
+Private pre-reset PG custom archive, global-role definitions/privileges, full native catalog/count inventory and supported Qdrant collection snapshot/configuration/aliases captured before reset. PG archive TOC verified and full restore SQL rendered to /dev/null without execution; all Qdrant snapshot tar members read. Existing AM02 recovery artifact and all historical backups/evidence remain exact. Backups are outside Docker-managed storage; contents/credentials are not tracked.
+
+| Private file under execution directory   |   Bytes | SHA-256                                                            |
+| ---------------------------------------- | ------: | ------------------------------------------------------------------ |
+| `pre-reset-globals.sql`                  |     665 | `6fe723c3b7ffcb446a4f5b9dacc3297b0360b12b5fb9fa95228041e3170a8f73` |
+| `pre-reset-state.json`                   |   51572 | `0094794ce772dcac63a6978799be7e5de2828d8f7d5c5ab7d0ff8ef81ff9fe4c` |
+| `pre-reset.dump`                         |   19096 | `229a8e7e8ebb0a622d686e0d4710a3ec5baa35f3e1308865717cfe2f3c161111` |
+| `qdrant-pre-reset-atlas-chunks.snapshot` | 1345024 | `d18258f5ca2ee2f8a030fa0d837e3d527360dcad6c241bfe3afc2cc69fcd88ee` |
+| `post-reset-recovery.dump`               |   19096 | `e5b3ce98413c51401c624d1183359c61c7fb9448c9ec5e1dd90440f2c82836e2` |
+
+Actual normal database `atlas`, existing revision `0003_projects`, exact eight application tables plus alembic_version were confirmed. Existing native metadata comparator passed before destruction. Writers were absent. Transaction used explicit eight-table ACCESS EXCLUSIVE locks, deleted project_files/project_folders/projects/sessions/verifications/files, leaf-first folders, then users; preserved all definitions/constraints/indexes/roles/database/revision/volumes, no integrity bypass. Qdrant filtered point deletion used wait=true, required completed response and an independent exact zero count. Only positively configured `atlas-chunks` collection was reset; definitions/vector1024/cosine/indexes/aliases retained.
+
+Every table and the collection already contained **zero** records/points before deletion. The owner-authorized destructive operation was executed; observed deleted row/point total is zero. It is not a preservation waiver or restoration of historical data. `empty-baseline-state.json` is the authoritative new baseline, exact at final. `post-reset-recovery.dump` is a validated recovery capture, **not Gate 2 PASS**; no restore was executed.
+
+### Fresh local verification and tooling disposition
+
+Production review confirms six operations, auth-before-validation, owner-scoped privacy, composed live DTOs, bounded reads, processing/ready eligibility, deleting duplicate409, actual empty201/204 mapping, idempotent removals, timestamp isolation, Project→File locks, commit/rollback, native composites and narrow PUT CORS. No production change made. Corrected indirect lock chains, relation::bigint observation and frozen timestamp-safe recorder remain; original10/25/30-second deadlines unchanged. Fresh native/matrix copies change only resource/evidence references; seven actual adapted-tooling tests pass. Prepared verify.py was syntax/type checked but its runtime actions were NOT EXECUTED because no image exists; it is not accepted runtime evidence.
+
+| Fresh check                                                                              | Actual result                                                                                                                       |
+| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| focused test_35                                                                          | 38 PASS, zero failure/error/skip                                                                                                    |
+| test_01 and test_06 onward, including config                                             | 433 PASS, zero failure/error/skip; excludes02–05/tests.run                                                                          |
+| Historical actual recorder/consumer tests, imported without historical main/output       | 7 PASS, separate fresh log                                                                                                          |
+| Adapted actual recorder/consumer/entrypoint tests                                        | 7 PASS, zero failure/error/skip                                                                                                     |
+| Existing cached Pyright:20 affected paths                                                | 0 errors/warnings                                                                                                                   |
+| Existing cached Pyright:four adapted tooling files and two reset/acceptance runner files | 0 errors/warnings                                                                                                                   |
+| Syntax/API/source/history/diff                                                           | PASS; exact30 source operations,24 inherited operations/27 schemas with sole D-AM03.07 delta; protected source/config/history exact |
+
+One confirmed verification-only corrective cycle was used: new static checker read a nonexistent flat enum instead of the actual anyOf file-error branch. Preserved `static.log` KeyError, inspected raw baseline shape, corrected only branch lookup and exact approved insertion position; full schema equality remains strict and passes (`static-02.log`, static-result.json). Original API regression test in433 suite also passes. No live assertion weakened. Budget: **one used, one remains**. The build transfer attempts are separately accounted and do not silently reset this budget.
+
+### Final preservation and unrun mandatory acceptance
+
+`stop_audit.py` passed exact post-reset catalog/count/config baseline, all five volume objects, source/configuration/history/HEAD/index, unrelated immutable configuration/images and shared networks. All **34** entry cache IDs retained, **46** final records; new build records and mutable accounting are recorded under current authority, not normalized to equality. Raw Docker inspection retained throughout; two consecutive bounded final PG/Qdrant inspections show no outstanding ExecIDs. No default-bridge identity delta during this attempt. Lightning untouched; independent runtime activity excluded. No temporary acceptance container/database/fixture was created. Datastores are left running healthy as authorized; normal server is absent because build failed.
+
+Packaged test count: **NOT RUN**. Direct/ordered native preflight and all six probes—duplicate File PUT, duplicate Folder PUT, Project-blocked File PUT, Project-blocked Folder DELETE, File-blocked File PUT, ordered Folder PUT/DELETE—are each **NOT RUN**. Gate1, Gate2 and Gate3 **NOT RUN**. Full isolated/normal matrices, normal deployment, deployed30-operation inventory and final server-image consolidation **NOT RUN**. A local source inventory cannot establish deployment. No production defect was identified by completed local checks, but model-transfer failure prevents genuine immutable/native acceptance.
+
+### Independent fresh A01–A26 reconciliation
+
+Historical checkbox dispositions below the Amendment contract remain unchanged historical evidence. This table/private acceptance-ledger.json governs fresh acceptance; no prior partial pass substitutes for unrun current checks. Criterion definitions remain exact.
+
+| Criterion | Fresh disposition                                | Evidence / remaining boundary                                                                                                                                                                |
+| --------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A01       | PASS local boundary                              | Fresh focused/full tests, affected typing, syntax, exact 30-operation/API compatibility, source review and unchanged protected inputs; no fresh native claim.                                |
+| A02       | PASS local boundary                              | Fresh focused/full tests, affected typing, syntax, exact 30-operation/API compatibility, source review and unchanged protected inputs; no fresh native claim.                                |
+| A03       | PASS local boundary                              | Fresh focused/full tests, affected typing, syntax, exact 30-operation/API compatibility, source review and unchanged protected inputs; no fresh native claim.                                |
+| A04       | PASS local boundary                              | Fresh focused/full tests, affected typing, syntax, exact 30-operation/API compatibility, source review and unchanged protected inputs; no fresh native claim.                                |
+| A05       | PASS local boundary                              | Fresh focused/full tests, affected typing, syntax, exact 30-operation/API compatibility, source review and unchanged protected inputs; no fresh native claim.                                |
+| A06       | PASS local boundary                              | Fresh focused/full tests, affected typing, syntax, exact 30-operation/API compatibility, source review and unchanged protected inputs; no fresh native claim.                                |
+| A07       | PASS local boundary                              | Fresh focused/full tests, affected typing, syntax, exact 30-operation/API compatibility, source review and unchanged protected inputs; no fresh native claim.                                |
+| A08       | PASS local boundary                              | Fresh focused/full tests, affected typing, syntax, exact 30-operation/API compatibility, source review and unchanged protected inputs; no fresh native claim.                                |
+| A09       | PASS local boundary                              | Fresh focused/full tests, affected typing, syntax, exact 30-operation/API compatibility, source review and unchanged protected inputs; no fresh native claim.                                |
+| A10       | SATISFIED by existing review/current authority   | Prior human review retained; latest owner expressly authorizes conditional continuation without a repeated local STOP.                                                                       |
+| A11       | PASS reset entry boundary                        | Explicit superseding authority, branch/index/source/history/resource inventory, exclusive private ledger, retained-volume ownership and validated recovery assets before reset.              |
+| A12       | NOT RUN fresh                                    | No complete server image. Historical passes/failures remain historical and do not substitute for fresh required acceptance.                                                                  |
+| A13       | NOT RUN fresh                                    | No complete server image. Historical passes/failures remain historical and do not substitute for fresh required acceptance.                                                                  |
+| A14       | NOT RUN fresh                                    | No complete server image. Historical passes/failures remain historical and do not substitute for fresh required acceptance.                                                                  |
+| A15       | NOT RUN fresh                                    | No complete server image. Historical passes/failures remain historical and do not substitute for fresh required acceptance.                                                                  |
+| A16       | NOT RUN fresh                                    | No complete server image. Historical passes/failures remain historical and do not substitute for fresh required acceptance.                                                                  |
+| A17       | NOT RUN fresh                                    | No complete server image. Historical passes/failures remain historical and do not substitute for fresh required acceptance.                                                                  |
+| A18       | NOT RUN fresh                                    | No complete server image. Historical passes/failures remain historical and do not substitute for fresh required acceptance.                                                                  |
+| A19       | PARTIAL; Gate 2 NOT RUN                          | Actual normal target, native exact eight-table metadata, revision, pre/post-reset recovery archives and globals validated; required chronological Gate 2 awaits Gate 1.                      |
+| A20       | NOT RUN fresh                                    | No complete server image. Historical passes/failures remain historical and do not substitute for fresh required acceptance.                                                                  |
+| A21       | NOT RUN fresh                                    | No complete server image. Historical passes/failures remain historical and do not substitute for fresh required acceptance.                                                                  |
+| A22       | NOT RUN fresh                                    | No complete server image. Historical passes/failures remain historical and do not substitute for fresh required acceptance.                                                                  |
+| A23       | NOT RUN fresh                                    | No complete server image. Historical passes/failures remain historical and do not substitute for fresh required acceptance.                                                                  |
+| A24       | PARTIAL                                          | Empty baseline/catalog/configuration exact, all volumes/cache IDs/history/shared immutable resources retained, execs settled, datastores healthy; normal server absent because build failed. |
+| A25       | PASS current incomplete-execution reconciliation | Nine artifacts reviewed; seven updated, client/RAG exact justified no-ops; original definitions/checkmarks and all historical evidence retained. VERIFIED closure not claimed.               |
+| A26       | NOT SATISFIED                                    | No runnable candidate or packaged/native/deployment acceptance; Amendment remains IMPLEMENTED.                                                                                               |
+
+Nine-artifact review: root/server AGENTS, PHASE, PLAN, Amendment current notes/control updated with actual new state; this CONTEXT and MANUAL append authority/procedure/results. Client AGENTS exact no-op: no routes/auth/transport/UI changes and Project UI deferred. RAG SKILL exact no-op: retrieval/filtering/provenance/citations/SSE/provider/limits unchanged; no Project Ask. Documentation ledger contains entry/final hashes and criterion-definition checks.
+
+**STOP — required online server build failed at RapidOCR CDN download after bounded retries. Reset/local verification and scoped preservation complete; no runnable candidate or fresh runtime gate. Amendment01 VERIFIED; Amendment02 VERIFIED with existing recorded disposition; Amendment03 IMPLEMENTED; PLAN_02/PHASE_03 BUILDING. No Amendment04, Git mutation or further autonomous build retry.**
+
+Final audit correction (same fresh execution): initial version capture incorrectly passed the Qdrant root response through the collection result-envelope adapter (KeyError: result). Original literal failure retained in final-audit-failure.log and tool transcript. Changed only final version capture to read the actual root response object directly; no acceptance assertion changed. This consumes the second bounded verification-only cycle: two used, zero remain. Earlier one-remaining statements above record the preceding checkpoint, not a reset budget. Build remains failed; no packaged/native gate or deployment is inferred.
+
+## Amendment03 — 2026-12-10 — Owner-authorized server retry failed again
+
+Owner instruction: retry the server build and continue the accepted plan. One new original-Compose/Dockerfile online build was attempted, without --no-cache, reset repetition, config/dependency/model edits or Git mutation. Fresh exclusive evidence: server/.venv/am03-retry-2f9870867bb94bb993a8f39713306a22/. Prior evidence/backups retained. Expected phase-03/plan-02 branch, HEAD/index and source/configuration/test hashes confirmed. Existing PostgreSQL18.6/Qdrant1.20.2 remain healthy on retained volumes/network; exact empty normal catalog/rows/globals and Qdrant definitions/counts match the authoritative post-reset baseline. Applicable prior38/433/7 local checks have explicit exact-input reuse provenance, not fresh test-count claims.
+
+Actual build: exit1, BuildKit record k57ezfuyzaqmtiy656gu5qn1b. Cached dependency layers reused; RapidOCR download from cdn-lfs-cn-1.modelscope.cn again failed with read timeout at4.21/20.3MB. Full build.log/result retained. No runnable image produced. Packaged acceptance, direct/ordered preflight, all six concurrency probes, isolated/normal matrices, Gates1–3, normal deployment and consolidation remain NOT RUN. Source has30 operations; no deployed inventory exists.
+
+Tooling checks: copied recorder/consumer assertions ran7 OK through local_checks.py, but process exit1 on exclusive output collision with an explicitly copied reused tooling-fresh-result.json. Preserve actual seven-test log and reused report; do not label that process PASS. Standalone unittest discovery then failed ModuleNotFoundError: completion_telemetry, establishing a required validator dependency missing from the copied tools. No dependency/import-path repair applied; two prior verification-only cycles remain used, zero available. Six-file cached Pyright reports0 errors/warnings but does not prove runtime imports. These literal failures remain in tool transcript/tooling-current.log. No native action was attempted. The preparatory documentation writer also failed before any writes on a CRLF-only assumption; its failure remains in the transcript, and actual documentation was updated directly rather than rerunning it.
+
+Preservation: finish.py passed exact empty full datastore fingerprint, source/history and volume/image objects, then its literal comparator FAILED on bridge runtime Containers/Status. The initial snapshot was during the authorized build: one endpoint/IPAM usage4 became no endpoint/usage3 afterward. Persistent bridge configuration/ID/Created and other networks are exact. Current owner policy explicitly records expected endpoint/accounting changes without independently blocking on them. Original FAILED comparator/raw objects retained in finish.log/network-disposition.json; no historical discrepancy cause inferred or network modified.
+
+A separate all-in-progress-cache-ID assertion also FAILED: four source/mount records created during this build were absent afterward (cache-final-observation.json). Independently comparing the prior quiescent46-record inventory proves all46 protected IDs and stable CreatedAt/Type/Parents/Description retained, with46 final. The in-build snapshot had47 records and is not relabeled equal. No prune/cache repair occurred. Final read-only checks prove zero temporary verification databases, two consecutive inspections without outstanding ExecIDs, healthy datastores, exact source/config/history/HEAD/index and all891 historical files unchanged. Lightning untouched. No acceptance fixtures/server/database were created; no fixture cleanup necessary.
+
+A01–A26 reconciliation retains the preceding fresh ledger boundaries: A01–A11 existing local/reset-entry evidence; A12–A18/A20–A23 fresh packaged/native/deployment NOT RUN; A19/A24 partial; A25 this failed continuation documented; A26 unsatisfied. No historical pass substitutes for a fresh gate. All26 Amendment/26 PLAN/19 PHASE definitions/checkmarks retained. Root/server AGENTS, PHASE, PLAN and Amendment receive latest notes; CONTEXT/MANUAL append actual procedure/results. Client AGENTS and RAG SKILL are exact reviewed no-ops: routes/auth/transport and retrieval/provenance/citations/SSE/provider/limits unchanged; Project UI/Ask deferred.
+
+STOP: repeated mandatory model-transfer failure prevents server build; standalone validator dependency also unresolved with zero correction cycles. Amendment01 VERIFIED; Amendment02 VERIFIED with existing disposition; Amendment03 IMPLEMENTED. PLAN_02/PHASE_03 BUILDING. No Amendment04, new reset, new backups, further build attempt or Git mutation.
+
+## Amendment03 — 2026-12-10 — D-AM03.08 and dependency alignment; Python compatibility STOP
+
+Owner approved adoption of the successful image dependency baseline, exact D-AM03.08, aligned local checks, cached server-only reconstruction and conditional Gates1–3. No Amendment04/Git mutation/reset/datastore recreation. Two **fresh** bounded verification-only correction cycles are authorized for this continuation; zero used. Historical two cycles and validator-packaging correction remain consumed, never silently reset. Each future repair must establish cause, retain literal failure, pass focused tests, preserve assertions/deadlines and prove exact cleanup.
+
+The owner explicitly accepts missing cache IDs `6jhkydzhxg31pban2e7gy5xtt` and `zgmf8sd8jy6xsg5zyj9t2meuu` as a narrow preservation exception. Original failed comparison/raw inventories remain in `server/.venv/am03-nocache-2a084a56d0dc45fb8610583a2df62266/`; no cause is inferred, and no claim that all records survived is made. Cache inventory previously46→54 with two missing original IDs. No prune occurred. Existing runtime-metadata/default-bridge/Lightning policies retained; no shared-resource operation authorized.
+
+Historical build continuation now recorded: one owner-approved no-cache attempt failed RapidOCR CDN timeout (4.68/9.47MB, BuildKit pbwr8bq2vqpqsgico5824cz5n). The next owner-approved cached attempt **succeeded**, including RapidOCR and BGE-M3. Evidence `server/.venv/am03-cached-b892e367c66e401f879b2eb8442a0e27/`. Reference image `sha256:a28cd6d59c32a0413f8d6a54d10630b5b6714927e2bf3b94b6a27b9b41468464`, retained as `atlas-server:am03-2a084a56d0dc45fb8610583a2df62266`. Its complete packaged433 selection ran:432 passed,1 failure,0 errors/skips,30 operations. Failure was the exact FileUpload schema `format: binary` addition, not native acceptance. Original log remains literal. The original fixture and all other earlier failures/decisions stay unchanged.
+
+Fresh exclusive alignment namespace: `server/.venv/am03-align-a9268ccb5b2d45e685c5e3a4f5c19e8e/`. Expected branch `phase-03/plan-02`, pre-existing edits/HEAD/index and historical files captured. Actual configured normal PG database atlas, revision0003_projects, exact8-table schema/zero application rows and Qdrant atlas-chunks definitions/zero points match the authoritative empty baseline. No datastore reset or fixture write occurred.
+
+### Exact cause, pins and approved contract
+
+Direct inspection of the reference image establishes **FastAPI0.166.0 UploadFile.**get_pydantic_json_schema\*\*\*\* explicitly returns `type:string`, `format:binary`, `contentMediaType:application/octet-stream`. Local FastAPI0.162.0 omits format. Pydantic versions differ too, but the added attribute is directly authored by FastAPI, not inferred from version coincidence. D-AM03.08 adopts only `FileUpload.properties.file.format="binary"`; D-AM03.07 remains the exact three error-enum additions. Complete inherited operation/schema comparisons remain strict. `test_26_api.py` adds FileUpload to the exact changed-schema set and transforms only this property on a deep copy; original captured fixture hash is unchanged. No production application code, migrations, model identifiers, Compose or Dockerfile changed.
+
+`server/requirements.txt` now pins every existing direct production dependency to the reference inventory, retaining psycopg[binary], and explicitly pins Starlette/pydantic-core. Test requirements pin existing HTTP/Pillow/PPTX versions to the image and add its existing httpx2 test transport; reportlab is unchanged because absent from the production image. A private complete reference constraint inventory bounds local dependency resolution. These are candidate baseline versions, not a claim that aligned local or full runtime acceptance has passed.
+
+| Package              | Installed local at entry | Pinned reference target |
+| -------------------- | ------------------------ | ----------------------- |
+| fastapi              | 0.162.0                  | 0.166.0                 |
+| uvicorn              | 0.54.0                   | 0.56.0                  |
+| pydantic             | 2.14.1                   | 2.14.4                  |
+| starlette            | 1.10.0                   | 1.10.0                  |
+| pydantic-core        | 2.50.1                   | 2.50.5                  |
+| python-dotenv        | 1.2.4                    | 1.2.4                   |
+| email-validator      | 2.3.0                    | 2.4.0                   |
+| python-multipart     | 0.0.32                   | 0.0.34                  |
+| docling              | 2.143.0                  | 2.157.0                 |
+| rapidocr_onnxruntime | 1.2.3                    | 1.4.4                   |
+| transformers         | 5.21.0                   | 5.27.0                  |
+| FlagEmbedding        | 1.4.2                    | 1.4.2                   |
+| qdrant-client        | 1.20.0                   | 1.20.0                  |
+| google-genai         | 2.33.0                   | 3.9.0                   |
+| alembic              | 1.20.1                   | 1.20.1                  |
+| SQLAlchemy           | 2.1.6                    | 2.1.10                  |
+| psycopg              | 3.3.6                    | 3.3.10                  |
+| PyJWT                | 2.15.1                   | 2.15.1                  |
+| argon2-cffi          | 25.1.0                   | 25.1.0                  |
+
+Test targets: httpx0.28.1→0.29.0, httpx2 absent→2.18.1, Pillow13.0.0 unchanged, python-pptx1.0.2 unchanged. Torch/torchvision declarations remain unchanged (Linux CPU2.14.1+cpu/0.29.1+cpu; platform-specific local public versions differ in wheel suffix). No unrelated package upgrade was executed.
+
+### Literal installation failure and partial checks
+
+Local command: existing venv `python -m pip install --upgrade --upgrade-strategy eager -r server/requirements.txt -r server/tests/requirements.txt -c <fresh-private>/reference-constraints.txt`, log dependency-install.log. Exit1 during resolution: RapidOCR1.4.4 has no matching distribution for Python3.14. Authoritative PyPI release metadata and pip version-filter checks independently confirm **requires_python >=3.6,<3.13**; the sole installed interpreter is C:\Python314\python.exe. The image is Python3.12. No dependency install/uninstall occurred: full before/after local package inventories are exact; local pip check passes. Do not bypass Requires-Python, downgrade the accepted package or silently provision another runtime. The approved plan explicitly requires STOP when a new runtime is needed.
+
+Fresh partial checks: **62 PASS** in the unchanged reference image for updated test_26_api/test_23_files/test_35_project_membership,0 failures/errors/skips, fake settings/offline/network-none/read-only tests/no application-source overlay. This is neither aligned-local acceptance nor a rebuilt-image complete packaged pass. **7 PASS** private recorder/consumer tests; eight-file cached Pyright0 errors/warnings;191 Python files parse. Original corrected indirect lock-chain/OID/recorder timestamp/payload behavior remains. Reference image pip check passes and model-content manifest is privately retained. Relevant logs/reports and dependency inventory remain private.
+
+Aligned complete deterministic selection, fresh complete packaged selection, new server build, native direct/ordered preflight, all six probes, isolated/normal functional matrices, Gates1–3, fresh chronological Gate2 backup, promotion and consolidation are **NOT RUN**. No fixture or temporary acceptance database/server was created. Existing normal datastores remain healthy; normal server absent; reference candidate retained. No source inventory or reference62-test pass is represented as deployed acceptance.
+
+### Independent current A01–A26 ledger
+
+Historical criterion definitions/checkmarks remain preserved; this ledger describes fresh acceptance and does not promote any old failed/unrun check.
+
+| Criterion | Current boundary                                                                                               |
+| --------- | -------------------------------------------------------------------------------------------------------------- |
+| A01       | PARTIAL — implementation retained; reference-image62 tests pass; aligned local acceptance incomplete           |
+| A02       | PARTIAL — implementation retained; reference-image62 tests pass; aligned local acceptance incomplete           |
+| A03       | PARTIAL — implementation retained; reference-image62 tests pass; aligned local acceptance incomplete           |
+| A04       | PARTIAL — implementation retained; reference-image62 tests pass; aligned local acceptance incomplete           |
+| A05       | PARTIAL — implementation retained; reference-image62 tests pass; aligned local acceptance incomplete           |
+| A06       | PARTIAL — implementation retained; reference-image62 tests pass; aligned local acceptance incomplete           |
+| A07       | PARTIAL — implementation retained; reference-image62 tests pass; aligned local acceptance incomplete           |
+| A08       | PARTIAL — implementation retained; reference-image62 tests pass; aligned local acceptance incomplete           |
+| A09       | BLOCKED — Python3.14 cannot install approved RapidOCR1.4.4; aligned full suite NOT RUN                         |
+| A10       | SATISFIED existing review and explicit conditional continuation authority                                      |
+| A11       | PASS entry boundary — fresh resource/source/history and exact empty datastore baseline                         |
+| A12       | NOT RUN fresh alignment continuation — no rebuild or native acceptance                                         |
+| A13       | NOT RUN fresh alignment continuation — no rebuild or native acceptance                                         |
+| A14       | NOT RUN fresh alignment continuation — no rebuild or native acceptance                                         |
+| A15       | NOT RUN fresh alignment continuation — no rebuild or native acceptance                                         |
+| A16       | NOT RUN fresh alignment continuation — no rebuild or native acceptance                                         |
+| A17       | NOT RUN fresh alignment continuation — no rebuild or native acceptance                                         |
+| A18       | NOT RUN fresh alignment continuation — no rebuild or native acceptance                                         |
+| A19       | PARTIAL — prior protected backups retained; chronological fresh Gate2 NOT RUN                                  |
+| A20       | NOT RUN fresh alignment continuation — no rebuild or native acceptance                                         |
+| A21       | NOT RUN fresh alignment continuation — no rebuild or native acceptance                                         |
+| A22       | NOT RUN fresh alignment continuation — no rebuild or native acceptance                                         |
+| A23       | NOT RUN fresh alignment continuation — no rebuild or native acceptance                                         |
+| A24       | PARTIAL — current preservation checks; no final deployed service state; narrow two-cache-ID exception accepted |
+| A25       | Current incomplete-execution documentation reconciled; closure evidence incomplete                             |
+| A26       | NOT SATISFIED — mandatory aligned local, rebuilt packaged and native/deployment gates incomplete               |
+
+Nine documents reconciled: current top notes in root/server AGENTS, PHASE, PLAN and Amendment; D-AM03.08 added to the Amendment decision ledger; this CONTEXT and MANUAL append actual reproducible results. Client AGENTS and RAG SKILL are exact reviewed no-ops: no client/RAG implementation or contract changed; Project UI/Ask deferred. All original criterion definitions,26 PLAN and19 PHASE IDs and historical decisions/failures are retained.
+
+**STOP — approved RapidOCR baseline cannot be installed under local Python3.14. A supported development runtime (prefer Python3.12 to match the image) requires separate resolution before aligned Stage01 can pass. Amendment01 VERIFIED; Amendment02 VERIFIED with existing disposition; Amendment03 IMPLEMENTED; PLAN_02/PHASE_03 BUILDING.**
+
+Final read-only preservation audit PASS: exact authoritative empty full PG/catalog/globals/Qdrant baseline; protected container configurations, images, all5 volumes and shared persistent network configuration retained; all54 current-entry cache records retained (54 final), without claiming survival of the two earlier owner-excepted missing IDs. Lightning untouched. Two consecutive raw PG/Qdrant inspections have no outstanding ExecIDs; no temporary verification database/container or normal server. Reference model-content manifest covers163 files; reference image pip check PASS. Source/config/migrations/private history preserved except explicitly approved dependency/test/document changes; original fixture exact and CONTEXT/MANUAL historical byte prefixes intact. No Git mutation.
+
+One newly authorized verification-only correction cycle was used: final inventory helper had already saved alignment-final-containers-raw.json, then its all-container consumer selected the same exclusive name and raised FileExistsError. Original literal failure/partial evidence preserved; no overwritten file or datastore mutation. Confirmed cause from actual helper outputs. New closure.py separates closure-inventory-_ helper names from closure-all-_ resource names. A focused test invokes actual read-only inventory/fingerprint helpers with an observing recorder and proves all helper/consumer names disjoint and absent before execution; test PASS. Corrected script syntax/Pyright0 errors/warnings PASS; bounded final preservation audit PASS. No assertion/deadline weakened, no native acceptance retried. Budget now1 used/1 remains; earlier zero-used statements describe the preceding checkpoint. A documentation helper also encountered a default-Windows-decoding UnicodeDecodeError before writes; explicit UTF-8 and insertion into saved original bytes preserved the Amendment's original historical content. Literal tool failures remain in transcripts.
+
+Final disposition unchanged: supported local runtime prerequisite unresolved; aligned full deterministic/rebuilt packaged/native probes/Gates1–3 NOT RUN. Amendment03 IMPLEMENTED; AM01/AM02 retain VERIFIED; PLAN_02/PHASE_03 BUILDING.
+
+## Amendment03 — 2026-12-10 — Existing image: Gates1–3 PASS; final independent consumer STOP
+
+**Superseding authority:** owner approved Windows Python3.14.7 only as external HTTP/SQL verifier and immutable image Python3.12.16 for application checks. No image build, runtime/dependency installation, host production alignment or datastore reset. Earlier local-RapidOCR STOP is superseded as a Stage02 prerequisite; no claim of host production compatibility. Preserve .venv/history. Owner accepts only embedded requirements.txt text mismatch: image has older unpinned text, repository documents installed versions.106-file inventory is otherwise exact; all19 installed production pins match. D-AM03.07+D-AM03.08 remain the only schema deltas; original fixture unchanged. Prior two-cache-ID exception and runtime/bridge/Lightning policies retained.
+
+**First fresh run:** server/.venv/am03-current-2874861173e041f78829865041337348/. Source/HEAD/index/history/resource and exact empty normal datastore baseline PASS. Host actual-tooling7 PASS, cached affected/private Pyright0 errors/warnings, syntax/diff and5 standalone imports PASS. Full immutable selection433 PASS,0 failures/errors/skips (includes38 membership tests); test01+06 onward/config, excludes02–05/tests.run. Fake settings/offline/network-none/read-only tests/config/no app overlay. Exact30 operations, inherited24 operation documents/27 schemas except07+08. Image pip check PASS.
+
+First native direct+ordered preflight child PASS and exact cleanup, but parent consumer raised literal ModuleNotFoundError: No module named tests. Cause: child inserts ROOT/server, parent did not. Original controllers/logs/ledgers/results/traceback preserved. Exact run-owned temporary server/DB removed and full normal fingerprint unchanged. The final available bounded verification-only correction adds server import path to a fresh parent. Standalone subprocess strictly consuming actual prior preflight evidence, seven tooling tests and private Pyright/syntax PASS. Assertions/deadlines/production unchanged. **Zero correction cycles remain**, no budget reset.
+
+**Fresh retry:** server/.venv/am03-final-175245cdf90d4f03b1f5e537e5ac5e68/. New resource and fixture/evidence namespace. Image ID and every production/test input exactly match the433-test run; package reuse has explicit hashes/provenance, not a second433-test claim. Fresh tooling7 and standalone parent-consumer test PASS.
+
+Disposable atlas_projects_verify_175245cdf90d4f03b1f5e537e5ac5e68 absent-before; existing chain0003 applied only there. Actual image production entrypoint/lifespan/loopback18003, native schema/health and actual DB verified before fixtures. Corrected direct+ordered preflight PASS and all six strict probes PASS:
+
+| Probe                              | Result |
+| ---------------------------------- | ------ |
+| duplicate-files                    | PASS   |
+| duplicate-folders                  | PASS   |
+| project-files-PUT                  | PASS   |
+| project-folders-DELETE             | PASS   |
+| file-files-PUT                     | PASS   |
+| project-folders-PUT-ordered-DELETE | PASS   |
+
+Native independent session/worker/blocker identities, raw numeric-OID lock observations, direct/indirect ordered blocking, controlled releases, commit ordering, empty HTTP outcomes and final row/timestamp assertions retained. Original10/25/30-second bounds unchanged; frozen timestamp-safe recorder/strict consumer PASS. Full isolated matrix **898 assertions PASS**, including auth/ownership/privacy/DTOs/complete lists/eligibility/idempotence/live metadata/timestamps/reference isolation/CORS/Project deletion/last-link removal/Drive/Ask exact fallback+empty citations+done SSE. No provider generation/Qdrant writes. Exact full-row cleanup and temporary container/database absence; full normal PG/globals/schema/Qdrant fingerprint exact. **Gate1 PASS**.
+
+**Gate2 PASS:** actual normal atlas identity/revision0003/schema/eight empty tables/Qdrant preserved config+zero. Fresh custom PG archive and globals/readiness metadata; TOC and full SQL render validate readability without restore. Prior pre-reset/Qdrant/AM02 recovery assets retained under protected history hashes. Private assets in final namespace:
+
+| File                               | Bytes | SHA256                                                           |
+| ---------------------------------- | ----: | ---------------------------------------------------------------- |
+| post-reset-normal.dump             | 19096 | f8ff8a376eb26126ae771c4e7be76fb9b96a82205a9d6ff45b7a3286dfadd0f7 |
+| normal-globals.private.sql         |   665 | eb7b00ec35cab5f5f335ff388aa599f6ae5e0eb08333972634e0bffbb2df6bea |
+| readiness-fingerprint.private.json | 15152 | 7280006e9add726efb41b8f2aa39cb10133399b4dd516378420e3b0d4975bc67 |
+
+**Deployment/Gate3 PASS:** same accepted image sha256:a28cd6d59c32a0413f8d6a54d10630b5b6714927e2bf3b94b6a27b9b41468464 tagged latest; normal container 93cdef2931f1789b5fc9967c06c60c89ea30f035571b3765cf0b44059b60a08e created with Compose --no-deps --no-build --pull never. PG/Qdrant unchanged; actual production startup/normal target/health verified. Normal matrix **898 assertions PASS** and30 deployed operations; exact full-row cleanup and full normal fingerprint equality before Gate3 PASS. Then only3 allow-listed aliases removed: atlas-server:am03-175245cdf90d4f03b1f5e537e5ac5e68, atlas-server:am03-2874861173e041f78829865041337348, atlas-server:am03-2a084a56d0dc45fb8610583a2df62266. Exact image-ID checks, no force/prune/build. Sole latest image/tag and one normal server retained; services healthy, old datastore containers/images/all5 volume objects preserved, Lightning untouched.
+
+**Final audit STOP:** original final_preservation.py full raw-image comparator literally FAILED on RepoTags and Metadata.LastTagTime. Exact diagnosis: authorized consolidation tags, timestamp bounded between Gate2 and normal-create result, all immutable fields exact. Original controller/comparison retained unchanged/not rerun. Runtime timestamp disposition uses existing owner policy; no new content exception or historical causation claim. Continuing still-unexecuted unchanged checks then raised **KeyError: Entrypoint**: image Config key omitted, container value null, Cmd equal. No repair applied because correction budget exhausted. Remaining final effective-environment/network/independent complete deployed-schema and final-consumer checks are NOT RUN; do not mark full final acceptance PASS.
+
+At STOP, independent safety observation proves exact normal empty PG/globals/schema/Qdrant fingerprint, native healthy normal services, no temporary DBs, source/history and backup hashes preserved, two consecutive raw inspections with no outstanding ExecIDs,54 current-entry cache IDs→54 final with zero additional missing IDs. Earlier two missing IDs remain only accepted exception, cause unestablished. All5 volume/protected-container comparisons passed before final consumer failure. No unsafe fixtures or rollback required; deployed healthy service retained.
+
+### Current independent A01–A26 ledger
+
+Historical checkboxes/definitions and all original failures remain; this ledger governs fresh evidence. Earlier A17 FAIL is not overwritten by the separate fresh all-six PASS.
+
+| Criterion | Disposition            | Evidence/boundary                                                                                        |
+| --------- | ---------------------- | -------------------------------------------------------------------------------------------------------- |
+| A01       | PASS approved boundary | fresh authority/branch/source/history inventories                                                        |
+| A02       | PASS approved boundary | 433 packaged DTO/OpenAPI checks and native matrices                                                      |
+| A03       | PASS approved boundary | coherent-read tests and native complete103-item lists                                                    |
+| A04       | PASS approved boundary | native eligibility/deleting/new/duplicate outcomes                                                       |
+| A05       | PASS approved boundary | native folder/idempotent removal semantics                                                               |
+| A06       | PASS approved boundary | rollback tests and observed native locks/timestamps                                                      |
+| A07       | PASS approved boundary | native auth/privacy/validation/CORS                                                                      |
+| A08       | PASS approved boundary | 30 operations and strict D-AM03.07+D-AM03.08 API checks                                                  |
+| A09       | PASS approved boundary | 433 deterministic container tests; host tooling/typing/syntax/diff                                       |
+| A10       | PASS approved boundary | explicit reviewed continuous execution authority                                                         |
+| A11       | PASS approved boundary | fresh exclusive normal empty baseline                                                                    |
+| A12       | PASS approved boundary | 106-file inventory; sole approved requirements text exception;19 installed pins;433 PASS                 |
+| A13       | PASS approved boundary | fresh disposable0003 native schema/startup/actual target                                                 |
+| A14       | PASS approved boundary | 898 isolated assertions                                                                                  |
+| A15       | PASS approved boundary | native idempotence/reference/last-link/timestamp checks                                                  |
+| A16       | PASS approved boundary | native security/transport matrix                                                                         |
+| A17       | PASS approved boundary | direct+ordered preflight and all6 independent-session lock probes                                        |
+| A18       | PASS approved boundary | isolated matrix, exact cleanup and Gate1                                                                 |
+| A19       | PASS approved boundary | fresh validated protected dump/globals and Gate2                                                         |
+| A20       | PASS approved boundary | accepted same image latest/only normal server created                                                    |
+| A21       | PASS approved boundary | 898 normal assertions,30 operations and health                                                           |
+| A22       | PASS approved boundary | exact full-row/fingerprint cleanup and Gate3                                                             |
+| A23       | PASS approved boundary | 3 allow-listed tags removed; sole latest and one server                                                  |
+| A24       | PARTIAL                | Final independent preservation consumer incomplete after Entrypoint KeyError; no retry authority remains |
+| A25       | PARTIAL                | Actual current evidence/STOP documentation reconciled; closure incomplete                                |
+| A26       | NOT SATISFIED          | Mandatory final independent checks incomplete; no VERIFIED promotion                                     |
+
+Nine artifacts reviewed: root/server AGENTS, PHASE, PLAN, Amendment current notes/control updated; CONTEXT/MANUAL append actual procedure/results; client/RAG exact no-ops because no client or RAG implementation/contracts changed. All26 Amendment/26 PLAN/19 PHASE definitions and historical prefixes retained. No Git mutation/AM04.
+
+**AM01 VERIFIED; AM02 VERIFIED with existing disposition; AM03 IMPLEMENTED despite Gates1/2/3 PASS, pending mandatory final independent preservation-consumer completion. PLAN_02/PHASE_03 BUILDING. One narrow optional-Entrypoint verifier correction plus remaining read-only checks needs new bounded authority; none is inferred.**
+
+## Amendment03 — 2026-12-10 — VERIFIED: final independent audit completed
+
+The owner explicitly approved one final bounded verifier correction and the read-only closure plan. This is continuation of Amendment03, not a new Amendment or unlimited retry budget. One additional specifically scoped cycle used, zero remains. No image build/install/reset/migration/fixture write/container replacement occurred in this closure. Healthy deployment unchanged; no Git mutation/Amendment04.
+
+Exclusive final audit: `server/.venv/am03-close-9291245459f4499fb49e4c30b5e74b5d/`. Original failed verifier, raw comparisons, optional-Entrypoint diagnosis and all preceding evidence remain byte-exact in `server/.venv/am03-final-175245cdf90d4f03b1f5e537e5ac5e68/`; earlier package/native-parent attempt is also preserved. Historical root/server/control snapshots are captured privately before refreshing current summaries. CONTEXT/MANUAL historical prefixes remain exact.
+
+### Exact correction, focused tests and executed final audit
+
+The verifier treats only an omitted Config.Entrypoint as null. Non-null argument arrays and Cmd still compare exactly; empty arrays are not silently normalized to null. Image comparison permits only the already-authorized candidate→latest tags and Metadata.LastTagTime correlated to original Gate2/promotion timestamps; all other image/configuration/metadata fields remain exact. Raw Docker inspections are retained. This does not broadly ignore runtime fields, weaken application assertions, change production code or infer historical discrepancy causes.
+
+Seven focused regression tests PASS: omitted/null equivalence; exact explicit entrypoints and invalid/mismatched values rejected; Cmd mismatch rejected; authorized tag/time changes accepted without mutating inputs; immutable image/configuration differences rejected; unrelated metadata and out-of-window time rejected; unauthorized tags rejected. Cached Pyright for comparator/tests/final audit0 errors/warnings, syntax PASS. Fresh outputs avoid every historical exclusive path.
+
+**Live final independent preservation audit PASS**, completing the previously unrun checks: actual production Cmd/effective Entrypoint and every approved Compose environment value match; native catalog/database/revision and complete empty baseline exact; protected original datastore/shared container/image/volume objects exact; unchanged persistent network configuration with only authorized normal-server endpoint;54 current-entry cache records retained; no temporary databases/containers; full24 inherited deployed operation documents and27 component schemas match except exactly D-AM03.07+D-AM03.08; exact30 operation inventory; native health; consecutive bounded raw inspections prove execs settled; backup hashes, source/private history and HEAD/index exact. Results: final-preservation.json, deployed-operation-inventory.json, image-runtime-policy-disposition.json and raw final inspections.
+
+### Complete acceptance evidence and retained qualifications
+
+No application tests or native gates were manufactured/relabelled. The actual no-build execution ran **433 packaged deterministic tests**, zero failures/errors/skips, including38 membership tests and OpenAPI/upload/config regressions. Test01+06 onward,02–05/tests.run excluded. Production image Python3.12.16, fake test settings/offline flags, --network none and read-only tests/config, no production application-source overlay. Host Windows Python3.14.7 serves only external HTTP/SQL probes and verifier tooling; no host production-dependency alignment claim. Existing source/test/image hashes establish exact provenance for reuse during the final-only audit. Actual recorder/consumer tooling7 PASS, standalone corrected parent-consumer test PASS; final correction adds7 focused PASS. Earlier62-test reference subset remains separately labelled historical, not added to a fabricated suite total.
+
+Fresh direct+ordered native preflight and **all6 concurrency probes PASS** with independent worker/blocker sessions, numeric relation OIDs, observed direct/indirect blocking chains, original10/25/30-second bounds, controlled commit ordering, empty201/204 outcomes, committed final rows and exact fixture cleanup. Full isolated functional matrix898 assertions PASS; exact temporary server/database cleanup and normal baseline preserve → Gate1 PASS. Fresh protected dump/globals/readability and normal readiness → Gate2 PASS. Same accepted image promoted/normal-only creation, full normal matrix898 assertions PASS and exact cleanup → Gate3 PASS before3 candidate aliases removed. Final independent audit now PASS, closing A24/A26.
+
+Approved dispositions remain explicit: (1) embedded requirements.txt retains earlier unpinned text, while all19 installed versions equal current pins and every other production file is exact; (2) prior missing cache IDs6jhkydzhxg31pban2e7gy5xtt and zgmf8sd8jy6xsg5zyj9t2meuu remain accepted narrow exception, literal failed comparison retained/cause unestablished, no claim all historical cache survived; (3) authorized tag/runtime timestamps and existing bridge/Lightning policies apply exactly as recorded. No new persistent configuration/data exception was introduced. Original A17/bridge/Lightning/OID/recorder/ExecIDs/network/build/schema/tooling failures retain literal historical dispositions. D-AM03.07 and D-AM03.08 are the sole approved inherited schema deltas.
+
+### Final resources, recovery assets and empty state
+
+| Normal service   | Container ID                                                     | Image ID                                                                |
+| ---------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| atlas-qdrant-1   | 1a1b48939c516eab6b0a72eb10ab807db0b9ab52679c20ec0297ad405a434dcc | sha256:d277592721d2e3b73f9b797b53cf05e6a5bb2134f6d13fdbda4ca51782afbcac |
+| atlas-server-1   | 93cdef2931f1789b5fc9967c06c60c89ea30f035571b3765cf0b44059b60a08e | sha256:a28cd6d59c32a0413f8d6a54d10630b5b6714927e2bf3b94b6a27b9b41468464 |
+| atlas-postgres-1 | a5e15b5bee83f110aae41fe3fdbd5c34ba5101a8a7b6a35975cb558b734f5c4c | sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42 |
+
+One current Atlas server image/tag `atlas-server:latest`, one normal server. Existing PG/Qdrant containers/images retained; all normal services running and native healthy. Both Atlas persistent volumes retained: atlas_postgres_storage mounted /var/lib/postgresql (PGDATA /var/lib/postgresql/18/docker), atlas_qdrant_storage mounted /qdrant/storage. All5 volume objects (including unrelated) exact. Atlas network ID `08d60ca32e56eb20f07f1711bb5eea3f6abe3c079a3d671492079fc4dbf83c8f` and persistent configuration retained; authorized normal-server endpoint recorded. Cache54→54, every current-entry ID retained, no prune. Lightning untouched. Three obsolete candidate tags and both attempts' temporary server/databases were previously removed with exact ownership checks; no temporary resources remain. Immutable image identity unchanged: `sha256:a28cd6d59c32a0413f8d6a54d10630b5b6714927e2bf3b94b6a27b9b41468464`.
+
+Normal database atlas remains0003_projects, exact eight-table native catalog/constraints/indexes/roles/privileges unchanged. Every application table contains0 rows. Qdrant atlas-chunks exact0 points,1024-dimensional cosine vectors/configuration/indexes/aliases unchanged. This preserves the owner-authorized post-reset empty baseline; no historical data restored. Native fixtures were fully ledgered and exactly removed.
+
+Fresh Gate2 recovery assets remain under the original final namespace and protected byte-identical copies are available in this audit namespace. Contents private; checksums verified:
+
+| Asset                              | Bytes | SHA256                                                           |
+| ---------------------------------- | ----: | ---------------------------------------------------------------- |
+| post-reset-normal.dump             | 19096 | f8ff8a376eb26126ae771c4e7be76fb9b96a82205a9d6ff45b7a3286dfadd0f7 |
+| normal-globals.private.sql         |   665 | eb7b00ec35cab5f5f335ff388aa599f6ae5e0eb08333972634e0bffbb2df6bea |
+| readiness-fingerprint.private.json | 15152 | 7280006e9add726efb41b8f2aa39cb10133399b4dd516378420e3b0d4975bc67 |
+
+Earlier validated pre-reset PostgreSQL/globals/Qdrant snapshots, post-reset recovery backup and AM02 recovery artifact remain unchanged under private historical hashes. No restore or new backup rehearsal required.
+
+### Independent final A01–A26 disposition
+
+Every criterion is independently mapped below; checkbox completion now reflects these fresh actual results. Original criterion wording is unchanged, and earlier unchecked/failed checkpoint snapshots remain preserved privately and chronologically.
+
+| Criterion | Disposition                           | Evidence                                                                                                                                                                                                                                                   |
+| --------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A01       | PASS approved boundary                | fresh authority/branch/source/history inventories                                                                                                                                                                                                          |
+| A02       | PASS approved boundary                | 433 packaged DTO/OpenAPI checks and native matrices                                                                                                                                                                                                        |
+| A03       | PASS approved boundary                | coherent-read tests and native complete103-item lists                                                                                                                                                                                                      |
+| A04       | PASS approved boundary                | native eligibility/deleting/new/duplicate outcomes                                                                                                                                                                                                         |
+| A05       | PASS approved boundary                | native folder/idempotent removal semantics                                                                                                                                                                                                                 |
+| A06       | PASS approved boundary                | rollback tests and observed native locks/timestamps                                                                                                                                                                                                        |
+| A07       | PASS approved boundary                | native auth/privacy/validation/CORS                                                                                                                                                                                                                        |
+| A08       | PASS approved boundary                | 30 operations and strict D-AM03.07+D-AM03.08 API checks                                                                                                                                                                                                    |
+| A09       | PASS approved boundary                | 433 deterministic container tests; host tooling/typing/syntax/diff                                                                                                                                                                                         |
+| A10       | PASS approved boundary                | explicit reviewed continuous execution authority                                                                                                                                                                                                           |
+| A11       | PASS approved boundary                | fresh exclusive normal empty baseline                                                                                                                                                                                                                      |
+| A12       | PASS approved boundary                | 106-file inventory; sole approved requirements text exception;19 installed pins;433 PASS                                                                                                                                                                   |
+| A13       | PASS approved boundary                | fresh disposable0003 native schema/startup/actual target                                                                                                                                                                                                   |
+| A14       | PASS approved boundary                | 898 isolated assertions                                                                                                                                                                                                                                    |
+| A15       | PASS approved boundary                | native idempotence/reference/last-link/timestamp checks                                                                                                                                                                                                    |
+| A16       | PASS approved boundary                | native security/transport matrix                                                                                                                                                                                                                           |
+| A17       | PASS approved boundary                | direct+ordered preflight and all6 independent-session lock probes                                                                                                                                                                                          |
+| A18       | PASS approved boundary                | isolated matrix, exact cleanup and Gate1                                                                                                                                                                                                                   |
+| A19       | PASS approved boundary                | fresh validated protected dump/globals and Gate2                                                                                                                                                                                                           |
+| A20       | PASS approved boundary                | accepted same image latest/only normal server created                                                                                                                                                                                                      |
+| A21       | PASS approved boundary                | 898 normal assertions,30 operations and health                                                                                                                                                                                                             |
+| A22       | PASS approved boundary                | exact full-row/fingerprint cleanup and Gate3                                                                                                                                                                                                               |
+| A23       | PASS approved boundary                | 3 allow-listed tags removed; sole latest and one server                                                                                                                                                                                                    |
+| A24       | PASS with recorded owner dispositions | fresh final-preservation.json: exact canonical baseline/catalog/configuration/volumes/network/current cache/history/backups, deployed configuration and quiescent execs; known requirements-text/two older cache-ID/runtime tag-time dispositions retained |
+| A25       | PASS                                  | nine-artifact reconciliation and documentation audit; all criterion wording/history preserved; client/RAG exact justified no-ops                                                                                                                           |
+| A26       | PASS                                  | independent ledger maps every A01–A26 to actual tests/gates/final audit; original failures retained; no unresolved mandatory checks                                                                                                                        |
+
+Nine applicable artifacts reconciled: root/server AGENTS, PHASE, PLAN and Amendment current snapshots/control/checklist; chronological CONTEXT and reproducible MANUAL; client AGENTS/RAG SKILL exact justified no-ops because no client, retrieval, provenance, citations, SSE/provider/limits implementation changed. Current section summaries are refreshed; historical checkpoint text and all criterion definitions retained. Original26 PLAN and19 PHASE criteria are unchanged and do not automatically become complete.
+
+### Exact verified deployed API inventory
+
+| Method | Path                                         |
+| ------ | -------------------------------------------- |
+| DELETE | `/files/{file_id}`                           |
+| DELETE | `/projects/{project_id}`                     |
+| DELETE | `/projects/{project_id}/files/{file_id}`     |
+| DELETE | `/projects/{project_id}/folders/{folder_id}` |
+| GET    | `/auth`                                      |
+| GET    | `/files/{file_id}`                           |
+| GET    | `/folders`                                   |
+| GET    | `/folders/{folder_id}`                       |
+| GET    | `/projects`                                  |
+| GET    | `/projects/{project_id}`                     |
+| GET    | `/projects/{project_id}/files`               |
+| GET    | `/projects/{project_id}/folders`             |
+| GET    | `/system/health`                             |
+| GET    | `/system/health/databases`                   |
+| PATCH  | `/files/{file_id}`                           |
+| PATCH  | `/folders/{folder_id}`                       |
+| PATCH  | `/projects/{project_id}`                     |
+| POST   | `/auth/login`                                |
+| POST   | `/auth/logout`                               |
+| POST   | `/auth/refresh`                              |
+| POST   | `/auth/register`                             |
+| POST   | `/auth/resend`                               |
+| POST   | `/auth/verify`                               |
+| POST   | `/files`                                     |
+| POST   | `/files/{file_id}/ask`                       |
+| POST   | `/folders`                                   |
+| POST   | `/folders/{folder_id}/ask`                   |
+| POST   | `/projects`                                  |
+| PUT    | `/projects/{project_id}/files/{file_id}`     |
+| PUT    | `/projects/{project_id}/folders/{folder_id}` |
+
+**Final statuses: Amendment01 VERIFIED; Amendment02 VERIFIED with existing recorded disposition; Amendment03 VERIFIED with the explicitly recorded owner dispositions; PLAN_02 BUILDING; PHASE_03 BUILDING.** Later lifecycle/integrated PLAN acceptance, recursive Project Ask and UI remain separate. No Amendment04 or Git mutations. No remaining Amendment03 acceptance blocker.
+
+## Documentation cleanup — 2026-12-10 — Relocated historical excerpts
+
+These excerpts were removed from governing documents to separate execution history from contracts and current status. They preserve their original wording, including superseded states, approvals and literal failures; they are not new execution results or reusable authority. The final acceptance entries above remain authoritative for their respective scopes. Identical paragraphs are stored once with their source documents; excerpts already present in this CONTEXT were not duplicated.
+
+Source: `AGENTS.md`, `prompts/PHASE_03/PHASE_03.md`, `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`, `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`, `server/AGENTS.md`
+
+```text
+> **PLAN_02 Amendment03 VERIFIED — 2026-12-10:** Existing immutable image, no build/install/reset:433 packaged tests, all6 native concurrency probes,898 isolated+898 normal assertions, Gates1/2/3 and final independent preservation/deployed-schema audit PASS. All26 criteria reconciled.30 operations deployed; sole atlas-server:latest/one normal server, healthy datastores, exact empty cleanup, retained volumes/network/current54 cache records/backups/history, Lightning untouched. D-AM03.07+D-AM03.08 remain the only schema deltas. Owner-approved embedded requirements-text exception retains exact19 installed pins/all other production files; earlier2 missing cache IDs remain explicit exception/cause unestablished. Original FAILED comparisons and final-verifier errors retained. One final authorized optional-Entrypoint/timestamp-policy correction passed7 focused tests, typing/syntax and live audit. AM01/AM02 retain VERIFIED dispositions; PLAN_02/PHASE_03 remain BUILDING. Earlier checkpoint notes below are historical; see final CONTEXT/MANUAL.
+```
+
+Source: `AGENTS.md`, `prompts/PHASE_03/PHASE_03.md`, `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`, `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`, `server/AGENTS.md`
+
+```text
+> **Existing-image acceptance checkpoint — 2026-12-10:** No build/install/reset. Existing image passes433 packaged tests, all6 native concurrency probes and898 isolated+898 normal HTTP assertions. Gates1/2/3 PASS; backup validated; exact fixture cleanup/empty datastore baseline PASS. Same image deployed as sole atlas-server:latest, normal services healthy, temporary resources absent,54 current-entry cache IDs retained, Lightning untouched. Embedded requirements text is an owner-approved packaging exception: all19 installed pins and every other production file exact. Final raw image comparison FAILED on authorized RepoTags/LastTagTime; timestamp correlated to promotion under existing policy. Remaining final consumer raised KeyError: Entrypoint (image key omitted; container null; Cmd equal). No correction cycles remain; no repair applied. Amendment03 IMPLEMENTED pending final independent audit completion; PLAN_02/PHASE_03 BUILDING. Earlier current-state notes below are historical; see latest CONTEXT/MANUAL.
+```
+
+Source: `AGENTS.md`, `prompts/PHASE_03/PHASE_03.md`, `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`, `server/AGENTS.md`
+
+```text
+> **Dependency alignment checkpoint — 2026-12-10:** D-AM03.08 approves only FileUpload.properties.file.format=binary, alongside D-AM03.07. Existing production dependencies are pinned to the successful reference image. Local alignment STOPPED before installation: rapidocr-onnxruntime1.4.4 requires Python >=3.6,<3.13; only Python3.14 is installed. The unchanged reference image passes62 updated OpenAPI/upload/membership tests; seven private tooling tests, eight-file cached Pyright and191-file syntax checks pass. These are partial checks, not aligned Stage01 or a rebuilt-package pass. No new rebuild, native probes or Gates1–3 ran; normal server remains absent. Two previously missing cache IDs are explicitly accepted as a narrow exception, original failed comparison/cause unestablished retained. Two fresh verification-only correction cycles authorized; one used for a confirmed evidence-name collision, one remains. Amendment03 IMPLEMENTED; PLAN_02/PHASE_03 BUILDING. See latest CONTEXT/MANUAL; older current-state notes below are historical.
+```
+
+Source: `AGENTS.md`
+
+```text
+> **Latest server retry — 2026-12-10:** The owner authorized one further server build. It failed again at RapidOCR CDN read timeout (4.21/20.3MB); no server image/container. Existing empty datastores remain healthy, protected volumes/network configuration and all46 prior quiescent cache records are retained. Standalone copied native tools also lack completion_telemetry; no repair applied, zero corrective cycles remain. Packaged/native/Gates1–3 remain NOT RUN. Amendment03 IMPLEMENTED; PLAN/PHASE BUILDING. See latest PLAN_02 CONTEXT/MANUAL; older notes below are historical.
+```
+
+Source: `AGENTS.md`, `prompts/PHASE_03/PHASE_03.md`, `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`, `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`, `server/AGENTS.md`
+
+```text
+> **Current fresh execution — 2026-12-10:** The owner manually removed Atlas containers/images and authorized online reconstruction, configured network recreation, permanent application-data reset and continuous successful-gate execution. PostgreSQL/Qdrant were recreated at the approved digests on retained volumes and are healthy. Validated private pre-reset backups precede the scoped reset; all eight application tables and the Atlas collection were already empty, remain empty, and native schema/revision/collection configuration are unchanged. Fresh checks: 38 focused, 433 deterministic and 7 adapted-tooling tests PASS; affected-source/private typing, syntax, exact 30-operation/D-AM03.07 compatibility and preservation checks PASS. Three online builds failed successively at Debian DNS, Torch transfer and finally RapidOCR CDN read timeout; no server image was produced. Packaged acceptance, all six native probes and Gates 1–3 are NOT RUN. Normal server is absent; source inventory 30 is not a deployed inventory. All 34 fresh-entry cache IDs remain (46 final); volumes/shared resources/history preserved, temporary execs settled. Two bounded verification-only corrections used (static schema branch and final version-response adapter); no corrective cycle remains. Amendment 03 IMPLEMENTED; PLAN_02/PHASE_03 BUILDING. Earlier checkpoint statements below describe historical attempts and are superseded for current authority/resource state only. See latest CONTEXT/MANUAL and private evidence `server/.venv/am03-fresh-f8dfbeca239447729df421311beadbad/`.
+```
+
+Source: `AGENTS.md`
+
+```text
+> **Latest PLAN_02 Amendment 03 checkpoint — 2026-12-10:** The owner authorized an Atlas-only data/container/image reset with protected recovery assets and fresh acceptance. Execution stopped before destruction: the unchanged-Dockerfile offline cache probe failed at OS packages, and the literal cache-content comparison FAILED on one mutable source-context Size change (565.2 → 569.3 kB; all 102 IDs retained). Containers/images/volumes/networks, source and prior evidence compare exactly; no datastore start/write, reset, backup, fresh Stage 01, native gate or deployment ran. Cache feasibility remains unproven, not universal layer absence. Earlier ExecIDs/A17 failures remain unchanged. Amendment IMPLEMENTED; PLAN/PHASE BUILDING. See PLAN_02 CONTEXT/MANUAL.
+```
+
+Source: `server/AGENTS.md`
+
+```text
+> **Latest server retry — 2026-12-10:** One explicitly authorized unchanged server build failed again at RapidOCR CDN transfer (4.21/20.3MB). No server image/container; packaged tests, native probes and Gates1–3 remain NOT RUN. Existing empty PostgreSQL/Qdrant baseline and protected resources preserved; datastores healthy. Standalone copied tooling lacks completion_telemetry, uncorrected with zero repair cycles remaining. Amendment03 IMPLEMENTED; PLAN/PHASE BUILDING. Latest PLAN_02 CONTEXT/MANUAL supersede older current-state notes below.
+```
+
+Source: `server/AGENTS.md`
+
+```text
+> **Latest PLAN_02 Amendment 03 checkpoint — 2026-12-10:** The approved clean-reset workflow stopped before destruction. An offline unchanged-Dockerfile feasibility probe failed at OS-package installation; network/source-context overrides limit conclusions about cache availability. All 102 cache IDs remain, but one mutable source-context Size changed (565.2 → 569.3 kB), so literal protected-content preservation is FAILED. Containers/images/volumes/networks, source and historical evidence remain exact. No datastore start/write, reset, backup, fresh Stage 01, gates or deployment ran. Earlier ExecIDs/A17 failures are retained; Amendment IMPLEMENTED, PLAN/PHASE BUILDING. See PLAN_02 CONTEXT/MANUAL.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+> **Latest PLAN_02 Amendment03 retry — 2026-12-10:** The authorized unchanged server build failed again downloading RapidOCR (4.21/20.3MB). No server image/container or fresh packaged/native/Gates1–3 acceptance. Empty datastores healthy, protected resources retained; standalone copied validator dependency unresolved, zero correction cycles remain. Amendment03 IMPLEMENTED; PLAN_02/PHASE_03 BUILDING. See latest PLAN_02 CONTEXT/MANUAL; earlier current-state notes below are historical.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+> **Latest PLAN_02 Amendment 03 checkpoint — 2026-12-10:** Explicit Atlas-only reset authorization was recorded, but the pre-destruction cache feasibility probe failed and a mutable source-context Size comparison remains literal FAILED (all 102 cache IDs retained). Exact container/image/volume/network, source and historical-evidence comparisons passed. No reset, datastore mutation, backup, fresh application acceptance, gate or deployment occurred. Cache feasibility remains unproven; historical ExecIDs/A17 causes/dispositions are unchanged. Amendment IMPLEMENTED; PLAN_02 and PHASE_03 BUILDING. See PLAN_02 CONTEXT/MANUAL.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`
+
+```text
+> **Latest Amendment03 retry — 2026-12-10:** The owner-authorized unchanged online server build failed again at RapidOCR CDN read timeout (4.21/20.3MB). No candidate/package/native/Gates1–3/deployment acceptance. Existing empty datastores and protected resources preserved; standalone copied native tooling has an unresolved completion_telemetry dependency. Zero corrective cycles remain. Amendment03 IMPLEMENTED; PLAN/PHASE BUILDING. Latest CONTEXT/MANUAL record actual failures and retained evidence; prior notes below are historical.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`
+
+```text
+> **Latest Amendment 03 checkpoint — 2026-12-10:** The owner authorized the scoped clean reset and conditional Gates 1–3 continuation. Execution stopped before destruction: an offline unchanged-Dockerfile probe failed at OS packages, and one mutable source-context Size changed from 565.2 to 569.3 kB (literal cache-content FAILED; all 102 IDs retained). Network/source-context overrides limit the cache-probe conclusion. Containers/images/volumes/networks, source and historical evidence compare exactly. No datastore start/write, reset, backup, fresh Stage 01, packaged/native acceptance, promotion or consolidation ran. Two corrective retry cycles remain unused. Amendment IMPLEMENTED; PLAN/PHASE BUILDING. See appended CONTEXT/MANUAL; all original criteria and historical failures remain intact.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+> **Dependency alignment checkpoint â€” 2026-12-10:** D-AM03.08 approves only FileUpload.properties.file.format=binary, alongside D-AM03.07. Existing production dependencies are pinned to the successful reference image. Local alignment STOPPED before installation: rapidocr-onnxruntime1.4.4 requires Python >=3.6,<3.13; only Python3.14 is installed. The unchanged reference image passes62 updated OpenAPI/upload/membership tests; seven private tooling tests, eight-file cached Pyright and191-file syntax checks pass. These are partial checks, not aligned Stage01 or a rebuilt-package pass. No new rebuild, native probes or Gates1â€“3 ran; normal server remains absent. Two previously missing cache IDs are explicitly accepted as a narrow exception, original failed comparison/cause unestablished retained. Two fresh verification-only correction cycles authorized; one used for a confirmed evidence-name collision, one remains. Amendment03 IMPLEMENTED; PLAN_02/PHASE_03 BUILDING. See latest CONTEXT/MANUAL; older current-state notes below are historical.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+> **Latest authorized retry — 2026-12-10:** One new unchanged online build failed again at RapidOCR CDN transfer (4.21/20.3MB), no server image/container. Fresh packaged/native/Gates1–3/deployment remain NOT RUN. Empty baseline and protected resources retained; standalone copied native tooling lacks completion_telemetry, uncorrected, zero repair cycles remain. Amendment IMPLEMENTED; PLAN/PHASE BUILDING. See latest CONTEXT/MANUAL and `server/.venv/am03-retry-2f9870867bb94bb993a8f39713306a22/`. Earlier checkpoint notes remain historical; no criterion newly passes.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+> **Current reset continuation — 2026-12-10:** The owner explicitly authorized an Atlas-only destructive reset, recovery capture, fresh Stage 01, cached reconstruction and successful Gates 1–3 continuation. This supersedes original Atlas container/image identity and pre-reset application-data retention only for that one-time reset; volumes, networks, cache, shared resources, Lightning and all application acceptance remain protected. Execution stopped before destruction: the offline unchanged-Dockerfile cache probe failed at OS packages, and a mutable source-context Size comparison FAILED (565.2 → 569.3 kB; 102 IDs retained). Network/source-context overrides limit the cache feasibility conclusion; no universal layer absence or historical ExecIDs cause is established. Exact containers/images/volumes/networks/source/prior-evidence comparisons passed. No reset, datastore start/write, backup, fresh Stage 01, gates or deployment ran. No corrective retry cycle consumed; two remain. Historical criteria/checkboxes below are unchanged and are not fresh acceptance.
+```
+
+Source: `AGENTS.md`, `server/AGENTS.md`
+
+```text
+- **Historical A17 correction checkpoint (superseded by final acceptance):** The owner-approved private recorder correction is implemented with separate callback/receipt timestamps, monotonic timing and frozen payloads. Seven focused tooling tests and private typing/syntax pass; unchanged 433 local/433 packaged checks are reused and fresh immutable 106-file parity passes, no rebuild. Fresh Atlas baseline passed, but isolated startup preservation STOPPED before HTTP preflight on PostgreSQL Docker ExecIDs null -> one exec identity; literal comparison FAILED, cause unestablished. Exact run-owned server/DB cleanup, full normal PG/Qdrant preservation, protected Atlas/shared/cache restoration and original stopped states passed; Lightning untouched, bridge exact. No native probes, Gate1/2/3, backup, promotion or consolidation ran. Bounded verification-only retry authority does not waive unexplained preservation discrepancies. Amendment IMPLEMENTED, PLAN/PHASE BUILDING; see CONTEXT/MANUAL.
+```
+
+Source: `AGENTS.md`
+
+```text
+- **PLAN_02 persistence:** Amendment 01 is `VERIFIED` for packaged source and disposable native PostgreSQL migration/integrity acceptance, including the approved File composite uniqueness target and exact preservation. Amendment 02 packaged/native CRUD, normal `0003_projects` migration, server promotion and exact server consolidation passed. Five CRUD operations are deployed (24 total); Amendment 02 is `VERIFIED` with an owner-approved default-bridge ID preservation exception. See the literal failed network comparison in CONTEXT. See PLAN_02 CONTEXT/MANUAL.
+```
+
+Source: `AGENTS.md`
+
+```text
+- **PLAN_02 membership:** Amendment03 is `VERIFIED`:433 packaged tests, all6 native probes,898 isolated+898 normal assertions, Gates1–3 and final independent preservation/30-operation deployment audit PASS. D-AM03.07+D-AM03.08 are the only inherited schema deltas. Exact empty datastore cleanup, healthy running normal services, sole accepted latest server and protected resources/backups/history verified under the explicitly recorded requirements-text/two-cache-ID exceptions and runtime metadata policy. Original A17/ExecIDs/bridge/tooling failures remain literal history in PLAN_02 CONTEXT/MANUAL. PLAN_02 and PHASE_03 remain BUILDING.
+```
+
+Source: `server/AGENTS.md`
+
+```text
+- PLAN_02 Amendment03 is `VERIFIED`:433 immutable packaged tests, corrected direct+ordered preflight/all6 independent-session concurrency probes,898 isolated+898 normal assertions and Gates1–3 PASS. Final independent configuration/schema/preservation audit passed after the specifically authorized optional-Entrypoint/timestamp-policy verifier correction.30 operations deployed on the accepted existing image; empty normal datastores, healthy services, sole latest/server and protected resources/recovery assets retained. Strict D-AM03.07+D-AM03.08 and recorded narrow exceptions apply. All original failures remain in CONTEXT/MANUAL.
+```
+
+Source: `server/AGENTS.md`
+
+```text
+**Persistence `VERIFIED`; CRUD deployed after Amendment 02 packaged/native acceptance, VERIFIED with an accepted default-bridge ID preservation exception. Membership APIs remain pending.** Exact DDL, constraints, API/DTO/error contracts, lock sequences and acceptance criteria belong to the approved PLAN_02 and its authorized AMENDMENTS. PLAN_02 remains `BUILDING` for the remaining workstreams.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+### PLAN_02 Amendment03 — VERIFIED; full native acceptance and final audit PASS
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+433 packaged tests, all6 concurrency probes,898 isolated+898 normal assertions, Gates1–3 and final independent preservation audit passed. All26 Amendment criteria reconciled;30 operations deployed. PLAN_02/PHASE_03 remain BUILDING.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+**Historical checkpoints below retain their original failures and earlier status wording; they are superseded for current acceptance.**
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+- Six direct membership operations and PUT CORS are implemented; source has 30 operations and last verified deployment remains 24. Approved Stage 02 passed 417 packaged tests and isolated native catalog/startup/health, functional membership and CORS checks, then stopped on the required ordered PUT/DELETE wait-observation timeout. Cleanup/full normal preservation/original stopped states passed; candidate retained, promotion/consolidation pending. The owner-approved AM03-only conditional exception permits default bridge ID/creation-time changes exclusively; literal comparisons remain FAILED with cause unestablished and all other protected fields exact. D-AM03.07/shared ErrorCode is unchanged. See PLAN_02 CONTEXT/MANUAL; no full membership/PLAN/PHASE verification is claimed.
+- PostgreSQL typed direct references, canonical metadata and Project/source timestamp isolation remain authoritative. No recursive Project scope, Project Ask or Projects UI is added; lifecycle/concurrency and independent PLAN/PHASE acceptance remain pending.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+- PLAN_02 Amendment 03: The owner-approved private recorder correction is implemented with separate callback/receipt timestamps, monotonic timing and frozen payloads. Seven focused tooling tests and private typing/syntax pass; unchanged 433 local/433 packaged checks are reused and fresh immutable 106-file parity passes, no rebuild. Fresh Atlas baseline passed, but isolated startup preservation STOPPED before HTTP preflight on PostgreSQL Docker ExecIDs null -> one exec identity; literal comparison FAILED, cause unestablished. Exact run-owned server/DB cleanup, full normal PG/Qdrant preservation, protected Atlas/shared/cache restoration and original stopped states passed; Lightning untouched, bridge exact. No native probes, Gate1/2/3, backup, promotion or consolidation ran. Bounded verification-only retry authority does not waive unexplained preservation discrepancies. Amendment IMPLEMENTED, PLAN/PHASE BUILDING; see CONTEXT/MANUAL.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+| PHASE Status | `BUILDING` — PLAN_01 VERIFIED; PLAN_02 Amendments01/02/03 VERIFIED with recorded dispositions;30 operations deployed, final empty-baseline audit PASS; later PLANS/PHASE acceptance pending |
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+| Canonical State          | PostgreSQL owns identity, Drive hierarchy, readiness and future Project membership                                                                                                                                                                                            |
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+- **Scope:** File Ask and single-level Folder Ask are `VERIFIED`; live reference-based Projects and Project Ask remain pending across PLAN_02–04.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+- **Delivery discipline:** PLAN_01's end-to-end Folder Ask and PLAN_02 Amendment 01 persistence are `VERIFIED`. PLAN_02 Amendment 02 is `VERIFIED` with an owner-approved bridge-ID preservation exception after packaged/native CRUD acceptance, normal backup/recovery/migration/promotion and exact server consolidation (24 source/deployed operations). The owner accepted the default-bridge ID exception for closure; the literal preservation comparison remains FAILED. PLAN_02 must not silently build Project RAG or speculative UI features ahead of PLAN_03/04.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`
+
+```text
+| PLAN Status | `BUILDING` — Amendments01/02/03 independently VERIFIED with recorded dispositions;30 deployed operations and final preservation PASS; later lifecycle/integrated PLAN acceptance remains pending |
+```
+
+Source: `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`
+
+```text
+### Amendment 03 Approved Decisions and Local Boundary
+```
+
+Source: `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`
+
+```text
+- Amendment 03 is **IMPLEMENTED**. Approved Stage 02 passed 417 packaged tests, isolated existing-0003 catalog/production startup/health and functional direct membership/CORS checks. The required ordered PUT/DELETE lock-observation probe timed out; A17 FAIL stops dependent acceptance and promotion. Exact cleanup/full normal preservation and original stopped states passed; the candidate is retained for review. The AM03-only owner-approved conditional exception permits only default bridge ID/creation-time changes with all other protected fields exact; literal comparisons stay FAILED, cause unestablished, no repair. D-AM03.07/shared ErrorCode remains the sole inherited-schema delta; no full runtime/deployment verification is claimed.
+- Deployed inventory remains the previously verified 24 operations. Existing eight-table metadata and `0003_projects` migration are unchanged. Native lifecycle/concurrency and independent PLAN closure remain pending; recursive RAG/UI remain PLAN_03/04.
+- The owner approved Stage 02 packaging, isolated native fixtures/probes, protected backup, normal replacement/consolidation and the AM03-only conditional bridge ID/creation-time exception. A17 FAIL blocks completion of Gate 1; backup/Gates 2-3/promotion/obsolete-image removal remain NOT RUN. All existing acceptance, cleanup and preservation requirements remain binding. No normal database DDL is planned; full lifecycle/race/independent PLAN closure and PLAN_03/04 remain pending.
+- Approved focused investigation reproduced DELETE waiting on PUT while PUT waits on the intended independent Project lock. The approved verification-only correction now recognizes this exact chain with unchanged deadlines and stricter row/session/transaction/worker evidence; local regression/typing passed, production unchanged. Fresh native re-verification stopped before service starts/fixture writes because unrelated Mongo is running with changed endpoint state, outside the bridge-only exception. Original A17 FAIL remains; all six fresh native probes and dependent workflow remain blocked. See CONTEXT/MANUAL for exact mismatch and retained evidence; no Gate 1 or corrected native acceptance is claimed.
+- Current controlled continuation: The owner-approved private recorder correction is implemented with separate callback/receipt timestamps, monotonic timing and frozen payloads. Seven focused tooling tests and private typing/syntax pass; unchanged 433 local/433 packaged checks are reused and fresh immutable 106-file parity passes, no rebuild. Fresh Atlas baseline passed, but isolated startup preservation STOPPED before HTTP preflight on PostgreSQL Docker ExecIDs null -> one exec identity; literal comparison FAILED, cause unestablished. Exact run-owned server/DB cleanup, full normal PG/Qdrant preservation, protected Atlas/shared/cache restoration and original stopped states passed; Lightning untouched, bridge exact. No native probes, Gate1/2/3, backup, promotion or consolidation ran. Bounded verification-only retry authority does not waive unexplained preservation discrepancies. Amendment IMPLEMENTED, PLAN/PHASE BUILDING; see CONTEXT/MANUAL.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`
+
+```text
+This is the sole qualification to inherited-schema preservation. Compare the complete captured contracts with only that explicit delta;
+```
+
+Source: `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`
+
+```text
+- PLAN_02 is `BUILDING` after Amendment 01 persistence verification and Amendment 02 packaged/native CRUD acceptance, normal additive migration/server promotion and exact server consolidation. Amendment 02 is `VERIFIED` with the owner-approved default-bridge ID preservation exception; the literal comparison remains FAILED. No membership/lifecycle or full PLAN acceptance is inferred; see CONTEXT/MANUAL for actual results and the literal failed comparison.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+**Historical execution checkpoints: original approvals, failures and budget statements below are retained verbatim. Final acceptance and the specifically renewed correction authority are recorded in the current control and latest CONTEXT/MANUAL.**
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+Latest recorder authority: preserve callback-owned utc separately from receipt UTC/monotonic timing, deep-snapshot nested payloads, and test actual recorders/consumers. Reuse unchanged 433 local/433 packaged evidence and immutable candidate. At most two additional corrective retries after the initial recorder correction require a confirmed reproducible verification-only cause, unchanged assertions, passing focused/static checks, exact failure cleanup/preservation and a fresh exclusive baseline/fixture ledger. This authority supersedes repeated human review only for that narrow class. Unexplained discrepancies, application defects and outside-exception preservation violations still require immediate STOP. Successful Gates 1–3 authorize the existing backup, server-only promotion and exact consolidation without intermediate review. AM03-only bridge and Lightning dispositions remain unchanged. Current initial attempt stopped on ExecIDs; zero additional corrective retry cycles used.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+Current controlled continuation supersedes the earlier post-A17 human-review requirement only when mandatory gates pass. The owner-approved private recorder correction is implemented with separate callback/receipt timestamps, monotonic timing and frozen payloads. Seven focused tooling tests and private typing/syntax pass; unchanged 433 local/433 packaged checks are reused and fresh immutable 106-file parity passes, no rebuild. Fresh Atlas baseline passed, but isolated startup preservation STOPPED before HTTP preflight on PostgreSQL Docker ExecIDs null -> one exec identity; literal comparison FAILED, cause unestablished. Exact run-owned server/DB cleanup, full normal PG/Qdrant preservation, protected Atlas/shared/cache restoration and original stopped states passed; Lightning untouched, bridge exact. No native probes, Gate1/2/3, backup, promotion or consolidation ran. Bounded verification-only retry authority does not waive unexplained preservation discrepancies. Amendment IMPLEMENTED, PLAN/PHASE BUILDING; see CONTEXT/MANUAL.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+Current investigation boundary: separately approved native SQL/HTTP diagnostics reproduced the indirect DELETE → PUT → independent Project-blocker chain missed by the existing direct-blocker predicate. Intended Project row/transaction retention, actual empty 201/204 and final absence were recorded; exact cleanup/preservation and stopped restoration passed. Original A17 remains FAIL. Application/shared-helper bytes are unchanged; minimal correction/re-verification awaits review, with backup/promotion/obsolete-image removal blocked. The AM03-only bridge exception remains conditional; all literal failures and cause unestablished are preserved in CONTEXT. No acceptance criterion is newly checked.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+Current correction checkpoint supersedes that investigation-only boundary: owner approved and implemented the narrow verification-helper/supporting-test correction; local regression/typing passed, production source unchanged. Fresh native baseline stopped before starts/writes on unrelated Mongo stopped → running/endpoint mismatch, outside the conditional bridge exception. All six corrected native probes remain NOT RUN; original A17 FAIL, all diagnostics and criterion checkboxes retained. Owner disposition is required before live continuation; no remaining backup/promotion/consolidation authority is inferred.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+Current Atlas-only checkpoint supersedes the Mongo blocker: the owner explicitly excludes independently initiated Lightning resources while prohibiting interference with them. Fresh Atlas/shared baseline, candidate parity and exact cleanup/full normal preservation passed; duplicate File/Folder probes passed, then the direct Project-lock probe failed on JSON-string versus driver-integer relation OIDs in the observer. All-six A17 remains FAIL; remaining probes and workflow blocked, no post-STOP retry/source fix. Prior original comparison/STOP evidence remains literal and unchanged.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+| **Amendment** | `03 — Direct Project Membership Management` (`VERIFIED`;433 packaged/all6 probes/898 isolated+898 normal/Gates1–3/final audit and A01–A26 PASS under recorded narrow dispositions) |
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+| **Stage 02** | COMPLETE: existing image accepted, fresh isolated native and normal deployment matrices, Gates1/2/3, protected backup, exact fixture cleanup, consolidation and corrected final independent preservation audit PASS. Original failures retained; no build/install/reset. |
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+Stage 01 checkpoint (2026-12-08): D-AM03.07 explicitly approved; 118 focused and 417 full deterministic tests pass with zero failures/errors/skips. Cached typing passes for all 20 affected Python paths; syntax and scoped preservation/diff checks pass. The original 24-operation/27-schema fixture remains unchanged; the complete comparison allows only the approved enum addition in the three named schemas. Deterministic health execution checks retain existing codes and exclude FILE_DELETING. See the appended CONTEXT checkpoint and MANUAL Section 13 for commands, retained earlier failures and the current A01–A26 ledger. A10 records this STOP, not completed human approval. A11–A26 remain unchecked, Amendment/PLAN/PHASE remain BUILDING, and Stage 02 is unauthorized.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+| Surface                    | Recorded Boundary (Historical Evidence, Not A Fresh Run)                                                                                                                                                   |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persistence                | Eight application tables; linear Alembic head `0003_projects`; verified typed memberships, composite ownership/uniqueness constraints and association-only cascades                                        |
+| CRUD                       | Five authenticated Project operations; 24 total; owner-scoped `owned()` helper and explicit mutation row locks                                                                                             |
+| Amendment 02 Tests         | 392 local deterministic and 392 packaged tests; 162 isolated and 148 normal native HTTP/SQL assertions passed                                                                                              |
+| Normal Deployment          | `0003_projects` installed; one `atlas-server:latest` image (recorded prefix `962f21851046`) and one replacement normal server container (recorded prefix `f7212556cac8`); original stopped states restored |
+| Retained Datastores        | PostgreSQL/Qdrant images, containers, volumes, canonical data and Qdrant configuration/content preserved                                                                                                   |
+| Preservation Qualification | A25 literal FAIL for default Docker `bridge` ID only; compared configuration and Atlas network unchanged; owner accepted the exception for Amendment 02 only                                               |
+| Remaining Work             | Six membership operations and PUT CORS pending; full lifecycle/concurrency and independent PLAN acceptance pending                                                                                         |
+```
+
+Source: `AGENTS.md`
+
+```text
+- **Active direction:** PHASE_03 Folder & Project RAG; PLAN_01 VERIFIED; PLAN_02 BUILDING. PLAN_02 Amendments01/02/03 are independently VERIFIED with their recorded dispositions; membership30-operation deployment is healthy and final empty-baseline preservation passed. Later lifecycle/integrated PLAN acceptance, PLAN_03 recursive Project RAG and PLAN_04 UI remain pending.
+```
+
+Source: `AGENTS.md`
+
+```text
+- Use **MANUAL.md** for reproducibility and acceptance, not as proof of fresh execution.
+```
+
+Source: `server/AGENTS.md`
+
+```text
+- Fresh/incremental native migration, downgrade/re-upgrade, ownership/uniqueness/null rejection and cascade direction passed in an exactly cleaned disposable database. The verified server candidate retains the original dependency/model layers. At Amendment 01 completion normal PostgreSQL remained at `0002_drive` and its candidate was unpromoted. Amendment 02 separately approved and executed the normal `0003_projects` migration and server promotion/consolidation; see CONTEXT for final preservation disposition.
+```
+
+Source: `server/AGENTS.md`
+
+```text
+- At Amendment 01 completion the operation inventory was 19. Amendment 02 adds Project router/domain/DTO/error contracts (24 source/deployed operations) with packaged/native acceptance and completed normal deployment; Amendment 02 is VERIFIED with the accepted bridge-ID preservation exception. CORS, Drive lifecycle, retrieval, provider and client source remain unchanged. See PLAN_02 CONTEXT/MANUAL.
+```
+
+Source: `server/AGENTS.md`
+
+```text
+- Approved Amendment 02 Stage 02 completed isolated acceptance, verified backup/recovery, normal additive 0003 migration and server promotion, then Gate 3 before exact obsolete server consolidation. One latest server image/container is retained and original stopped states restored. PostgreSQL/Qdrant identities, volumes, data and original cache records are preserved; the default-bridge ID comparison remains FAILED with a separately owner-approved exception for Amendment 02 closure. No broad prune.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/02_AUTHENTICATED_PROJECT_CRUD.md`
+
+```text
+> **VERIFIED — OWNER-APPROVED PRESERVATION EXCEPTION.** Stage 02 packaged/native CRUD acceptance, backup/recovery, Gates 1–3, normal migration/promotion and exact server consolidation passed. The owner authorized closure with the narrow default-bridge ID exception; the literal comparison remains FAILED and its cause unestablished. All A01–A27 are reconciled, with A25 accepted by exception. See the final CONTEXT/MANUAL closure entry; PLAN_02/PHASE_03 remain BUILDING.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/02_AUTHENTICATED_PROJECT_CRUD.md`
+
+```text
+> **EXECUTED WITH SEPARATE OWNER APPROVAL.** The owner approved the Stage 02 plan and explicitly instructed “Yes, implement Stage 02”. Gates 1–3, normal migration/promotion, exact server consolidation and stopped-state restoration passed. Final preservation found a default-bridge ID change; literal comparison remains FAILED and the owner subsequently accepted its narrow exception for VERIFIED closure. The following procedure remains the binding execution order for this recorded run; future runs require new approval.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/02_AUTHENTICATED_PROJECT_CRUD.md`
+
+```text
+| Surface         | Recorded Boundary (Historical Evidence, Not A Fresh Run)                                                                                                   |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Source          | Eight registered application tables; `0003_projects` head; approved File composite uniqueness and typed association constraints                            |
+| Amendment 01    | All 22 criteria passed; 367 applicable local and 367 packaged deterministic tests; real PostgreSQL disposable migration/integrity matrix passed            |
+| Normal Database | `0002_drive`, five application tables; normal upgrade intentionally unperformed                                                                            |
+| Normal Server   | Original image/container retained, stopped; 19 public operations                                                                                           |
+| Candidate       | `atlas-server:projects-am01-stage02`, recorded image prefix `44fdee8cebd3`; verified but unpromoted                                                        |
+| Preservation    | Complete normal PG/Qdrant state and original Docker resources preserved; one candidate image and ten additive cache records allowed in the predecessor run |
+```
+
+Source: `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_MANUAL.md`
+
+```text
+# PHASE_03_PLAN_02 — Manual
+```
+
+### Additional relocated excerpts
+
+Source: `server/AGENTS.md`
+
+```text
+- **Active direction:** `PHASE_03`; **completed milestone:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`VERIFIED`); **active PLAN:** `PHASE_03_PLAN_02 — Projects Foundation & Membership` (`BUILDING`; Amendment 01 persistence `VERIFIED` in its packaged/disposable-native scope; CRUD deployed under Amendment 02; Amendment 02 is VERIFIED with the accepted bridge-ID preservation exception).
+```
+
+Source: `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`
+
+```text
+- Canonical Project Persistence is `VERIFIED` under Amendment 01 packaged/disposable-native acceptance with exact preservation. Amendment 02 separately approved and completed normal upgrade/server promotion/consolidation and packaged/native authenticated CRUD acceptance. Amendment 02 is `VERIFIED` with the owner-approved default-bridge ID preservation exception; the literal comparison remains FAILED. The three later workstreams remain `PENDING`.
+```
+
+### Status alignment excerpts
+
+Source: `server/AGENTS.md`
+
+```text
+- Database-enforced membership cleanup on final canonical deletion; removing a membership or deleting a Project preserves Drive sources. Persistence is VERIFIED at its Amendment 01 boundary; Amendment 02 CRUD is deployed after packaged/native acceptance. Amendment 02 is VERIFIED with an owner-approved default-bridge ID preservation exception. Membership APIs are IMPLEMENTED under Amendment 03; full runtime acceptance stopped on the ordered-lock probe FAIL, and later RAG/UI remain pending.
+```
+
+Source: `client/AGENTS.md`
+
+```text
+- **Future:** `PHASE_03_PLAN_02` is `BUILDING` (server-owned CRUD VERIFIED with an accepted bridge-ID preservation exception; membership acceptance pending); `PLAN_03` Project RAG and `PLAN_04` Projects UI/PHASE acceptance remain `PENDING`. Preserve the verified client through PLAN_02/03; Project client integration belongs to PLAN_04 against verified backend contracts.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+- **Projects — persistence `VERIFIED`; CRUD `VERIFIED` under PLAN_02 Amendment 02 with an accepted bridge-ID preservation exception; membership APIs `IMPLEMENTED`; approved Stage 02 stopped on native ordered-lock acceptance FAIL, native acceptance pending**
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+- **Detailed specification:** Approved `PHASE_03_PLAN_02.md` owns exact schema/API/transaction and acceptance contracts, including the narrowly approved D-AM03.07 shared-enum addition. PLAN_02 is `BUILDING`; Amendment 01 persistence is `VERIFIED`; Amendment 02 VERIFIED five deployed CRUD operations with the accepted bridge-ID preservation exception. Six membership operations exist locally; Stage 02 acceptance and deployment remain pending.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+Projects["Project UUID References — PENDING"]
+```
+
+Source: `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`
+
+```text
+- **11 new application operations**: 5 CRUD + 3 file membership + 3 folder membership. Expected application total after full PLAN implementation: 30. Amendment 02 source/deployed inventory is 24 (19 inherited + five CRUD), with packaged/native acceptance and normal deployment complete. Amendment 02 is VERIFIED with the owner-approved default-bridge preservation exception.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+D-AM03.01–07, active membership/CORS
+```
+
+Source: `AGENTS.md`
+
+```text
+- Current source and verified deployed API inventory is30 operations: system2, auth7, folders5, files5, Projects11 (5 CRUD+6 membership). PLAN_02 Amendment03 VERIFIED; documentation facilities excluded. Historical24-operation Amendment02 acceptance remains recorded.
+```
+
+Source: `.agents/skills/rag/SKILL.md`
+
+```text
+| Project schema, membership API and recursive resolver                         | Later PLAN, not SKILL-owned                                     | `PENDING`                                                                                                                        |
+```
+
+### Original wording for revised summaries
+
+The following original lines complete the exact archive where a summary was revised in multiple steps. Their superseded status and scope statements are historical.
+
+Source: `server/AGENTS.md`
+
+```text
+  - Database-enforced membership cleanup on final canonical deletion; removing a membership or deleting a Project preserves Drive sources. Persistence is VERIFIED at its Amendment 01 boundary; Amendment 02 CRUD is deployed after packaged/native acceptance. Amendment 02 is VERIFIED with an owner-approved default-bridge ID preservation exception. Membership APIs are IMPLEMENTED under Amendment 03; full runtime acceptance stopped on the ordered-lock probe FAIL, and later RAG/UI remain pending.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+    Drive --> Projects["Project UUID References — PENDING"]
+```
+
+Source: `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`
+
+```text
+- D-AM03.07 (`LOCKED`, owner-approved Option 1, 2026-12-08): preserve shared ErrorCode and permit exactly one additive `FILE_DELETING` enum value in each of DiagnosticError, QdrantHealth and PostgresHealth. All other schema definitions, enum values/order, operation contracts, response structures and runtime behavior remain exact; no separate health error-code type. This is the sole qualification to inherited-schema preservation. Compare the complete captured contracts with only that explicit delta; existing health paths must never emit FILE_DELETING. No acceptance assertion or Stage 02 gate is waived.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/AMENDMENTS/03_DIRECT_PROJECT_MEMBERSHIP_MANAGEMENT.md`
+
+```text
+| `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`         | D-AM03.01–07, active membership/CORS and 30-operation maturity, approved normal deployment/cleanup only when executed; 26 criteria retained; remaining lifecycle/independent closure pending |
+```
+
+## Documentation cleanup — 2026-12-10 — Role separation and consistency audit
+
+- Owner requested repository-wide cleanup of execution details from governing documentation. Reviewed 83 governing Markdown documents; updated 26 documentation files across AGENTS, the RAG skill, PHASE/PLAN/Amendment specifications, CONTEXT and MANUAL.
+- Removed repeated execution banners and superseded checkpoints from governing documents. Original wording is retained in the owning CONTEXT, including literal failures, historical approvals and evidence qualifications. Existing CONTEXT content remains an unchanged prefix; identical existing excerpts were not duplicated.
+- Kept contracts, acceptance definitions, current capability/status summaries and evidence links in governing documents. Corrected stale membership-pending and deployment-inventory statements; retained D-AM03.07/D-AM03.08 and recorded acceptance dispositions. MANUAL now points directly to the current verified existing-image procedure and distinguishes historical procedures.
+- Documentation audit PASS: 122 new/updated local links and anchors resolve; 393 checklist entries in changed documents remain unchanged; all 26 Amendment 03 criteria remain checked. Checkpoint-banner scan and `git diff --check` PASS.
+- Documentation only: no application, dependency, configuration, migration, runtime or Git state mutation. Existing source edits, private evidence and recovery assets were preserved. No new application tests or runtime acceptance were run or claimed.
+- Status unchanged: PLAN_02 Amendments 01/02/03 `VERIFIED` with existing dispositions; PLAN_02 and PHASE_03 `BUILDING`. The final native acceptance record above remains the authority for Amendment 03 verification.
+
+## Amendment 04 — Stage 01 implementation and mandatory review STOP — 2026-12-10
+
+### Authority, checkout and boundary
+
+- Owner explicitly authorized Stage 01, including scoped standalone interpreter removal, evidence relocation, `.venv` deletion/recreation and fresh dependency installation; subsequently selected Python 3.14.11 and requested local/IDE/Docker alignment. Implementation began after leaving planning mode. Stage 02 and all Git mutations remain unauthorized and were not executed.
+- Actual branch `phase-03/plan-02`, HEAD `8e9c77c89dd13a915c66f386457fb55b44c9fd03`. Index unchanged. Existing owner edits/untracked AM03 source/tests/documentation preserved. Entry status is in tool transcript and `.evidence/am04-stage01/git-status.txt`; that saved snapshot also contains the initial AM04 ignore/dependency/config edits already made before preservation finished. `owner-diff.patch` is likewise a preservation-time snapshot, not a pristine entry diff. Application/migration/frozen-fixture byte hashes are independently unchanged (114 files). No stage/commit/switch/stash/reset/clean/push/merge or PR action.
+- Fresh evidence namespace: `server/.evidence/am04-stage01/`; historical files relocated to `server/.evidence/historical-venv/`. No Docker CLI, live datastore/migration, real model extraction/loading, provider call or Lightning mutation was performed. Local imports of Torch/Torchvision/ONNX were verified without loading model weights. Deterministic SSE tests own ephemeral loopback fixtures with fake dependencies; they are not deployed native acceptance.
+
+### Runtime and dependency decisions — D-AM04.01–04
+
+- Official Python releases: [3.15.3](https://www.python.org/downloads/release/python-3153/) latest stable; [3.14.11](https://www.python.org/downloads/release/python-31411/) latest 3.14 maintenance, published December 8. [ONNX Runtime 1.32.0](https://pypi.org/project/onnxruntime/1.32.0/) publishes CP311–314 Windows AMD64/manylinux wheels, no supported CP315 wheel/source distribution. Owner explicitly chose 3.14.11 after this blocker; no silent fallback. Manager's signed official Windows feed and trusted payload acquisition succeeded.
+- Current official metadata showed Docling 2.158.0 newly available since planning's 2.157.0. Reviewed its wheel source/options and [release](https://github.com/docling-project/docling/releases/tag/v2.158.0); selected the latest under D-AM04.02. Modern `rapidocr==3.10.1` plus explicit `onnxruntime==1.32.0` replaces obsolete declared `rapidocr_onnxruntime==1.4.4` (its Requires-Python excludes 3.14). Latest Docling retains standard pipeline, Chinese default PP-OCRv6 small detection/recognition and existing classification identities. Actual OCR/model output proof remains S2. No production Python source correction was necessary for `RapidOcrOptions(backend="onnxruntime")`; no alternate OCR tier or model was introduced.
+- Exact direct production inputs: fastapi 0.166.0, uvicorn 0.56.0, pydantic 2.14.4, starlette 1.10.0, pydantic-core 2.50.5, python-dotenv 1.2.4, email-validator 2.4.0, python-multipart 0.0.34, docling 2.158.0, rapidocr 3.10.1, onnxruntime 1.32.0, transformers 5.27.0, FlagEmbedding 1.4.2, qdrant-client 1.20.0, google-genai 3.9.0, alembic 1.20.1, SQLAlchemy 2.1.10, psycopg[binary] 3.3.10, PyJWT 2.15.1, argon2-cffi 25.1.0. Test inputs: httpx 0.29.0, httpx2 2.18.1, Pillow 13.0.0, reportlab 5.1.3 (previously unpinned), python-pptx 1.0.2. All match latest stable metadata captured at execution. Installer inputs pip 26.3.1/setuptools 84.2.1/wheel 0.48.0; packaging 26.4 is constrained. Existing cached Pyright is exactly 1.1.414; no new global checker install.
+- Official CPU index selects torch 2.15.0+cpu and torchvision 0.29.2+cpu for CP314 AMD64 on both platforms, using explicit wheel URLs with SHA-256 fragments in `requirements-cpu.txt`. No extra index/GPU substitution/resolver bypass. Local imports report those exact versions, `torch.version.cuda is None`, ONNX 1.32.0. This does not execute BGE-M3 or OCR inference.
+- `package-research.json` retains official PyPI sources, exact versions, Requires-Python, dependencies and release wheel URLs/hashes. `dependency-decisions.json` gives the per-declared-input selection matrix; `venv-packages-before.json` and `standalone-packages-before.json` preserve previous installed inventories. Windows production and combined resolver reports both passed. Generated production constraints contain 158 resolved distributions; combined adds only reportlab. Linux metadata-only resolution passed for 156 production distributions with identical shared versions; only colorama/pywin32 are Windows-specific. `linux_resolution.py` explicitly supplies Linux marker environment and CP314/manylinux AMD64 tags while running pip on Windows: no Linux execution is claimed. All reports/logs are retained.
+- Official Hub metadata pins `python:3.14.11-slim@sha256:4f5e968fa5626f4e8cd05b669f930d985d25643c98017d71e4a013f42c5debe0`; Linux AMD64 child digest `sha256:fdf871d39d588d384e803adde1436664fd3edef1edee65e75385d6336ab6f55b`. `python-image.json` retains actual public API response. No Docker inspection/pull/build was used to obtain metadata; actual runtime parity is A13.
+
+### Evidence relocation and host cleanup — D-AM04.12–15
+
+- Before: standalone `C:/Python314/python.exe` 3.14.7, manager-owned `%LOCALAPPDATA%/Python/pythoncore-3.14-64/python.exe` 3.14.7, Atlas `.venv` 3.14.7 based on C:/Python314. Launcher/PATH/registry and global/venv package inventories inspected. Only sibling checkout Lightning was found under Desktop/code; its server uses Bun/TypeScript and no Python environment was found. No evidence of another project requiring these obsolete standalone versions was found within the inspected scope; system/embedded runtimes and unrelated environments were excluded from removal.
+- Complete `.venv` inventory: 73,826 files. Standard Lib/Scripts/Include/share classified installed environment; all other 17,925 files, 104,684,357 bytes were copied and independently SHA-256 compared before deletion. Full relative-path/size/classification inventory and relocation manifest retained. The first preservation attempt stopped on a Bun cache junction; inspected target was inside the same `.venv/.typecheck`, copied target data and recorded the alias, then resumed verification. No private evidence was discarded. Both original and copied files were hashed before deletion; a second destination-only audit again matched every file afterward.
+- Five custom PostgreSQL dumps were read fully for hashing and PGDMP headers checked; original SQL/globals/log/snapshot/recovery assets retained byte-for-byte. This proves file readability/checksum preservation, not a new restore or native recovery PASS. Backup restoration remains S2. No existing evidence controller was run. `.evidence` is Git-ignored and Docker-excluded; inherited ACL inspected, no public share added.
+- Actual `pymanager install --yes 3.14.11-64` exit 0, official feed signature verified. Manager upgraded its managed runtime, reporting preservation of its global site-packages; these were not reused by Atlas. New executable actual version `3.14.11 (tags/v3.14.11:28de0e3, Dec 8 2026)`, MSC v.1944 AMD64.
+- After copy verification, resolved absolute Atlas `.venv` path checked against workspace, verified disposable cache junction removed without following it, then only that `.venv` tree deleted. Selected absolute Python invoked `-m venv server/.venv`; actual `pyvenv.cfg` home points to the manager runtime, version 3.14.11, `include-system-site-packages = false`. No old installed package/executable/bytecode copied into it.
+- Signed cached Python Software Foundation `python-3.14.7-amd64.exe /uninstall /quiet /log <private-path>` through hidden Start-Process returned 0. `python-3147-uninstall.log` and component logs retained. `C:/Python314/python.exe` and its 3.14.7 MSI registrations absent. Legacy `C:/Windows/py.exe` retained as a launcher, resolving selected 3.14.11. No global pip purge or manual removal of residual user-created files from old global package directories.
+- Final default `python` check initially hit the WindowsApps Store stub. Verified `%LOCALAPPDATA%/Python/bin/python.exe` is 3.14.11; moved that bin to the front of user PATH, preserving unrelated entries and removing only confirmed-absent C:/Python313 entries. Before/after PATH private snapshots retained. With the new effective PATH both `python --version` and `py -3.14 --version` report 3.14.11. Existing shells need reopening. IDE default interpreter points to the recreated Atlas path; Pyright config selects `.venv`/Python 3.14.
+- Fresh exact production install exit 0; test install exit 0. `pip check` before/after test installation both exit 0, “No broken requirements found.” Actual inventories: 160 including installer tools before, 161 after; every existing version exact, only reportlab added. Full pip installation reports/provenance retained; production and test inputs remain distinct.
+
+### Implementation, retained-runtime tooling and remaining decisions — D-AM04.05–11
+
+- Changed runtime/configuration inputs: `.gitignore`, `server/.dockerignore`, `.python-version`, production/test requirements and constraints, `requirements-cpu.txt`, `requirements-tools.txt`, Dockerfile, root Compose image selector, `server/pyrightconfig.json`, ignored `.vscode/settings.json`. Docker base and CPU wheels pinned, pip check built into future image install. Compose image is `${ATLAS_SERVER_IMAGE:-atlas-server:latest}`; candidate is `atlas-server:phase-03-plan-02-am-04`. Datastore/network/volume/port/environment/model contracts unchanged.
+- Test-only changes: `tests/offline.py` enforces selected executable/fake settings/offline flags, guarded external I/O/subprocess/disk database behavior, packaged source path and production distribution-origin checks; `tests/test_36_runtime.py` tests negative and positive real interfaces. `test_01_constants.py` retains local private-env key/layout checks and permits an explicit fake packaged fixture instead of writing a production `.env`. Existing native helper supports the normal target only with complete, exact retained-runtime identity and ledger; SQL identity/owned UUID checks remain. Disposable migration/recovery guards remain unchanged.
+- Reused accepted recorder and strict telemetry code in `tests/project_evidence.py`/`project_telemetry.py`. Deep copies preserve callback UTC separately from receipt/monotonic clocks; raw OIDs remain numeric and wrong types fail. Fresh private copies of native probes/matrix use normal canonical target and exclusive ledgers, not historical isolated-server ports/database. Exact original lock/deadline/state/cleanup assertions retained; old scripts/logs unchanged. Adapted actual AM03 recorder/consumer tests passed using relocated historical event samples and new driver imports. Docker process/image comparison helper copied unchanged for later review. No native driver was executed and no `retained-target.json` identity was invented.
+- D-AM04.05 candidate selection implemented; D-AM04.06/07 same-container acceptance/promotion, previous latest retention and exact consolidation are designed/documented but unrun; D-AM04.08 preservation rules/strict fixture cleanup retained, no prune; D-AM04.09 fresh infrastructure requires independently confirmed absence in S2, existing migrations only; D-AM04.10 fresh local inherited regressions passed, packaged/native/real models unrun; D-AM04.11 governing documents reconciled, historical chronology retained. D-AM04.01–04 are covered above; D-AM04.12–15 by preservation and fresh install. No unresolved Stage 01 runtime choice remains.
+- Application source, migrations, 30 operations and original frozen OpenAPI fixtures unchanged. Existing exact D-AM03.07 enum and D-AM03.08 binary-format comparisons pass on the fresh graph. No new public schema, Project retrieval/UI, RAG policy or product architecture. Existing File/Folder auth/ready/retrieval/fallback/citation/input/SSE contracts remain enforced by local tests; actual model/native proof is not inferred.
+
+### Executed verification, failures and repair history
+
+- Windows/combined dry-run resolvers and Linux metadata resolver exit 0. `pip check` production/combined exit 0. Production inventory comparison and CPU import probe exit 0. The first CPU-index selector also matched free-threaded cp314t, then rejected the ambiguous selection; refined to exact regular CP314 ABI. A subsequent Linux filename filter was corrected to include manylinux. No incompatible wheel was installed. Constraint generation first failed because Windows default text decoding was used for UTF-8 metadata; corrected to explicit UTF-8. Raw tool failures remain in conversation; final resolver reports/logs preserved.
+- First typing run: seven errors in new tools/tests (importlib metadata SimplePath typing and heterogeneous fixture inference); fixed with string path conversion and explicit fixture dictionary types, without checker suppression. Final Pyright 1.1.414 command covered ten affected Python/tool paths using selected `.venv` and reported **0 errors/0 warnings**, exit 0. `pyright-01.log`, `pyright-02.log`, `pyright-final.log` retained.
+- First focused invocation stopped before executing tests because the guard blocked CPython Windows platform discovery's child process during SQLAlchemy import. Corrected by caching standard-library platform metadata before guard entry; subprocess blocking remains during tests. `focused-01.log` retained; repaired `focused-02.json/log`: **67 PASS**, 5.005 seconds, exit 0, zero failures/errors/skips.
+- Full fresh deterministic selection: `python -m tests.offline --report .evidence/am04-stage01/full-01.json`, **440 PASS**, 61.191 seconds, exit 0, zero failures/errors/skips. Includes all original 433 plus seven new runtime tests. Actual module list/exclusions and interpreter are in JSON. Test02–05/tests.run excluded for real models/extraction/startup; no configuration classes excluded. Logging remained enabled.
+- First private tooling invocation supplied a file to unittest's dotted-module loader and failed before tests (`tooling-01.log`). Added reviewed file loading to the same offline runner. Repaired `.evidence/am04-stage01/tools/test_completion2_tooling.py`: **7 PASS**, 0.958 seconds, exit 0. Covers original immutable payload/time behavior, actual callback shapes, incomplete evidence rejection, positive consumer/invalid identities/event order/outcomes and recorder failure rollback-before-join. `tooling-02.json/log` retained. Local packaged-fixture mode config tests: **17 PASS**, 0.632 seconds, exit 0. These are overlapping focused checks, not additional full-suite counts.
+- Syntax/source audit: 188 Python files parse; 114 production/migration/frozen-fixture files byte-identical; all 17,925 relocated artifacts rehashed; graph/platform/test separation verified; HEAD/index unchanged. `source-audit.json`. `git diff --check` passed (only existing/new LF-to-CRLF advisory warnings, no whitespace failures). Final document/criterion audit and evidence seal are recorded below. No runtime failures were hidden or accepted as passes.
+
+### Acceptance disposition and eight-document reconciliation
+
+| Criteria | Stage 01 disposition and evidence                                                                                                 |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| A01      | PASS — branch/HEAD/index, targeted source/owner edit and prior-contract preflight; no Git/live operations                         |
+| A02      | PASS — official release/ABI/image evidence; explicit owner selection; actual Windows 3.14.11; Linux execution deferred            |
+| A03      | PASS — exact latest direct/CPU/tool pins, reviewed production/combined/Linux metadata graphs and decision matrix                  |
+| A04      | PASS — full inventory, 17,925 hash-matched copies, five readable/header-checked backups, ignore/context exclusions; restore unrun |
+| A05      | PASS — supported signed obsolete standalone uninstall, selected actual runtime/launcher/PATH, unrelated exclusions preserved      |
+| A06      | PASS — recreated exact venv, fresh constrained installs, inventories/pip checks, IDE/Pyright binding                              |
+| A07      | PASS — separate requirements/constraints, exact shared versions, sole test addition reportlab; patch/digest/commands aligned      |
+| A08      | PASS — exact frozen contract comparisons/30 source operations and unchanged app/migrations/fixtures; native scope deferred        |
+| A09      | PASS — static Docker/Compose selection and retained-candidate/reuse procedure; no effective Docker config/runtime claim           |
+| A10      | PASS — actual native helper/recorder/consumer/offline/target/package-origin negative tests and failure propagation                |
+| A11      | PASS — 440 full/67 focused/7 private tooling/17 fixture-mode checks, relevant typing/syntax/diff checks; mandatory STOP           |
+| A12–A27  | NOT RUN — Stage 02; no build, provision, deployed parity, packaged/native/real models, promotion or consolidation claim           |
+| A28      | Stage 01 PASS; whole criterion remains unchecked until Stage 02 documentation/evidence completed                                  |
+| A29      | NOT RUN — independent final closure requires Stage 02 and all mandatory evidence                                                  |
+
+| Governing document | Stage 01 reconciliation                                                                                                                                                |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Root AGENTS        | Local layout/current AM04 IMPLEMENTED boundary; preservation/retained candidate policy retained                                                                        |
+| Server AGENTS      | Runtime layout and IMPLEMENTED/Stage02-pending boundary; exact commands delegated to MANUAL                                                                            |
+| Client AGENTS      | Exact no-op versus Stage 01 entry snapshot: backend-only runtime work does not alter verified client contracts/status                                                  |
+| RAG skill          | Exact no-op versus Stage 01 entry snapshot: same standard Docling/RapidOCR ONNX architecture, model/chunking/retrieval/provenance contracts; actual inference deferred |
+| PHASE_03           | Local AM04 IMPLEMENTED boundary; PHASE remains BUILDING; original 19 criteria retained                                                                                 |
+| PLAN_02            | Local AM04 IMPLEMENTED boundary and resolved-selection evidence reference; PLAN remains BUILDING; original 26 criteria retained                                        |
+| PLAN_02 CONTEXT    | Append-only authority, research/cleanup/failures/commands/results/criterion ledger and evidence links                                                                  |
+| PLAN_02 MANUAL     | Append-only actual setup/relocation/testing and explicitly unrun retained-candidate Stage02 proposal; earlier topology superseded prospectively                        |
+
+- Amendment 04 control is IMPLEMENTED, A01–A11 checked from evidence; A28 whole/S2 criteria remain unchecked. Historical AM01–03 VERIFIED dispositions retained; PLAN_02/PHASE_03 BUILDING. No lifecycle/integrated/Project RAG/UI closure. The authoritative local report is this section plus private manifests/logs; documents alone do not establish native compatibility.
+- **Mandatory STOP for owner review.** Proposed Stage 02 scope: independently inspect ownership/absence, download/build exact candidate/base/packages/existing model artifacts with available cache, provision only confirmed absent normal Atlas services/volumes using approved versions, explicit existing migrations, protected backups and disposable-DB recovery/migration matrices, full retained-container packaged suite, fresh AM01–03 native/HTTP/six probes and bounded real OCR/embedding/Qdrant/Ask checks, exact synthetic cleanup and preservation gate, same-image retag with same server container, exact obsolete reference cleanup and verified final reuse/health. No live Gemini, unrelated resources, prune, source overlay or Git mutation. Optional two-cycle verification-only repair policy requires explicit approval in the separate GO; it is not currently authorized.
+
+### Stage 01 final preservation/document audit
+
+- Final documentation audit PASS: all original 19 PHASE, 26 PLAN and 29 Amendment acceptance definitions exact; only A01–A11 checked. CONTEXT/MANUAL pre-existing prefixes are byte-identical; client AGENTS and RAG skill exact reviewed no-ops. HEAD/index unchanged; final whitespace check PASS. The first audit omitted the intentional test-requirements pin from its change allow-list and stopped; inspected actual differences were only the approved native helper, configuration-fixture adapter and ReportLab pin. Added that exact known input to the audit and reran successfully; no source or acceptance definition was relaxed. See `documentation-audit.json`.
+- Relocation manifest SHA-256: `535a49732279966264e228ecc1f36e5fd15bb1b3632a6d5850016eb6ce6cbe0e`; original inventory SHA-256: `e8f5743769e3b180b222c5bc1b58fafb93bb8b4f49d3f493c1605863fb042cba`; backup-readability record SHA-256: `800c19eae0ede527353592ff0c86aaa374b45472ff9ecd58b40ec1c504125d9a`. Individual historical file/backup hashes remain in the relocation manifest.
+- Final evidence seal: `server/.evidence/am04-stage01/seal.json` records hashes for current execution artifacts, governing documents and changed implementation files, without exposing their private contents. Stage 01 complete; mandatory STOP. Stage 02 A12–A27/A29 and its A28 portion remain NOT RUN.
+
+## Amendment 04 — Authorized Stage 02, retained promotion and final audit STOP — 2026-12-10
+
+### Authority and boundary
+
+- Owner approved the complete Stage 02 plan and explicitly instructed implementation. The separately selected policy allowed at most two confirmed verification-only repair cycles. No production/dependency/configuration changes, image replacement, assertion weakening or timeout extension were authorized under that policy. Both cycles below were used; no third correction/retry was performed.
+- Branch `phase-03/plan-02`, HEAD `8e9c77c89dd13a915c66f386457fb55b44c9fd03`; existing owner edits, earlier approved typing fixes, index and history preserved. No Git mutation or later Amendment work. Private execution namespace `server/.evidence/am04-stage02/`; Stage 01 evidence and its original seal were not rewritten.
+- Docker context `desktop-linux`. Fresh absence independently confirmed: no Atlas container/image/volume/network or prior latest. Lightning's existing stopped MongoDB container, image, three volumes and network were protected. No previous Atlas rollback image/data was invented. Only approved fresh Atlas services/volumes/network were initialized; no temporary acceptance containers, normal restore/downgrade, role replay or global prune.
+
+### Build, runtime and normal baseline
+
+- Reviewed candidate `atlas-server:phase-03-plan-02-am-04`; base remains exact Python 3.14.11 digest from Stage 01. First build failed when the ModelScope CDN timed out during RapidOCR acquisition. `build.log` preserves the full failure. One identical download/build retry, without changed source/model/timeout, reused cached installation layers and succeeded (`build-retry-01.log`). This acquisition retry was separate from the verification-only repair cycles.
+- Actual immutable accepted image `sha256:85d7d8fcd57c1eed8d7a546341a1185995a5b32a7118d7309a26bcb8151433dd`; canonical server container `54b28bb9a756af0ba0d0253b06f9cdc0ca2f1b7ebbbffe4e7cf62246f99a978d`. Image config digest `sha256:bff3cfc242d18596d9bda974c8d133f306b1ab1a46da5559aa6981f263ea103b`. The running server used normal production entrypoint/configuration and actual PostgreSQL/Qdrant throughout final acceptance.
+- Exact CPython 3.14.11, torch 2.15.0+cpu, torchvision 0.29.2+cpu, CUDA None and ONNX Runtime 1.32.0 verified. Exact 158-distribution Linux production inventory matches the Stage 01 resolved graph plus installer tools; all shared applicable Windows versions agree. All 107 packaged source/migration/dependency inputs match reviewed bytes; 32 functional model/tokenizer/config artifacts match historical hashes, including PP-OCRv6 small/RapidOCR and BGE-M3. Production `pip check` passed. The entire production/runtime/source/model inventory was checked again after all tests and exact tool cleanup and remained identical (`production-final-parity.json`). No production application source change.
+- Fresh actual services use PostgreSQL 18.6 and Qdrant v1.20.2. Their actual image IDs/digests/configuration are in `pre-promotion-datastores.json`; container IDs PostgreSQL `e2e1dcd329e6c4661ee90273ea54b08f71eb7a54c85e42d6b3fcbc11252f4fa7`, Qdrant `b5878cc28fea0d06cee74aedad29c2cae09ddf9b0c76eb62e64279b45095c8a9`. Exact persistent volume/network inventories are retained. No deployment used moving Qdrant latest.
+- A readable custom backup/globals was captured before DDL. Explicit `docker exec atlas-server-1 python -m alembic upgrade 0003_projects` applied the existing identity → Drive → Projects chain. Native catalog/ORM agreement, exactly eight empty application tables and normal database `atlas` were verified. Qdrant's existing 1024-dimensional cosine collection contract was established with zero points. Protected post-migration custom dump, globals and exact schema/constraint/index/alias/configuration baselines preceded normal fixtures.
+
+### Actual tests and two bounded verification-only repairs
+
+| Check                                                   | Fresh result                                                                                                                         | Evidence under `.evidence/am04-stage02/`                                          |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| Local complete deterministic selection                  | 441 PASS, 45.934s, zero failure/error/skip                                                                                           | `local-full.json`, `.log`                                                         |
+| Existing recorder/consumer tooling                      | 7 PASS                                                                                                                               | `tooling.json`, `.log`                                                            |
+| CRUD retained-target positive/negative guard and typing | PASS; 0 errors/warnings                                                                                                              | `pyright.log`; included in 441                                                    |
+| Retained packaged complete deterministic selection      | Initial 441 executed, one missing-static-reference error; corrected 441 PASS, 15.876s                                                | `packaged-full.log`, `repair-01/packaged-full.log`, copied reports                |
+| Fresh/predecessor/reversal/native integrity matrix      | PASS, exact disposable DB cleanup                                                                                                    | `native-migration.log`, `retained-evidence/projects-live-ledger.json`             |
+| Fresh plus five historical custom dump restores         | Six PASS; actual historical revisions/catalogs/row fingerprints recorded; all exact disposable DBs absent                            | `recovery-ledger.json`, `recovery.log`                                            |
+| Populated synthetic Project/source/membership recovery  | Exact complete row and constraint fingerprints PASS; both temporary DBs removed                                                      | `populated-recovery-ledger.json`, `.log`                                          |
+| Direct/ordered native preflight                         | Two PASS with raw independent lock evidence and exact cleanup                                                                        | `native-preflight.log`, `retained-evidence/tools/native/preflight/`               |
+| AM03 concurrency                                        | All six PASS; original bounds/assertions, independent PG sessions, typed OIDs, ordered chain, settled workers and exact rows         | `native-six-probes.log`, `retained-evidence/tools/native/`                        |
+| Native AM02 CRUD/locking/inherited HTTP                 | 162 assertions PASS; observed PATCH and DELETE blocking                                                                              | `native-crud.log`, `retained-evidence/tools/crud/`                                |
+| Native AM03 membership/security/CORS/OpenAPI            | 898 assertions PASS; exact 30 operations and D-AM03.07/08 only                                                                       | `native-membership.log`, `retained-evidence/tools/native/normal-http-result.json` |
+| Real chunking/documents/upload-storage                  | Initial 32 tests, 13 harness errors; corrected 32 PASS, 14.620s                                                                      | `real-documents.log`, `repair-02/real-documents.log`                              |
+| Real BGE/vector and normal HTTP upload                  | Four embedding tests PASS, 2.854s; finite 1024-d vectors; two-owner multipart/filter/retrieval and metadata/indexed-file DELETE PASS | `embedding-native.log`, `retained-evidence/tools/embedding-native-ledger.json`    |
+
+- Repair cycle 01: packaged configuration test lacked absent `/server/.dockerignore`; the snapshot script was invoked without `/server` on its import path. Initial snapshot import failed before client construction; independent read-only check confirmed zero snapshots/points. Staged only the exact checksummed missing static reference and used process-only `PYTHONPATH=/server`; no source/package/serving config edit. Reran the full packaged suite and snapshot check successfully. The empty Qdrant snapshot was downloaded, SHA-256 compared and fully read as a tar archive; it was not restored over the normal collection. Snapshot and manifest are preserved privately.
+- Repair cycle 02: real document tests relied on `tests.run`'s outer lifespan; extraction/chunking executed, then ingestion lacked initialized storage (12 subtest errors). Added an explicit in-memory Qdrant/established deterministic Provider fixture to those extraction tests, retaining real Docling/OCR/chunking and all output assertions. The other error was a preservation helper ordering every table by nonexistent `id`; changed to the full actual primary key, preserving every row comparison. Corrected the same test file's TestClient response annotation to `httpx2.Response` after typing exposed it. Final affected typing is 0 errors/warnings. Original test sources and failed logs preserved; changed tests were independently checksum verified before retry. These test-only changes affect `tests/test_03_documents.py` and `tests/test_05_upload_storage.py`.
+- Planned adapter changes affect only `tests/projects_crud_http.py` and `tests/test_36_runtime.py`: optional exact retained-target/owner/Project ledger guard, no changed native deadlines or outcome assertions. The original disposable-only guard remains when no ledger is supplied.
+- Tests 02/03/05 used fake settings, cached/offline models, side-effect guards and local in-memory stores; they do not establish real embeddings/native stores. Four test_04 checks and the separate actual PostgreSQL/Qdrant/HTTP upload/retrieval/deletion checks establish those real boundaries. Native File/Folder no-evidence SSE used actual query embeddings and exact fallback/citations/done events; positive generation/citations, input limits and error/disconnect paths were deterministic packaged regressions. No Gemini count or generation call, browser test or broader later lifecycle/Project RAG/UI acceptance is claimed.
+
+### Preservation, promotion and literal final failure
+
+- `pre-promotion-gate.json` PASS: exact normal schema (including owners/privileges), globals, complete empty canonical rows, database inventory, Qdrant config/payload indexes/aliases/zero points, immutable server/config/mount identity, healthy datastores and exact protected Lightning configuration/state/volumes/network. All 42 entry builder-cache IDs remained, with 57 records after the approved build; no missing IDs, prune or deletion. Runtime accounting/timestamps are observations, not byte-equality claims.
+- Private retained evidence was copied to host and every copied file independently hashed against the container before deletion. Exact staged test/reference files, test venv, private container tooling, copied tar and fake settings were removed; no test addition or tooling remains in production. Final production inventory/source/model hashes and `pip check` pass. All 17,925 relocated historical files were independently rehashed successfully; no historical evidence or backup was discarded.
+- After functional/recovery/preservation acceptance and exact tool cleanup, the exact accepted image was retagged `atlas-server:latest`. Immediate pre/post container `Id`, image, Config, HostConfig, mounts, creation, State and network observations were identical: promotion itself performed no restart/recreation. Reference inspection found only the canonical server using the accepted image. Only redundant tag `atlas-server:phase-03-plan-02-am-04` was untagged, without force/prune. No obsolete prior Atlas image existed.
+- Approved ordinary Compose `start server`, then `stop server`/`start server`, reused the same container/image/config/mounts and returned healthy. The original container image-reference metadata remains the removed candidate tag; `latest` resolves to the immutable accepted image. Use `start`/`stop`, not generic `up`, to avoid accidental recreation from reference/config-label differences.
+- **Literal final verification-harness FAIL:** `promote.py:54` incorrectly asserted byte-identical entire `NetworkSettings.Networks` after the intentional stop/start. Only `EndpointID` and `MacAddress` differed; exact values are in `settlement-result.json`. Network name/ID, aliases, driver options, links/IPAM configuration and actual connectivity remained intact. D-AM04.08/root §11 classify such runtime metadata as observations, not by themselves material preservation failure. This assertion was an overly strict private verification-tool defect, not a production/network-attachment failure. It should have compared stable invariants; it was not corrected or retried after the two approved cycles.
+- Read-only safety settlement PASS (`settlement-result.json`, `settled-stores.json`): same accepted image/container/config/volumes, latest-only server tag, healthy normal datastores, unchanged protected Lightning, zero canonical rows/points/disposable DBs and no staged tools. It does not rewrite the literal failed harness result or constitute a third repair/retry. Services remain running. No rollback, rebuild, container replacement, further cleanup or repair was performed after this STOP.
+
+### Criteria, documentation and review boundary
+
+- A01–A11 retain Stage 01 PASS; A12–A26 PASS from the actual fresh evidence above, including unchanged-container retag/reuse identity. A27 remains unchecked pending the final harness disposition; A28 documentation reconciliation PASS; A29 independent closure BLOCKED for review. The literal harness FAIL is preserved separately from stable safety PASS. Amendment 04 remains `IMPLEMENTED`; no blanket waiver or VERIFIED claim. The approved two-cycle policy says “Exhaustion or unresolved mandatory failure → STOP”; no additional repair authority is inferred. The observed network metadata alone is not treated as unexplained material drift.
+- Fresh AM01 support: original A01–A08 via unchanged source and fresh local/package regression; A09–A10 authority/parity; A11–A18 fresh/predecessor/reversal/integrity SQL; A19 native/package inherited regressions; A20 exact cleanup/preservation; A21 current documentation. Original A22 historical independent closure is retained, not automatically re-opened or rolled into AM04 closure.
+- Fresh AM02 support: A01–A10 via source/local/package/approved S1 review; A11–A13 current authority/package/head/startup; A14–A17/A22 via 162-check actual CRUD/lock/HTTP matrix; A18/A19 recovery/cleanup; A20 authorized fresh existing migration chain; A21/A23 accepted retained promotion; A24–A25 consolidation/stable preservation evidence with the final private audit FAIL explicitly qualified; A26 documentation. A27 retains historical closure; AM04 independent closure remains pending. Original 24-operation assertions are superseded only by AM03's six operations and exact approved schema deltas.
+- Fresh AM03 support: A01–A10 source/local/package/prior S1 review; A11–A13 current authority/immutable package/schema/startup; A14–A16/A21 898-check membership matrix; A17 independent preflight/six probes; A18 inherited native/cleanup; A19 protected recovery; A20 retained promotion; A22 full cleanup/pre-promotion preservation; A23/A24 actual latest-only consolidation/stable preservation with the literal final audit qualification; A25 documentation. A26 historical closure remains intact; no automatic new AM04/PLAN closure.
+- D-AM04.05–09 supersede historical isolated HTTP servers, final replacement deployment, split patch/package-text exceptions and old volatile-equality rules. Disposable migration/recovery databases remain allowed within the one normal PostgreSQL service; actual functional requirements were preserved. Earlier run-specific exceptions were not used for current source/package/data preservation. D-AM04.01–04 and .10 passed current runtime/native/model evidence; .11 current docs reconciled; .12–15 retain S1 evidence with fresh historical restore/hash confirmation.
+- Governing audit: root/server AGENTS current AM04 boundary and evidence links updated; client AGENTS stale PENDING corrected without client behavior change; RAG skill reviewed exact no-op (all 32 functional model artifacts and contracts unchanged); PHASE/PLAN current boundary corrected without changing 19/26 criterion definitions; CONTEXT appended actual chronology/failures/IDs; MANUAL appended exercised procedures and final STOP caveat. Amendment control/checks reflect partial final closure. No historical CONTEXT/MANUAL prefix was rewritten. `inherited-criteria.json` preserves all 75 original AM01–03 criteria for cross-reference.
+- **STOP for owner review:** resolve the final private audit disposition before closing A27/A29 or marking AM04 VERIFIED. Broader lifecycle/integrated PLAN acceptance remains separate; PLAN_02 and PHASE_03 remain `BUILDING`.
+
+- Documentation audit completion: eight governing documents reviewed; original 19 PHASE/26 PLAN and 29 AM04 criterion definitions are exact, and historical CONTEXT/MANUAL prefixes remain byte-identical. Routine documentation scripts initially rejected a removed status substring, then used Windows path separators and checkbox syntax for numbered criteria; corrected the administrative audit and verified against the preserved original numbered definitions. No runtime acceptance repair/retry resulted. Final diff, HEAD/index, changed-source and private-evidence seal results are in `final-audit.json`/`seal.json`.
+
+## Amendment 04 — Authorized audit correction and independent closure — 2026-12-11
+
+- After discussion of the literal final audit failure, the owner instructed “Yes, then do that.” This explicitly authorizes the proposed narrow additional audit correction after the original two-cycle STOP. It does not increase the standing two-cycle policy, waive a mandatory assertion, or authorize further deployment work. The original STOP was observed; it and all original failures remain unchanged.
+- New exclusive evidence: `server/.evidence/am04-audit-closure/`. The original Stage 02 seal SHA-256 `8620c65c2045806a8df55c4d9bafdd6510de1eb5cbd1a772568253aa38d41e5a` and all 188 sealed files were independently verified before work. Original `promote.py:54`, its exit-1 log, blocked ledger and sealed IMPLEMENTED snapshot remain intact; they are historical results, not overwritten passes.
+- Corrected read-only `audit.py` reuses the accepted safety-settlement checks in a separate namespace. All network names and metadata fields must match; only `EndpointID` and `MacAddress` may differ, and their exact old/new values are recorded. Container ID, image ID, Config, HostConfig, mounts and creation remain strict. This implements D-AM04.08/root §11 without weakening functional, data, configuration, cleanup or native-lock acceptance.
+- Executed `server/.venv/Scripts/python.exe server/.evidence/am04-audit-closure/audit.py`: exit 0, PASS. Fifteen actual comparator checks cover unchanged identity/network observations, preserved real stop/start endpoint/MAC changes, rejection of six stable network-field mutations, detached attachment and six protected container-field mutations. Current retained deployment comparison also passed. `settlement-result.json` records the original literal FAIL separately from this new corrected PASS.
+- Executed `server/.venv/Scripts/python.exe server/.evidence/am04-audit-closure/verify.py`: exit 0, PASS. Fresh selected Python 3.14.11, all 158 production distributions and 107 packaged source/migration/dependency-input hashes match the accepted baseline; production pip check passed. All protected Atlas/Lightning volumes and network ownership/configuration match; all 42 entry cache IDs remain. Only the three normal Atlas containers and protected Lightning container exist. Native read-only queries confirm schema head `0003_projects`, eight empty application tables, no disposable databases, zero Qdrant points and unchanged collection configuration/aliases. Test tooling remains absent. Actual normal HTTP PostgreSQL/Qdrant health passed. Lightning container remains unchanged.
+- Same accepted server `54b28bb9a756af0ba0d0253b06f9cdc0ca2f1b7ebbbffe4e7cf62246f99a978d`, image `sha256:85d7d8fcd57c1eed8d7a546341a1185995a5b32a7118d7309a26bcb8151433dd`, latest-only server tag. No promotion script rerun, stop/start, rebuild, replacement, installation, model/provider invocation, fixture writes, cleanup or Git mutation occurred during this closure. Full functional/native/model suites retain their executed Stage 02 results; no fresh full-suite rerun or live Gemini claim.
+- Independent criterion review: A01–A26 and A28 retain their executed evidence and original AM01–03 crosswalk; A27 now PASS from the corrected final inventory/preservation audit and fresh retained-runtime checks; A29 PASS after complete A01–A28 reconciliation, original criterion/prefix preservation and final documentation/Git diff audit. No mandatory failure is waived. The original overly strict audit failure remains historical; a separately authorized corrected check now passes.
+- Eight-document reconciliation: root/server/client AGENTS, PHASE and PLAN current summaries aligned; CONTEXT/MANUAL append-only; RAG skill reviewed as exact no-op because pipeline contracts/artifacts did not change. AM04 control updated and A27/A29 checked without changing any of the 29 definitions. Original 19 PHASE and 26 PLAN definitions and historical CONTEXT/MANUAL prefixes preserved. Remaining stale Stage 02-pending/current-version text reconciled; prospective procedures retain their approval requirements.
+- Final disposition: **Amendment 04 VERIFIED**; all A01–A29 PASS at their stated execution boundaries. Historical AM01–03 VERIFIED dispositions unchanged. **PLAN_02 and PHASE_03 remain BUILDING**; lifecycle/concurrency, integrated PLAN closure, Project retrieval and UI remain separate. STOP after this closure; no automatic next Amendment.
+
+### Final administrative closure completion — 2026-12-20
+
+- Work resumed under explicit owner instruction to finish. The earlier final criterion comparison failed because Path.read_text used Windows cp1252 for UTF-8 Markdown, while JSON decoded its escaped Unicode correctly. Explicit UTF-8 reads prove all original 19 PHASE and 26 PLAN definitions identical; no criterion text was changed. The original administrative AssertionError remains in the tool transcript. Only the private document audit was corrected; no runtime repair/retry resulted.
+- Existing read-only deployment checks remain dated evidence from the authorized audit correction, not new December 20 execution. Completion runs the final source/document/criterion/history/Git/evidence-integrity audit and seals the new namespace; no Docker, restart, datastore writes, build, model/provider calls or Git mutations are performed in this completion. The final ledger and seal are server/.evidence/am04-audit-closure/acceptance-ledger.json and seal.json.

@@ -14,26 +14,22 @@
 
 - **Role:** This PLAN defines the finished PLAN_01 contracts, delivery boundaries, requirements and acceptance. It is not an execution record or an implementation authorization.
 - **Instructions:** [Root AGENTS](../../../AGENTS.md) · [Server AGENTS](../../../server/AGENTS.md) · [Client AGENTS](../../../client/AGENTS.md) · [RAG SKILL](../../../.agents/skills/rag/SKILL.md).
-- **Later PLANS:** Project entities/membership, recursive Project RAG and Projects UI remain `PENDING`; this PLAN provides only a reusable multi-file RAG foundation.
+- **Later PLANS:** PLAN_02 is `BUILDING`, with persistence, CRUD and direct membership `VERIFIED`; recursive Project RAG and Projects UI remain `PENDING` under PLAN_03/04.
 - **Evidence:** Actual implementation, decisions, checks, failures and reproduction belong to Codex-owned `PHASE_03_PLAN_01_CONTEXT.md` and `PHASE_03_PLAN_01_MANUAL.md`, created at their proper lifecycle stages.
-- **Amendment 02:** `VERIFIED`; internal authorized multi-file retrieval has local, packaged, real-store, cached BGE-M3 semantic/capacity and exact cleanup/preservation evidence. At that completion public Folder Ask/new routes remained pending. Amendment 04 API/File route/token policy passed runtime checks; the preservation exception is accepted; Amendment 05 completed integrated PLAN acceptance; PLAN_01 is VERIFIED and PHASE_03 remains BUILDING.
-- **Amendment 03:** `VERIFIED`; canonical source binding, request-local grounding, unified eight-field File Ask citations and client compatibility passed applicable local, packaged, real-store/HTTP/browser and preservation acceptance. Generation was deterministic; at that completion public Folder Ask/new routes were pending; Amendment 04 runtime checks passed for the Folder API and File route; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. See [CONTEXT](PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02).
+- **PLAN_01 Amendment 02:** `VERIFIED` for internal authorized multi-file retrieval. Evidence and evaluation limits: [PLAN_01 CONTEXT](PHASE_03_PLAN_01_CONTEXT.md).
+- **PLAN_01 Amendment 03:** `VERIFIED` for canonical source binding, shared grounding, request-local indexes and unified eight-field citations. Evidence and generation boundaries: [PLAN_01 CONTEXT](PHASE_03_PLAN_01_CONTEXT.md).
 
-### Amendment 04 — `VERIFIED`, Stage 02 accepted preservation exception (2026-11-29)
+### Amendment 04 — `VERIFIED`; accepted default-bridge preservation exception
 
-- Public `POST /folders/{folder_id}/ask` and sole File browser route `/drive/file/:id/chat` passed packaged, actual HTTP and production-SPA acceptance. Old File route is removed without alias/redirect. At Amendment 04 completion, Folder composer/chat and Projects were PENDING; Amendment 05 has now VERIFIED Folder Chat and integrated PLAN_01 acceptance; PHASE_03 remains BUILDING.
+- Public `POST /folders/{folder_id}/ask` and sole File browser route `/drive/file/:id/chat` are `VERIFIED`. The old File route has no alias or redirect. PLAN_01 Amendment 04 retains its recorded default-bridge exception; integrated Folder Chat is `VERIFIED` under Amendment 05. Evidence: [PLAN_01 CONTEXT](PHASE_03_PLAN_01_CONTEXT.md).
 - Folder global k=12/max 100, strict question-only request, direct owned-ready snapshot, complete MatchAny, trusted eight-field citations and native SSE passed runtime checks. File default 5/range 1–20 and exact-file filter remain.
 - User approved **12,000 input tokens as default**, including private `.env`. Schema, example and Compose agree. Shared exact-string/model preflight rejects excess before SSE/generation with 413 `GENERATION_INPUT_LIMIT_EXCEEDED` / `This question requires more source context than Atlas supports.` Count failure remains sanitized 502; no truncation or heuristic.
-- Cached SDK 3.4.0/configured `gemini-3.8-flash`: six stable counts (248, 4,628, 11,578 twice each); two bounded Interactions calls reported exactly matching input usage on the small/large samples. Sample parity is observed evidence, not a universal future guarantee. No further provider calls were made.
-- Stage 02: 241 packaged backend tests, 431 client tests, 169 instrumented actual HTTP assertions, 36 production-browser assertions and 12 normal-container checks passed. Normal rebuilt server image/container retained; original stopped states restored. PostgreSQL/Qdrant exact cleanup, original images/cache and application resources preserved. **Literal default Docker bridge identity comparison remains FAILED (ID/creation time only), cause unestablished. The exception is accepted under user-delegated judgment and the approved closure plan: Atlas uses its unchanged separate network. A23 is accepted with this exception; Amendment 04 is VERIFIED.** CONTEXT/MANUAL contain exact evidence, qualifiers and failures.
 
 ---
 
-### Amendment 05 — `VERIFIED`, approved Stage 02 (2026-11-30)
+### Amendment 05 — `VERIFIED`; integrated Folder Chat
 
-- Bottom-of-folder composer and `/drive/:id/chat` are VERIFIED; consume-once memory handoff, visit/session isolation and independent exchanges reuse authenticated File/Folder POST-SSE. Eight canonical SPA routes; 19 backend operations unchanged.
-- Amendment 05 and PLAN_01 are VERIFIED after approved Stage 02: 321 packaged tests, 476 client tests, 167 deterministic real-store ASGI assertions, 26 normal native HTTP checks, live production-browser Folder/File/two-owner acceptance, 45 provider-injected production replay assertions, 8 additional browser checks and 4 actual development StrictMode assertions. Exact datastore and Docker preservation passed; PHASE_03 remains BUILDING for Projects. See PLAN_01 CONTEXT/MANUAL for evidence boundaries and harness failures.
-- Amendment 05 and PLAN_01 are independently VERIFIED after all 30 Amendment and 21 PLAN criteria passed at their stated evidence boundaries. PHASE_03 remains BUILDING for Project PLANS. Earlier Amendment 04 literal bridge failure and accepted exception remain historical; this run needed no new exception.
+- Bottom-of-folder composer and `/drive/:id/chat` are `VERIFIED`; consume-once memory handoff, visit/session isolation and independent exchanges reuse authenticated File/Folder POST-SSE. Evidence: [PLAN_01 CONTEXT](PHASE_03_PLAN_01_CONTEXT.md).
 
 ## 1. PLAN Objective & Completion Boundary
 
@@ -72,8 +68,8 @@
 | Browser  | React/Vite/TanStack Router SPA, Bun, authenticated fetch and streaming                    | Extend verified routes/components, not revive Next.js       |
 | Evidence | Historical Phase 2 packaged/backend/browser and two-owner acceptance                      | Keep historical; rerun affected regressions as new evidence |
 
-- Phase 2's recorded final acceptance included **424 client tests**, **329 packaged backend tests**, **222 production-browser checks** and an **accepted historical Docker builder-cache comparison failure**. Those counts are historical, not PLAN_01 results.
-- The last inspected remote reference was `phase-02/plan-04`. Local worktree, `master` integration, branches and runtime state require fresh read-only inspection before implementation.
+- PHASE_02 acceptance and its historical builder-cache exception are recorded in [PHASE_02 CONTEXT](../../PHASE_02/PLAN_04/PHASE_02_PLAN_04_CONTEXT.md). Prior results are not fresh PLAN_01 evidence or numeric test targets.
+- Inspect the actual worktree and approved PLAN branch before implementation; historical checkout observations belong in CONTEXT.
 - Current code and executed observations determine _what exists_; approved PHASE*03 decisions determine \_the planned supersession*.
 
 ### Documentation Alignment Prerequisite

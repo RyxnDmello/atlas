@@ -1,1 +1,1 @@
-"""Project metadata request and response contracts."""
+"""Project metadata and direct membership contracts."""

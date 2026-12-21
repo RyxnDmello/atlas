@@ -1,19 +1,20 @@
 from unittest import TestCase
 from contextlib import ExitStack
 from types import SimpleNamespace
+from httpx import ConnectError, Headers
+from fastapi.testclient import TestClient
 from unittest.mock import Mock, PropertyMock, patch
 from datetime import date, datetime, timedelta, timezone
 
-from app.main import app
-from app.errors.api import ApiError
 from app.core.runtime import storage
-
-from fastapi.testclient import TestClient
-from httpx import ConnectError, Headers
+from app.db.postgres import Database
 
 from qdrant_client import QdrantClient
 from qdrant_client.http.models import CollectionStatus
 from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
+
+from app.main import app
+from app.errors.api import ApiError
 
 from tests.postgres import database
 from tests.test_05_upload_storage import Provider
@@ -80,6 +81,7 @@ class DatabaseHealthTests(TestCase):
                 response = self.http.get("/system/health/databases")
 
                 self.assertEqual(response.status_code, 200)
+                self.assertNotIn("FILE_DELETING", response.text)
                 self.assertEqual(list(response.json()["qdrant"]), [
                     "version", "status", "uptime", "started", "collection",
                 ])
@@ -109,6 +111,49 @@ class DatabaseHealthTests(TestCase):
         self.assertTrue(
             all("status=healthy" in entry for entry in logs.output))
 
+    def test_liveness_never_emits_file_deleting(self) -> None:
+        """The shared schema addition does not change liveness execution."""
+        response = self.http.get("/system/health")
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("FILE_DELETING", response.text)
+        self.assertEqual(set(response.json()), {"version", "status", "uptime"})
+        self.assertEqual(response.json()["status"], "Server Healthy")
+
+    def test_unavailable_datastores_keep_existing_health_codes(self) -> None:
+        """Exercise actual runtime guards and PostgreSQL exception translation."""
+        with (
+            patch("app.core.runtime._storage", None),
+            patch("app.core.runtime._postgres", None),
+            self.assertLogs("app.core.logging", level="WARNING"),
+        ):
+            response = self.http.get("/system/health/databases")
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("FILE_DELETING", response.text)
+        self.assertEqual(response.json(), {
+            "qdrant": {"status": "unhealthy", "error": "Upload storage is not initialized",
+                       "code": "INTERNAL_SERVER_ERROR"},
+            "postgres": {"status": "PostgreSQL Unhealthy", "error": "Unable to connect to PostgreSQL",
+                         "code": "POSTGRES_CONNECTION_FAILED"},
+        })
+
+        failing_engine = Mock()
+        failing_engine.connect.side_effect = ConnectionError(
+            "private driver details")
+        failing = Database(engine=failing_engine, sessions=Mock())
+        with (
+            patch("app.routers.system.postgres", return_value=failing),
+            self.assertLogs("app.core.logging", level="WARNING"),
+        ):
+            response = self.http.get("/system/health/databases")
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("FILE_DELETING", response.text)
+        self.assertEqual(response.json()["postgres"], {
+            "status": "PostgreSQL Unhealthy", "error": "Unable to connect to PostgreSQL",
+            "code": "POSTGRES_CONNECTION_FAILED",
+        })
+        self.assertEqual(response.json()["qdrant"]["status"], "Qdrant Healthy")
+        self.assertNotIn("private driver", response.text)
+
     def test_missing_collection_is_reported_without_creation(self) -> None:
         """Report a missing collection as unhealthy without recreating it."""
         with (
@@ -124,6 +169,7 @@ class DatabaseHealthTests(TestCase):
             self.telemetry.assert_not_called()
 
         self.assertEqual(response.status_code, 200)
+        self.assertNotIn("FILE_DELETING", response.text)
         self.assertEqual(response.json(), {"postgres": {"status": "PostgreSQL Healthy", "version": "18.6"}, "qdrant": {
             "status": "unhealthy",
             "error": "Qdrant collection is unavailable",
@@ -148,6 +194,7 @@ class DatabaseHealthTests(TestCase):
                 response = self.http.get("/system/health/databases")
 
             self.assertEqual(response.status_code, 200)
+            self.assertNotIn("FILE_DELETING", response.text)
             self.assertEqual(response.json(), {"postgres": {"status": "PostgreSQL Healthy", "version": "18.6"}, "qdrant": {
                 "status": "unhealthy",
                 "error": "Unable to inspect Qdrant collection",
@@ -178,6 +225,7 @@ class DatabaseHealthTests(TestCase):
             self.telemetry.assert_not_called()
 
         self.assertEqual(response.status_code, 200)
+        self.assertNotIn("FILE_DELETING", response.text)
         self.assertEqual(response.json(), {"postgres": {"status": "PostgreSQL Healthy", "version": "18.6"}, "qdrant": {
             "status": "unhealthy",
             "error": "Upload storage is not initialized",
@@ -193,6 +241,7 @@ class DatabaseHealthTests(TestCase):
             response = self.http.get("/system/health/databases")
 
         self.assertEqual(response.status_code, 200)
+        self.assertNotIn("FILE_DELETING", response.text)
 
         body = response.json()["qdrant"]
 
@@ -218,6 +267,7 @@ class DatabaseHealthTests(TestCase):
             response = self.http.get("/system/health/databases")
 
         self.assertEqual(response.status_code, 200)
+        self.assertNotIn("FILE_DELETING", response.text)
 
         body = response.json()["qdrant"]
 
@@ -238,6 +288,7 @@ class DatabaseHealthTests(TestCase):
         response = self.http.get("/system/health/databases")
 
         self.assertEqual(response.status_code, 200)
+        self.assertNotIn("FILE_DELETING", response.text)
 
         body = response.json()["qdrant"]
 
@@ -256,6 +307,7 @@ class DatabaseHealthTests(TestCase):
             response = self.http.get("/system/health/databases")
 
         self.assertEqual(response.status_code, 200)
+        self.assertNotIn("FILE_DELETING", response.text)
 
         body = response.json()["qdrant"]
 
@@ -272,6 +324,7 @@ class DatabaseHealthTests(TestCase):
                 response = self.http.get("/system/health/databases")
 
             self.assertEqual(response.status_code, 200)
+            self.assertNotIn("FILE_DELETING", response.text)
 
             body = response.json()["qdrant"]
 
@@ -289,6 +342,7 @@ class DatabaseHealthTests(TestCase):
                 response = self.http.get("/system/health/databases")
 
             self.assertEqual(response.status_code, 200)
+            self.assertNotIn("FILE_DELETING", response.text)
 
             body = response.json()["qdrant"]
 

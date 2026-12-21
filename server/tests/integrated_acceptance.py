@@ -8,6 +8,7 @@ from unittest.mock import patch
 from httpx import Client, Response
 from collections.abc import Iterator
 from fastapi.testclient import TestClient
+from httpx2 import Response as Httpx2Response
 from contextlib import ExitStack, contextmanager
 
 from sqlalchemy import delete, select
@@ -46,7 +47,7 @@ def released(database: Database) -> None:
         assert database.engine.pool.checkedout() == 0
 
 
-def credentials(response: Response, private: list[str]) -> tuple[str, str]:
+def credentials(response: Response | Httpx2Response, private: list[str]) -> tuple[str, str]:
     """Inspect known auth JSON responses without printing credentials or touching SSE."""
     assert response.status_code == 200
     body = response.json()
@@ -177,7 +178,7 @@ def listing(client: Http, auth: dict[str, str], parent: str | None = None) -> di
     return body
 
 
-def denied(response: Response, status: int, code: str, message: str) -> None:
+def denied(response: Response | Httpx2Response, status: int, code: str, message: str) -> None:
     """Require ordinary privacy-safe JSON, including before any ask stream commitment."""
     assert response.status_code == status
     assert response.headers["content-type"].startswith("application/json")
@@ -470,15 +471,15 @@ def acceptance(database: Database, clients: tuple[Http, Http], storage: Storage,
             storage, scope(survivor)) == survivor_points
         query(database, storage, users[1].id, survivor, "Owner 1")
         origin = constants.cors.CORS_ORIGINS[0]
-        for method in ("GET", "POST", "PATCH", "DELETE"):
+        for method in ("GET", "POST", "PATCH", "PUT", "DELETE"):
             response = a.options("/files", headers={"Origin": origin, "Access-Control-Request-Method": method,
                                                     "Access-Control-Request-Headers": "Authorization, Content-Type"})
             assert response.status_code == 200 and response.headers[
                 "access-control-allow-origin"] == origin
             assert response.headers["access-control-allow-credentials"] == "true"
             assert set(response.headers["access-control-allow-methods"].replace(
-                " ", "").split(",")) == {"GET", "POST", "PATCH", "DELETE"}
-        for origin, method in ((origin, "PUT"), ("https://" + uuid4().hex + ".invalid", "POST")):
+                " ", "").split(",")) == {"GET", "POST", "PATCH", "PUT", "DELETE"}
+        for origin, method in ((origin, "TRACE"), ("https://" + uuid4().hex + ".invalid", "POST")):
             assert a.options(
                 "/files", headers={"Origin": origin, "Access-Control-Request-Method": method}).status_code == 400
         assert "/documents/upload" not in a.get(

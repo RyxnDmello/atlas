@@ -32,4 +32,5 @@ server/tests/fixtures/blank-middle-page.pdf
 client/out/
 client/.next/
 .playwright-mcp/
+server/.evidence/
 client/*.tsbuildinfo

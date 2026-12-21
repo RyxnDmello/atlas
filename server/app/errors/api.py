@@ -20,6 +20,7 @@ AuthErrorCode = Literal[
     "VERIFICATION_NOT_REQUIRED",
 ]
 FileErrorCode = Literal[
+    "FILE_DELETING",
     "FILE_NOT_FOUND",
     "FILE_NOT_READY",
     "INVALID_FILE_TYPE",
@@ -48,6 +49,7 @@ ErrorCode = CommonErrorCode | FileErrorCode | QdrantErrorCode | GenerationErrorC
 
 STATUS_BY_CODE: dict[ErrorCode, int] = {
     "BAD_REQUEST": 400,
+    "FILE_DELETING": 409,
     "FILE_NOT_READY": 409,
     "FILE_NOT_FOUND": 404,
     "FOLDER_NOT_FOUND": 404,

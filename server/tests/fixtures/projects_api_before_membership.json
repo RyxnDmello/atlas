@@ -1,0 +1,1998 @@
+{
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Registration",
+        "description": "Keep password hashing and synchronous database work off the event loop.",
+        "operationId": "registration_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/verify": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Verification",
+        "description": "Set the refresh cookie only after verification persistence commits.",
+        "operationId": "verification_auth_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticatedResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Logging In",
+        "description": "Keep synchronous credential and database work off the event loop.",
+        "operationId": "logging_in_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticatedResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/resend": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Resending",
+        "description": "Replace the auth verification without issuing credentials.",
+        "operationId": "resending_auth_resend_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Refreshing",
+        "description": "Read only the refresh cookie and issue credentials after rotation commits.",
+        "operationId": "refreshing_auth_refresh_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticatedResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Logging Out",
+        "description": "Clear the cookie only after successful idempotent current-session logout.",
+        "operationId": "logging_out_auth_logout_post",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        }
+      }
+    },
+    "/auth": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Authenticated",
+        "description": "Expose only the safe canonical profile supplied by the shared auth dependency.",
+        "operationId": "authenticated_auth_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticatedUser"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/files": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Creation",
+        "description": "Read transient input, delegate lifecycle orchestration, and always close the upload.",
+        "operationId": "creation_files_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/FileUpload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/files/{file_id}": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Detail",
+        "description": "Read owned canonical metadata independently of retrieval readiness.",
+        "operationId": "detail_files__file_id__get",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "File Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Metadata",
+        "description": "Delegate a ready-only canonical metadata transaction.",
+        "operationId": "metadata_files__file_id__patch",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "File Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FilePatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Removal",
+        "description": "Return an empty success only after the final canonical delete commits.",
+        "operationId": "removal_files__file_id__delete",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "File Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/files/{file_id}/ask": {
+      "post": {
+        "tags": [
+          "files"
+        ],
+        "summary": "Ask",
+        "description": "Stream provisional clean deltas, then trusted citations and one success terminal.",
+        "operationId": "ask_files__file_id__ask_post",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "File Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/event-stream": {
+                "itemSchema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "string"
+                    },
+                    "event": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "retry": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/health/databases": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Databases",
+        "description": "Report required databases independently using prepared resources and HTTP 200.",
+        "operationId": "databases_system_health_databases_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DatabaseHealth"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/system/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "Health",
+        "description": "Return a liveness response for the running API process.\n\nReturns:\n    The version, status, and uptime of the server.",
+        "operationId": "health_system_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health System Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/folders": {
+      "get": {
+        "tags": [
+          "folders"
+        ],
+        "summary": "Root",
+        "description": "List the authenticated owner's logical root without accepting query selectors.",
+        "operationId": "root_folders_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FolderListingResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "folders"
+        ],
+        "summary": "Creation",
+        "description": "Create metadata only after authentication and owner-scoped parent resolution.",
+        "operationId": "creation_folders_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FolderResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/folders/{folder_id}": {
+      "get": {
+        "tags": [
+          "folders"
+        ],
+        "summary": "Browse",
+        "description": "Resolve an owned folder and its direct children from canonical state.",
+        "operationId": "browse_folders__folder_id__get",
+        "parameters": [
+          {
+            "name": "folder_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Folder Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FolderListingResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "folders"
+        ],
+        "summary": "Patch",
+        "description": "Delegate the allowed metadata update without accepting a new location or owner.",
+        "operationId": "patch_folders__folder_id__patch",
+        "parameters": [
+          {
+            "name": "folder_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Folder Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FolderResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/folders/{folder_id}/ask": {
+      "post": {
+        "tags": [
+          "folders"
+        ],
+        "summary": "Ask",
+        "description": "Emit the shared native SSE contract with the exact folder fallback.",
+        "operationId": "ask_folders__folder_id__ask_post",
+        "parameters": [
+          {
+            "name": "folder_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Folder Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderAskRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/event-stream": {
+                "itemSchema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "string"
+                    },
+                    "event": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "retry": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects": {
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Collection",
+        "description": "List the authenticated owner's complete Project collection.",
+        "operationId": "collection_projects_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Creation",
+        "description": "Create metadata for the authenticated owner.",
+        "operationId": "creation_projects_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{project_id}": {
+      "get": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Detail",
+        "description": "Read owned metadata without expanding membership.",
+        "operationId": "detail_projects__project_id__get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Metadata",
+        "description": "Delegate one locked metadata transaction.",
+        "operationId": "metadata_projects__project_id__patch",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "projects"
+        ],
+        "summary": "Removal",
+        "description": "Acknowledge an empty success only after the Project deletion commits.",
+        "operationId": "removal_projects__project_id__delete",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "schemas": {
+    "AskRequest": {
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Question"
+        },
+        "top_k": {
+          "type": "integer",
+          "maximum": 20.0,
+          "minimum": 1.0,
+          "title": "Top K",
+          "default": 5
+        }
+      },
+      "type": "object",
+      "required": [
+        "question"
+      ],
+      "title": "AskRequest",
+      "description": "Use the same trimmed question and bounded top-k contract as retrieval."
+    },
+    "AuthenticatedResponse": {
+      "properties": {
+        "access_token": {
+          "type": "string",
+          "title": "Access Token"
+        },
+        "user": {
+          "$ref": "#/components/schemas/AuthenticatedUser"
+        }
+      },
+      "type": "object",
+      "required": [
+        "access_token",
+        "user"
+      ],
+      "title": "AuthenticatedResponse"
+    },
+    "AuthenticatedUser": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Id"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name"
+        },
+        "email": {
+          "type": "string",
+          "title": "Email"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "email"
+      ],
+      "title": "AuthenticatedUser"
+    },
+    "CollectionHealth": {
+      "properties": {
+        "status": {
+          "type": "string",
+          "title": "Status"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name"
+        },
+        "points": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Points"
+        }
+      },
+      "type": "object",
+      "required": [
+        "status",
+        "name",
+        "points"
+      ],
+      "title": "CollectionHealth",
+      "description": "Describe an accessible collection using Qdrant's reported metadata."
+    },
+    "DatabaseHealth": {
+      "properties": {
+        "qdrant": {
+          "$ref": "#/components/schemas/QdrantHealth"
+        },
+        "postgres": {
+          "$ref": "#/components/schemas/PostgresHealth"
+        }
+      },
+      "type": "object",
+      "required": [
+        "qdrant",
+        "postgres"
+      ],
+      "title": "DatabaseHealth",
+      "description": "Represent independent Qdrant and PostgreSQL diagnostics."
+    },
+    "DiagnosticError": {
+      "properties": {
+        "error": {
+          "type": "string",
+          "title": "Error"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "BAD_REQUEST",
+                "UNPROCESSABLE_ENTITY",
+                "INTERNAL_SERVER_ERROR"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "FILE_NOT_FOUND",
+                "FILE_NOT_READY",
+                "INVALID_FILE_TYPE",
+                "INVALID_FILE_SIZE",
+                "FILE_UPLOAD_FAILED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "QDRANT_COLLECTION_ERROR",
+                "QDRANT_CONNECTION_FAILED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "GENERATION_FAILED",
+                "GENERATION_INPUT_LIMIT_EXCEEDED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "POSTGRES_OPERATION_FAILED",
+                "POSTGRES_CONNECTION_FAILED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "ACCOUNT_NOT_FOUND",
+                "INVALID_CREDENTIALS",
+                "INVALID_ACCESS_TOKEN",
+                "INVALID_VERIFICATION",
+                "VERIFICATION_EXPIRED",
+                "INVALID_REFRESH_TOKEN",
+                "VERIFICATION_REQUIRED",
+                "ACCOUNT_ALREADY_EXISTS",
+                "VERIFICATION_NOT_REQUIRED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "FOLDER_NOT_FOUND",
+                "FOLDER_SCOPE_LIMIT_EXCEEDED"
+              ]
+            },
+            {
+              "type": "string",
+              "const": "PROJECT_NOT_FOUND"
+            }
+          ],
+          "title": "Code"
+        }
+      },
+      "type": "object",
+      "required": [
+        "error",
+        "code"
+      ],
+      "title": "DiagnosticError",
+      "description": "Describe a supplementary diagnostic failure without raw transport details."
+    },
+    "FilePatch": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "FilePatch",
+      "description": "Distinguish omitted metadata from an explicitly cleared description."
+    },
+    "FileResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Id"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "original_name": {
+          "type": "string",
+          "title": "Original Name"
+        },
+        "extension": {
+          "type": "string",
+          "title": "Extension"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "title": "Size Bytes"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "processing",
+            "ready",
+            "deleting"
+          ],
+          "title": "Status"
+        },
+        "folder_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Folder Id"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "original_name",
+        "extension",
+        "size_bytes",
+        "status",
+        "folder_id",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "FileResponse",
+      "description": "List canonical file metadata; visibility does not imply RAG readiness."
+    },
+    "FileUpload": {
+      "properties": {
+        "file": {
+          "type": "string",
+          "contentMediaType": "application/octet-stream",
+          "title": "File"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "folder_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Folder Id"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "file",
+        "name"
+      ],
+      "title": "FileUpload",
+      "description": "Accept only upload input; canonical identity and source facts are server-owned."
+    },
+    "FolderAskRequest": {
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Question"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "question"
+      ],
+      "title": "FolderAskRequest",
+      "description": "Accept only a trimmed question; scope and limits belong to the server."
+    },
+    "FolderCreate": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Id"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "title": "FolderCreate",
+      "description": "Validate metadata and immutable initial location for a new owned folder."
+    },
+    "FolderListingResponse": {
+      "properties": {
+        "folder": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/FolderResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "folders": {
+          "items": {
+            "$ref": "#/components/schemas/FolderResponse"
+          },
+          "type": "array",
+          "title": "Folders"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/components/schemas/FileResponse"
+          },
+          "type": "array",
+          "title": "Files"
+        }
+      },
+      "type": "object",
+      "required": [
+        "folder",
+        "folders",
+        "files"
+      ],
+      "title": "FolderListingResponse",
+      "description": "Return one selected location and only its immediate contents."
+    },
+    "FolderPatch": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "FolderPatch",
+      "description": "Keep omitted fields distinct from an explicitly cleared description."
+    },
+    "FolderResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Id"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Parent Id"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "parent_id",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "FolderResponse",
+      "description": "Expose canonical folder metadata without ownership or hierarchy expansion."
+    },
+    "HTTPValidationError": {
+      "properties": {
+        "detail": {
+          "items": {
+            "$ref": "#/components/schemas/ValidationError"
+          },
+          "type": "array",
+          "title": "Detail"
+        }
+      },
+      "type": "object",
+      "title": "HTTPValidationError"
+    },
+    "LoginRequest": {
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "title": "Email"
+        },
+        "password": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 8,
+          "format": "password",
+          "title": "Password",
+          "writeOnly": true
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "email",
+        "password"
+      ],
+      "title": "LoginRequest",
+      "description": "Keep the shared canonical email and preserve literal password input."
+    },
+    "PostgresHealth": {
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "PostgreSQL Healthy",
+            "PostgreSQL Unhealthy"
+          ],
+          "title": "Status"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "BAD_REQUEST",
+                "UNPROCESSABLE_ENTITY",
+                "INTERNAL_SERVER_ERROR"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "FILE_NOT_FOUND",
+                "FILE_NOT_READY",
+                "INVALID_FILE_TYPE",
+                "INVALID_FILE_SIZE",
+                "FILE_UPLOAD_FAILED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "QDRANT_COLLECTION_ERROR",
+                "QDRANT_CONNECTION_FAILED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "GENERATION_FAILED",
+                "GENERATION_INPUT_LIMIT_EXCEEDED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "POSTGRES_OPERATION_FAILED",
+                "POSTGRES_CONNECTION_FAILED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "ACCOUNT_NOT_FOUND",
+                "INVALID_CREDENTIALS",
+                "INVALID_ACCESS_TOKEN",
+                "INVALID_VERIFICATION",
+                "VERIFICATION_EXPIRED",
+                "INVALID_REFRESH_TOKEN",
+                "VERIFICATION_REQUIRED",
+                "ACCOUNT_ALREADY_EXISTS",
+                "VERIFICATION_NOT_REQUIRED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "FOLDER_NOT_FOUND",
+                "FOLDER_SCOPE_LIMIT_EXCEEDED"
+              ]
+            },
+            {
+              "type": "string",
+              "const": "PROJECT_NOT_FOUND"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Code"
+        }
+      },
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "title": "PostgresHealth",
+      "description": "Report minimal PostgreSQL connectivity without connection details."
+    },
+    "ProjectCreate": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "title": "ProjectCreate",
+      "description": "Accept metadata only; the server assigns identity, owner and timestamps."
+    },
+    "ProjectListResponse": {
+      "properties": {
+        "projects": {
+          "items": {
+            "$ref": "#/components/schemas/ProjectResponse"
+          },
+          "type": "array",
+          "title": "Projects"
+        }
+      },
+      "type": "object",
+      "required": [
+        "projects"
+      ],
+      "title": "ProjectListResponse",
+      "description": "Return the complete owner-scoped Project collection, including an empty list."
+    },
+    "ProjectPatch": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "title": "ProjectPatch",
+      "description": "Preserve omitted metadata and allow only description to be cleared."
+    },
+    "ProjectResponse": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Id"
+        },
+        "name": {
+          "type": "string",
+          "title": "Name"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "description",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "ProjectResponse",
+      "description": "Expose Project metadata without owner identity or membership expansion."
+    },
+    "QdrantHealth": {
+      "properties": {
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Version"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Qdrant Healthy",
+            "unhealthy"
+          ],
+          "title": "Status"
+        },
+        "uptime": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Uptime"
+        },
+        "started": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Started"
+        },
+        "collection": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/CollectionHealth"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "diagnostics_error": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/DiagnosticError"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "BAD_REQUEST",
+                "UNPROCESSABLE_ENTITY",
+                "INTERNAL_SERVER_ERROR"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "FILE_NOT_FOUND",
+                "FILE_NOT_READY",
+                "INVALID_FILE_TYPE",
+                "INVALID_FILE_SIZE",
+                "FILE_UPLOAD_FAILED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "QDRANT_COLLECTION_ERROR",
+                "QDRANT_CONNECTION_FAILED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "GENERATION_FAILED",
+                "GENERATION_INPUT_LIMIT_EXCEEDED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "POSTGRES_OPERATION_FAILED",
+                "POSTGRES_CONNECTION_FAILED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "ACCOUNT_NOT_FOUND",
+                "INVALID_CREDENTIALS",
+                "INVALID_ACCESS_TOKEN",
+                "INVALID_VERIFICATION",
+                "VERIFICATION_EXPIRED",
+                "INVALID_REFRESH_TOKEN",
+                "VERIFICATION_REQUIRED",
+                "ACCOUNT_ALREADY_EXISTS",
+                "VERIFICATION_NOT_REQUIRED"
+              ]
+            },
+            {
+              "type": "string",
+              "enum": [
+                "FOLDER_NOT_FOUND",
+                "FOLDER_SCOPE_LIMIT_EXCEEDED"
+              ]
+            },
+            {
+              "type": "string",
+              "const": "PROJECT_NOT_FOUND"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Code"
+        }
+      },
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "title": "QdrantHealth",
+      "description": "Report connectivity and optional Qdrant metadata independently."
+    },
+    "RegistrationRequest": {
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "title": "Email"
+        },
+        "password": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 8,
+          "format": "password",
+          "title": "Password",
+          "writeOnly": true
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "name",
+        "email",
+        "password"
+      ],
+      "title": "RegistrationRequest",
+      "description": "Validate identity input while preserving the literal password."
+    },
+    "RegistrationResponse": {
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "verification_required",
+          "title": "Status",
+          "default": "verification_required"
+        }
+      },
+      "type": "object",
+      "title": "RegistrationResponse",
+      "description": "Registration requests verification without authenticating the account."
+    },
+    "ResendRequest": {
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "title": "Email"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "email"
+      ],
+      "title": "ResendRequest",
+      "description": "Accept a canonical account email for auth verification replacement."
+    },
+    "ValidationError": {
+      "properties": {
+        "loc": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ]
+          },
+          "type": "array",
+          "title": "Location"
+        },
+        "msg": {
+          "type": "string",
+          "title": "Message"
+        },
+        "type": {
+          "type": "string",
+          "title": "Error Type"
+        },
+        "input": {
+          "title": "Input"
+        },
+        "ctx": {
+          "type": "object",
+          "title": "Context"
+        }
+      },
+      "type": "object",
+      "required": [
+        "loc",
+        "msg",
+        "type"
+      ],
+      "title": "ValidationError"
+    },
+    "VerifyRequest": {
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "title": "Email"
+        },
+        "otp": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$",
+          "title": "Otp"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "email",
+        "otp"
+      ],
+      "title": "VerifyRequest",
+      "description": "Require an exact string OTP, including any leading zeroes."
+    }
+  }
+}

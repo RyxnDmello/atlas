@@ -1,6 +1,6 @@
 # PHASE_03 PLAN_02 — Amendment 02: Authenticated Project CRUD
 
-> **VERIFIED — OWNER-APPROVED PRESERVATION EXCEPTION.** Stage 02 packaged/native CRUD acceptance, backup/recovery, Gates 1–3, normal migration/promotion and exact server consolidation passed. The owner authorized closure with the narrow default-bridge ID exception; the literal comparison remains FAILED and its cause unestablished. All A01–A27 are reconciled, with A25 accepted by exception. See the final CONTEXT/MANUAL closure entry; PLAN_02/PHASE_03 remain BUILDING.
+> **Status:** `VERIFIED` with the owner-approved default-bridge ID exception (A25). The literal failed comparison and unestablished cause are retained in [CONTEXT](../PHASE_03_PLAN_02_CONTEXT.md). PLAN_02/PHASE_03 remain `BUILDING`.
 
 ## 1. Amendment Control
 
@@ -27,14 +27,7 @@
 
 ### Verified Starting State
 
-| Surface         | Recorded Boundary (Historical Evidence, Not A Fresh Run)                                                                                                   |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Source          | Eight registered application tables; `0003_projects` head; approved File composite uniqueness and typed association constraints                            |
-| Amendment 01    | All 22 criteria passed; 367 applicable local and 367 packaged deterministic tests; real PostgreSQL disposable migration/integrity matrix passed            |
-| Normal Database | `0002_drive`, five application tables; normal upgrade intentionally unperformed                                                                            |
-| Normal Server   | Original image/container retained, stopped; 19 public operations                                                                                           |
-| Candidate       | `atlas-server:projects-am01-stage02`, recorded image prefix `44fdee8cebd3`; verified but unpromoted                                                        |
-| Preservation    | Complete normal PG/Qdrant state and original Docker resources preserved; one candidate image and ten additive cache records allowed in the predecessor run |
+The verified persistence predecessor supplies the eight-table schema and `0003_projects` migration. Its original normal-database state, image/container identities, tests and resource inventory are historical evidence in [CONTEXT](../PHASE_03_PLAN_02_CONTEXT.md).
 
 - Use actual current local documents and checkout; the owner confirmed locally updated documents need not be pushed for implementation.
 - Remote inspection establishes existing API/pipeline conventions only. It does not establish current local source, Git status, runtime identities or data.
@@ -255,7 +248,7 @@ Any newly necessary material change requires owner approval before implementatio
 
 ## 8. Stage 02 — Integrated/Runtime Acceptance (Requires Separate Approval)
 
-> **EXECUTED WITH SEPARATE OWNER APPROVAL.** The owner approved the Stage 02 plan and explicitly instructed “Yes, implement Stage 02”. Gates 1–3, normal migration/promotion, exact server consolidation and stopped-state restoration passed. Final preservation found a default-bridge ID change; literal comparison remains FAILED and the owner subsequently accepted its narrow exception for VERIFIED closure. The following procedure remains the binding execution order for this recorded run; future runs require new approval.
+Stage 02 execution and closure authority are recorded in [CONTEXT](../PHASE_03_PLAN_02_CONTEXT.md). The procedure below defines the approved acceptance order; historical approval does not authorize a new run.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1e2e', 'primaryColor': '#45475a', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#89b4fa', 'lineColor': '#a6adc8', 'secondaryColor': '#313244', 'tertiaryColor': '#181825', 'fontFamily': 'Inter, sans-serif'}}}%%

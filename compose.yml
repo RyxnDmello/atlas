@@ -10,6 +10,7 @@ services:
   # ======================================================
 
   server:
+    image: ${ATLAS_SERVER_IMAGE:-atlas-server:latest}
     build:
       context: ./server
       args:

@@ -22,7 +22,7 @@ Evidence-backed starting state (confirm in the current repository):
 - PHASE_02_PLAN_01: IMPLEMENTED & VERIFIED — PostgreSQL-backed auth, rotating HttpOnly refresh sessions, and FastAPI /auth contracts.
 - PHASE_02_PLAN_02: IMPLEMENTED & VERIFIED — owner-scoped drive backend and ready-gated file RAG; no frontend drive workflow is implied by this verification.
 - PHASE_02_PLAN_03: IMPLEMENTED & VERIFIED — Next.js/Bun client registration, OTP verification/resend, login/logout, single Zustand auth authority, encryption, shared HTTP, protected /dashboard and complete recorded browser acceptance.
-- PLAN_03's final chronological CONTEXT/MANUAL record 20/20 accepted criteria, 246 total client tests, Chromium/static-export/live-FastAPI acceptance, and exact synthetic datastore/resource preservation. These are HISTORICAL results, not Amendment 01 tests or pass-count targets.
+- PLAN_03 prerequisite acceptance is recorded in [CONTEXT](../../PLAN_03/PHASE_02_PLAN_03_CONTEXT.md); historical outcomes are not Amendment 01 tests or pass-count targets.
 - PHASE_02: IMPLEMENTED, UNVERIFIED. PLAN_04 and this Amendment: NOT YET BUILT.
 - The standalone owner-scoped GET /files/{file_id} is approved for a subsequent Amendment, NOT YET BUILT. It is not required for this migration.
 

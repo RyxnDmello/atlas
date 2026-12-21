@@ -1,6 +1,9 @@
 """Exact application API inventory and unregistered-route behavior without lifespan."""
+import json
 import unittest
 from uuid import uuid4
+from pathlib import Path
+from copy import deepcopy
 from contextlib import closing
 from collections import Counter
 from unittest.mock import patch
@@ -34,11 +37,56 @@ PROJECT_OPERATIONS = {
     ("GET", "/projects/{project_id}"), ("PATCH", "/projects/{project_id}"),
     ("DELETE", "/projects/{project_id}"),
 }
-OPERATIONS = INHERITED_OPERATIONS | PROJECT_OPERATIONS
+MEMBERSHIP_OPERATIONS = {
+    (method, f"/projects/{{project_id}}/{kind}" +
+     (f"/{{{singular}_id}}" if method != "GET" else ""))
+    for kind, singular in (("files", "file"), ("folders", "folder"))
+    for method in ("GET", "PUT", "DELETE")
+}
+OPERATIONS = INHERITED_OPERATIONS | PROJECT_OPERATIONS | MEMBERSHIP_OPERATIONS
 
 
 class ApiContractTests(unittest.TestCase):
     """Compare OpenAPI with effective included routes, excluding documentation facilities."""
+
+    def test_pre_membership_contracts_allow_only_approved_schema_additions(self):
+        baseline = json.loads((Path(__file__).parent / "fixtures" /
+                              "projects_api_before_membership.json").read_text(encoding="utf-8"))
+        current = app.openapi()
+        self.assertEqual(sum(len(operations)
+                         for operations in baseline["paths"].values()), 24)
+        self.assertEqual(len(baseline["schemas"]), 27)
+        for path, operations in baseline["paths"].items():
+            for method, operation in operations.items():
+                self.assertEqual(current["paths"][path]
+                                 [method], operation, (method, path))
+        error_schemas = {"DiagnosticError", "QdrantHealth", "PostgresHealth"}
+        approved = error_schemas | {"FileUpload"}
+        changed = set()
+        file_codes = ["FILE_NOT_FOUND", "FILE_NOT_READY", "INVALID_FILE_TYPE",
+                      "INVALID_FILE_SIZE", "FILE_UPLOAD_FAILED"]
+        for name, schema in baseline["schemas"].items():
+            actual = current["components"]["schemas"][name]
+            expected = deepcopy(schema)
+            if name in error_schemas:
+                # D-AM03.07 permits this single addition, preserving every other
+                # value, branch, field and schema attribute in the captured fixture.
+                branches = expected["properties"]["code"]["anyOf"]
+                matches = [branch for branch in branches if branch.get(
+                    "enum") == file_codes]
+                self.assertEqual(len(matches), 1, name)
+                self.assertNotIn("FILE_DELETING", json.dumps(schema))
+                self.assertEqual(json.dumps(actual).count(
+                    '"FILE_DELETING"'), 1, name)
+                matches[0]["enum"] = ["FILE_DELETING", *file_codes]
+            if name == "FileUpload":
+                # D-AM03.08 adopts FastAPI 0.166.0's exact upload-file hint.
+                self.assertNotIn("format", schema["properties"]["file"])
+                expected["properties"]["file"]["format"] = "binary"
+            self.assertEqual(actual, expected, name)
+            if actual != schema:
+                changed.add(name)
+        self.assertEqual(changed, approved)
 
     def test_inherited_operation_documents_and_component_schemas_are_unchanged(self):
         baseline = FastAPI()
@@ -68,9 +116,9 @@ class ApiContractTests(unittest.TestCase):
         self.assertEqual(set(registered), OPERATIONS)
         self.assertEqual(documented, OPERATIONS)
         self.assertEqual(len(INHERITED_OPERATIONS), 19)
-        self.assertEqual(len(registered), 24)
+        self.assertEqual(len(registered), 30)
         self.assertEqual(Counter(path.split("/")[1] for _, path in registered),
-                         {"system": 2, "auth": 7, "folders": 5, "files": 5, "projects": 5})
+                         {"system": 2, "auth": 7, "folders": 5, "files": 5, "projects": 11})
         self.assertNotIn("/drive", schema["paths"])
         self.assertNotIn("/files/{file_id}/query", schema["paths"])
         self.assertFalse({"QueryResponse", "ScoredChunk"} &

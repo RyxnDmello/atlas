@@ -1001,3 +1001,33 @@ F = fresh Amendment 05 execution. H = explicitly historical verified Amendments 
 - Accepted limits: one browser-context coordination, no cross-tab arbitration; encrypted localStorage is not an XSS boundary; browser gates are UX only and FastAPI authorizes resources. Existing access JWT may remain valid until expiry after refresh-session logout. Local HTTP/Lax/Secure=false tests do not verify production HTTPS/cross-site cookie deployment; that deployment needs compatible explicit origins/cookie policy and independent acceptance.
 
 - Final closure audit PASS: all 26 task files (18 TypeScript/TSX files and eight governance/evidence documents, excluding preserved `.gitignore`) are valid UTF-8 without BOM, LF, final newline and no trailing whitespace. Root `git -c core.safecrlf=false diff --check` passed; 13 PLAN sections, 20 original PLAN criteria and 20 completed current-Amendment criteria retained. Five neutral static HTML artifacts remain; no run-private helper/probe or port-3000 listener remains. Final Docker inspection confirms the three retained containers running, PostgreSQL/Qdrant healthy. No unresolved applicable acceptance failure; full production HTTPS/cross-site deployment and excluded cross-tab/PLAN_04 scope retain the limits above.
+
+## Documentation cleanup — 2026-12-10 — Relocated historical excerpts
+
+These excerpts were removed from governing documents to separate execution history from contracts and current status. They preserve their original wording, including superseded states, approvals and literal failures; they are not new execution results or reusable authority. The final acceptance entries above remain authoritative for their respective scopes. Identical paragraphs are stored once with their source documents; excerpts already present in this CONTEXT were not duplicated.
+
+Source: `prompts/PHASE_02/PLAN_04/PHASE_02_PLAN_04.md`
+
+```text
+- Treat verified PLAN_01/02/03 CONTEXT/MANUAL as **recorded prerequisite evidence**, not fresh test results. PLAN_03's final Stage 02 ledger records 20/20 acceptance, 246 client tests, browser/live checks and pre/post preservation; these counts are historical, not numerical targets for Vite.
+```
+
+Source: `prompts/PHASE_02/PLAN_04/AMENDMENTS/01_VITE_TANSTACK_ROUTER_CLIENT_MIGRATION.md`
+
+```text
+- PLAN_03's final chronological CONTEXT/MANUAL record 20/20 accepted criteria, 246 total client tests, Chromium/static-export/live-FastAPI acceptance, and exact synthetic datastore/resource preservation. These are HISTORICAL results, not Amendment 01 tests or pass-count targets.
+```
+
+### Additional relocated excerpts
+
+Source: `prompts/PHASE_02/PLAN_03/AMENDMENTS/04_LOGIN_LOGOUT_UI.md`
+
+```text
+- Amendment 03 final recorded local results: 128 auth tests / 189 full client tests; frozen Bun install, lint, strict typecheck, whole-client formatting, static export, final browser smoke and Git whitespace checks passed. These are HISTORICAL baseline counts, not Amendment 04 test targets or evidence that its checks have run.
+```
+
+Source: `prompts/PHASE_02/PLAN_03/AMENDMENTS/05_AUTH_NAVIGATION_PLAN_CLOSURE.md`
+
+```text
+- Amendment 04 final recorded client checks: 148 auth tests and 209 total tests, zero failures; frozen Bun install, lint, strict typecheck, formatting, static export and Git diff checks passed. These numbers are the HISTORICAL baseline, not Amendment 05 verification or fixed expected test totals.
+```

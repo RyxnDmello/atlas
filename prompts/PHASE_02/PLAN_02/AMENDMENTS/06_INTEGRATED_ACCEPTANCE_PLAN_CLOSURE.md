@@ -53,10 +53,7 @@ Last observed configured environment (historical evidence, NOT a current assumpt
 - PostgreSQL schema and full Qdrant configuration/payload-index fingerprints preserved;
 - server plus PostgreSQL and Qdrant retained and healthy after Amendment 05.
 
-The latest Amendment 05 acceptance included 312 packaged full-suite tests and
-real PostgreSQL/Qdrant owner/ready query/ask acceptance, deterministic nonempty native SSE
-with trusted citations, running HTTP security/isolation, and exact baseline restoration.
-Treat those numbers as historical observed evidence, not guarantees about this run.
+Amendment 05 prerequisite acceptance is recorded in [CONTEXT](../PHASE_02_PLAN_02_CONTEXT.md). Prior test results are historical evidence, not guarantees about this run.
 
 READ BEFORE WORK:
 1. AGENTS.md.

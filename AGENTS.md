@@ -85,7 +85,7 @@ Use the strongest available evidence for claims and implementation decisions:
 
 - Read the current PLAN and targeted code/tests before implementing; include scoped skills only when relevant.
 - Inspect the latest applicable **CONTEXT.md** entry first; consult older entries when history affects decisions.
-- Use **MANUAL.md** for reproducibility and acceptance, not as proof of fresh execution.
+- Use **MANUAL.md** for reproducibility and acceptance, not as proof of fresh execution. Keep execution chronology, approvals, failures, test counts, resource inventories and checksums in the owning **CONTEXT.md**; keep reproducible procedures in **MANUAL.md**. AGENTS, skills, PHASE, PLAN and Amendment documents retain contracts, acceptance definitions, concise current status and evidence links.
 - Avoid repository-wide scans; follow the narrower boundary for documentation-only tasks.
 
 ---
@@ -164,7 +164,9 @@ This is the current-state snapshot. Chronological evidence belongs in PLAN **CON
 - Documentation, a code report or isolated tests do not establish `VERIFIED`.
 - Never promote blocked or failed checks to passes. Use `IMPLEMENTED` when coding is complete but acceptance is incomplete.
 
-- **PLAN_02 persistence:** Amendment 01 is `VERIFIED` for packaged source and disposable native PostgreSQL migration/integrity acceptance, including the approved File composite uniqueness target and exact preservation. Amendment 02 packaged/native CRUD, normal `0003_projects` migration, server promotion and exact server consolidation passed. Five CRUD operations are deployed (24 total); Amendment 02 is `VERIFIED` with an owner-approved default-bridge ID preservation exception. See the literal failed network comparison in CONTEXT. See PLAN_02 CONTEXT/MANUAL.
+- **PLAN_02 persistence and CRUD:** Amendments 01 and 02 are `VERIFIED`; Amendment 02 retains its owner-approved default-bridge preservation exception. Schema head is `0003_projects`. See [PLAN_02 CONTEXT](prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_CONTEXT.md).
+- **PLAN_02 membership:** Amendment 03 is `VERIFIED` at its recorded acceptance boundary; its last accepted deployment exposed six membership operations, for 30 application operations. D-AM03.07 and D-AM03.08 are the approved inherited-schema deltas. The recorded packaging, cache and runtime-metadata dispositions apply to that acceptance only; see [PLAN_02 CONTEXT](prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_CONTEXT.md). PLAN_02 and PHASE_03 remain `BUILDING`.
+- **PLAN_02 Amendment 04 — Runtime Standardization & Deployment Reliability (`VERIFIED`; retained deployment and final audit accepted):** exact local/Docker Python and dependency parity, fresh schema/native regression and real OCR/embedding acceptance passed. The accepted image is deployed as latest on the retained canonical server; corrected final verification audit passed. Historical Amendments 01–03 retain their dispositions. See [PLAN_02 CONTEXT](prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_CONTEXT.md).
 
 ### Phase Roadmap
 
@@ -176,13 +178,13 @@ This is the current-state snapshot. Chronological evidence belongs in PLAN **CON
 
 ### Development Destination
 
-- **Active direction:** `PHASE_03 — Folder & Project RAG`; **completed PLAN:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`VERIFIED`); **active PLAN:** `PHASE_03_PLAN_02 — Projects Foundation & Membership` (`BUILDING`). Amendment 01 persistence is `VERIFIED` at its packaged/disposable-native boundary; Amendment 02 CRUD is deployed after packaged/native acceptance; it is `VERIFIED` with the owner-approved default-bridge ID preservation exception. Membership work remains pending.
+- **Active direction:** PHASE_03 `BUILDING`; PLAN_01 `VERIFIED`; PLAN_02 `BUILDING` with Amendments 01–03 `VERIFIED`. Amendment 04 runtime standardization is `VERIFIED` after final Stage 02 audit closure and precedes lifecycle and integrated PLAN acceptance. The intended subsequent Amendments are 05 (lifecycle/concurrency) and 06 (integrated closure); assign their artifacts only at authorization. Recursive Project RAG and Projects UI remain outstanding.
 - **State:** PHASE_03 is `BUILDING`; PLAN_01 is `VERIFIED` after Amendment 05 integrated acceptance. Amendment 01's internal direct-folder resolver is `VERIFIED` through local, packaged and separately approved real PostgreSQL acceptance with exact cleanup and preservation evidence. See [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md).
-- **Amendment 02:** `VERIFIED`; internal authorized multi-file retrieval has local, packaged, real PostgreSQL/Qdrant, cached BGE-M3 semantic/capacity and exact cleanup/preservation evidence. Numeric policy was outstanding at that completion; Amendment 04 now has the user-approved 12,000-token default. At that completion public Folder Ask was pending; Amendment 04 runtime API checks passed; the default-bridge preservation exception is accepted and documented.
+- **PLAN_01 Amendment 02:** `VERIFIED` for internal authorized multi-file retrieval. Evidence and evaluation limits: [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md).
 
-- **Amendment 03:** `VERIFIED`; canonical source binding, request-local indexes, shared internal multi-file grounding, unified eight-field File Ask citations and client compatibility passed applicable local, packaged, real-store/HTTP/browser acceptance. Generation was deterministic; Folder API and File route passed Amendment 04 runtime checks; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. Folder UI/chat and PLAN_01 are VERIFIED under Amendment 05; Projects remain PENDING and PHASE_03 BUILDING. See [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02).
+- **PLAN_01 Amendment 03:** `VERIFIED` for canonical source binding, shared grounding, request-local indexes and unified eight-field citations. Evidence and generation boundaries: [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md).
 
-- **Amendment 04 — `VERIFIED` with a documented preservation exception:** Folder API and sole `/drive/file/:id/chat` route passed packaged, real-store/HTTP and production-browser checks. Approved exact-input ceiling defaults to 12,000 (schema/Compose/private `.env`); sample live provider parity passed. Normal new image/container retained, original stopped states restored. Exact datastore cleanup and original images/cache passed; literal default Docker bridge identity changed, cause unestablished; the exception is accepted under the user-delegated assessment and approved closure plan. The literal comparison remains FAILED. Folder UI/chat and PLAN_01 are VERIFIED under Amendment 05 with fresh exact preservation; Projects remain PENDING and PHASE_03 BUILDING.
+- **PLAN_01 Amendment 04:** `VERIFIED`; Folder API and sole `/drive/file/:id/chat` route, with the approved 12,000-token input ceiling and recorded default-bridge exception. Evidence and sample provider-count qualifications: [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md).
 
 | PLAN               | Milestone                                                                 | Status     |
 | ------------------ | ------------------------------------------------------------------------- | ---------- |
@@ -191,7 +193,7 @@ This is the current-state snapshot. Chronological evidence belongs in PLAN **CON
 | `PHASE_03_PLAN_03` | Recursive live Project RAG                                                | `PENDING`  |
 | `PHASE_03_PLAN_04` | Projects UI and PHASE-wide acceptance                                     | `PENDING`  |
 
-- **Amendment 05 — `VERIFIED`, Stage 02:** Amendment 05 and PLAN_01 are VERIFIED after approved Stage 02: 321 packaged tests, 476 client tests, 167 deterministic real-store ASGI assertions, 26 normal native HTTP checks, live production-browser Folder/File/two-owner acceptance, 45 provider-injected production replay assertions, 8 additional browser checks and 4 actual development StrictMode assertions. Exact datastore and Docker preservation passed; PHASE_03 remains BUILDING for Projects. See PLAN_01 CONTEXT/MANUAL for evidence boundaries and harness failures.
+- **PLAN_01 Amendment 05:** `VERIFIED`; integrated Folder/File browser and streaming behavior completes PLAN_01. Evidence, generation boundaries and preservation history: [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md).
 
 - **Previous baseline:** PHASE_02 and PLANs 01–04 are `VERIFIED`; see Section 3 and their CONTEXT/MANUAL.
 - **Git state:** Determine the expected branch from the approved PLAN/AMENDMENT and inspect actual local Git and branch state before implementation; do not create/switch branches without approval.
@@ -315,9 +317,9 @@ flowchart TD
 | `PLAN_03` | Historical Next.js authentication/browser foundation; subsequently retired with approval.                    |
 | `PLAN_04` | Canonical Vite SPA, Drive workflows, file Ask, root Compose and independent Phase 2 acceptance.              |
 
-- **Recorded acceptance:** 424 client tests, 329 packaged backend tests, 222 production-browser checks; 17 PLAN_04 and 15 PHASE_02 criteria reconciled.
+- **Acceptance evidence:** [PHASE_02 PLAN_04 CONTEXT](prompts/PHASE_02/PLAN_04/PHASE_02_PLAN_04_CONTEXT.md).
 - **Provider qualification:** final Phase 2 generation was deterministic, not a new Gemini call; earlier Phase 1 live-provider evidence remains historical.
-- **Preservation qualification:** builder cache 111 → 73 records, 42 earlier IDs missing; cause unknown. Literal comparison **FAILED**; user explicitly accepted an exception, not a pass. Exact PostgreSQL/Qdrant cleanup and final approved restoration were verified.
+- **Preservation qualification:** PHASE_02 retains an owner-approved historical builder-cache exception. The literal failed comparison and unestablished cause remain in [CONTEXT](prompts/PHASE_02/PLAN_04/PHASE_02_PLAN_04_CONTEXT.md); the exception does not transfer to later work.
 
 #### Completion Boundary
 
@@ -395,7 +397,7 @@ flowchart TD
 
 ### PHASE_03 Planned Scope Architecture
 
-**Verified foundation; Folder API and UI `VERIFIED`, Project integration `PENDING`:** File Ask and internal resolution/retrieval/grounding are VERIFIED. Public Folder API passed runtime checks under Amendment 04; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. PLAN_01 integrated acceptance verified Folder UI/chat under Amendment 05. Project membership belongs to PLAN_02; Project Ask scope resolution belongs to PLAN_03.
+**File/Folder Ask `VERIFIED`; Project RAG integration `PENDING`:** File Ask and internal resolution/retrieval/grounding are VERIFIED. Public Folder API passed runtime checks under Amendment 04; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. PLAN_01 integrated acceptance verified Folder UI/chat under Amendment 05. Project membership belongs to PLAN_02; Project Ask scope resolution belongs to PLAN_03.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1e2e', 'primaryColor': '#45475a', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#89b4fa', 'lineColor': '#a6adc8', 'secondaryColor': '#313244', 'tertiaryColor': '#181825', 'fontFamily': 'Inter, sans-serif'}}}%%
@@ -504,7 +506,7 @@ atlas/
     └── PHASE_03/
 ```
 
-- `prompts/PHASE_03/` contains the current PHASE, verified PLAN_01 specification, Amendments 01–05 and their recorded implementation/acceptance evidence. PLAN_02 specification, verified persistence Amendment 01 and Stage 01/02 CONTEXT/MANUAL record deployed CRUD, normal migration/consolidation and the accepted final preservation exception.
+- `prompts/PHASE_03/` contains the current PHASE, verified PLAN_01 specification, Amendments 01–05 and their recorded implementation/acceptance evidence. PLAN_02 specification and its Amendments 01–03 retain verified persistence, CRUD and membership evidence in CONTEXT/MANUAL. Amendment 04 is VERIFIED after Stage 02 functional acceptance, retained promotion and final audit closure; later product acceptance remains separate.
 - `client-legacy/` was retired after approved acceptance; only `client/` is active. Confirm the current checkout before changes.
 
 ### Ownership Boundaries
@@ -522,6 +524,7 @@ Additional Rules:
 - Client is a statically hosted SPA, not a Compose service.
 - Preserve the verified File/Folder Chat routes and Folder Ask in `client/`; do not repeat migration or revive `client-legacy/`.
 - Follow established path ownership; no speculative directories.
+- **Amendment 04 Stage 01 layout:** `server/.venv/` is disposable; `server/.evidence/` is the persistent private verification/recovery location; `server/.python-version` and pinned production/test dependency inputs define the backend runtime. See Sections 6 and 11; actual local setup and completed Docker/native acceptance are recorded in PLAN_02 CONTEXT/MANUAL.
 
 ### Vocabulary
 
@@ -640,6 +643,23 @@ Focused Amendment prompts live under that PLAN's `AMENDMENTS/` folder.
 - Detailed RAG contracts remain in the RAG skill.
 - Do not duplicate a rule across documents unless a short summary is necessary to establish authority or a cross-boundary invariant.
 
+### Runtime & Dependency Reproducibility — LOCKED policy
+
+The following approved rules take effect through PLAN_02 Amendment 04. Until verified, report the runtime alignment as pending; do not assert a selected version is installed merely because it is planned.
+
+- Use one exact stable Python major/minor/patch version for the Atlas local interpreter and Docker server. Select the newest jointly compatible stable release using official support metadata, Windows/Linux package availability, actual installation and runtime checks. A proposed version is not a resolved compatibility result; return material runtime-selection conflicts to the owner.
+- Record the selected interpreter in `server/.python-version` and pin the Docker base image to the exact Python patch (record the immutable base digest). Fail the applicable environment preflight on interpreter mismatch; no silent fallback to another Python version.
+- Pin every declared production and test dependency to an exact selected version; evaluate latest applicable stable releases as a compatible graph, not independent unconstrained upgrades. Retain pip/requirements-based management and reproducible resolved transitive constraints, including justified platform markers or platform-specific constraints where necessary. Preserve the approved CPU runtime and model contracts.
+- Record and verify the installed dependency graphs against the pinned inputs; use `pip check` and real affected runtime checks. Exact shared dependency versions are expected where applicable; platform-specific distributions need not have identical wheel bytes. No unapproved substitutions, resolver bypass, dependency downgrade/upgrade or broad API contract refresh.
+- Backend interpreter, dependency and installation details belong to `server/AGENTS.md`; RAG integration remains governed by its skill. Future runtime/dependency changes require explicit scope, relevant local regression and Docker acceptance.
+- The one-time Amendment 04 host cleanup is separately scoped: preserve evidence first, delete/recreate the Atlas `.venv`, install fresh pinned dependencies, and retain only the selected standalone Python installation where safe. Inspect other projects and dependent tools before uninstalling anything; do not remove embedded/system-managed interpreters or break unrelated environments. Report unresolved conflicts for owner disposition. Do not treat this policy as ongoing host-wide cleanup authority.
+
+### Private Evidence & Disposable Environments
+
+- Keep private execution ledgers, raw results, snapshots, scripts needed to reproduce evidence and recovery backups in `server/.evidence/`, outside the disposable `.venv`. Ensure that path is excluded from Git and Docker build context; never include it in production images or disclose secrets.
+- Before any environment replacement, identify, preserve and checksum historical evidence/backups currently under `.venv` or other approved private paths. Verify recoverability and record relocation mappings in CONTEXT/MANUAL without rewriting historical paths, results or chronology. Do not delete the original environment until preservation is established.
+- Use a fresh exclusive evidence directory per execution. Do not overwrite failed or successful historical artifacts. Do not copy installed packages, executables or stale environment state into a replacement virtual environment.
+
 ---
 
 ### General Code Principles
@@ -714,7 +734,7 @@ Do not re-ask these resolved scope decisions unless a new requirement conflicts 
 
 - **PLAN_04 Amendment 02 supersession (`VERIFIED`):** public folder reads are `GET /folders` and `GET /folders/{folder_id}`, both returning `FolderListingResponse` and rejecting all query parameters; browser `/drive` routes remain unchanged.
 - Public `GET /drive` and `POST /files/{file_id}/query` are removed without aliases; internal scored retrieval and owner/ready-gated native `POST /files/{file_id}/ask` remain.
-- Current source and deployed API inventory is 24 operations: system 2, auth 7, folders 5, files 5, Projects 5 (Amendment 02 packaged/native acceptance); documentation facilities are excluded. Historical PLAN_02 route acceptance remains historical.
+- Current source and last verified deployed API inventory: 30 application operations — system 2, auth 7, folders 5, files 5, Projects 11 (5 CRUD + 6 membership). Documentation facilities are excluded. The owner-reported environment removal after Amendment 03 requires fresh deployment verification; do not infer current running services from the historical acceptance. Evidence: [PLAN_02 CONTEXT](prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_CONTEXT.md).
 - Multi-file, folder/subtree, or drive-wide RAG remains excluded from Phase 2.
 - Hybrid/sparse retrieval and reranking remain deferred until measured evidence justifies them.
 - Redis remains deferred until a concrete transient/cache need exists.
@@ -745,7 +765,7 @@ Do not re-ask these resolved scope decisions unless a new requirement conflicts 
 - The current single-file `top_k=5` and validation range remain unchanged. Folder Ask uses the user-approved fixed global **k=12** across the complete authorized scope. Do not scale top-k directly with folder file count, install arbitrary score thresholds, or introduce hybrid search/reranking without measured evidence and approval.
 - **Resource limits:** Never truncate authorized scopes. Folder max 100 direct owned-ready files; 101 => pre-stream 409 `FOLDER_SCOPE_LIMIT_EXCEEDED`. Shared File/Folder preflight counts exact final Gemini input/model, default `GEMINI_MAX_INPUT_TOKENS=12000` approved 2026-11-29. Excess => 413 `GENERATION_INPUT_LIMIT_EXCEEDED`; invalid/failed counts fail closed. No clipping, heuristic or client-controlled Folder limits; source subsets deferred.
 - **Deletion consistency (`LOCKED`):** Authorize eligible files once at request start. An already-authorized Ask may continue if its source later becomes `deleting` or is removed; new File Ask requests reject non-ready/deleted files, and new Folder Ask scopes exclude them. No mandatory pre-generation revalidation, continuous revocation polling or long-held PostgreSQL locks. If Qdrant cleanup races retrieval, empty results follow normal fallback; true dependency failures remain errors.
-- PLAN_01 was verified without a PostgreSQL schema migration; recorded acceptance preserved the `0002_drive` revision. PLAN_02 Amendment 01 models and additive `0003_projects` migration are `VERIFIED` in packaged/disposable-native acceptance. Amendment 02 separately approved and executed the normal `0003_projects` upgrade and server promotion/consolidation. One current latest server image/container is retained; original stopped states are restored. Final default-bridge identity comparison remains FAILED; the owner accepted this narrow exception for Amendment 02 VERIFIED closure.
+- PLAN_01 was verified without a PostgreSQL schema migration; recorded acceptance preserved the `0002_drive` revision. PLAN_02 Amendment 01 models and additive `0003_projects` migration are `VERIFIED` in packaged/disposable-native acceptance. Amendment 02 separately approved and executed the normal `0003_projects` upgrade and server promotion/consolidation. At that historical Amendment 02 closure, one latest server image/container was retained and original stopped states were restored. Final default-bridge identity comparison remains FAILED; the owner accepted this narrow exception for Amendment 02 VERIFIED closure.
 
 **PLAN_01 Amendment Workstreams** (six proposed; PLAN roadmap in Section 2):
 
@@ -872,7 +892,9 @@ Do not choose silently:
 - LLM provider;
 - approved authentication/session architecture changes;
 - provider/resource lifecycle redesign;
-- material architecture not already resolved in AGENTS/skill/PLAN.
+- material architecture not already resolved in AGENTS/skill/PLAN;
+- Python/runtime selection or version changes, dependency graph changes, and changes to model/runtime compatibility contracts beyond the approved Amendment;
+- host interpreter or virtual-environment removal, persistent volume/data resets, datastore upgrades, candidate deployment/promotion and obsolete-image cleanup outside explicitly approved resource scope.
 
 ### Prohibited
 
@@ -888,6 +910,9 @@ Do not choose silently:
 - Silently weaken server-side authentication, ownership, retrieval scope, provenance, or trust boundaries.
 - Treat client route state or client-supplied `user_id` / `owner_id` as authorization.
 - Rewrite historical evidence to make chronology appear cleaner.
+- Delete private verification evidence as incidental virtual-environment cleanup.
+- Prune Docker resources/cache, delete shared resources, or interfere with independently operated projects (including Lightning).
+- Replace or remove an accepted `latest` image before its successor passes the applicable acceptance gates, except for an explicitly owner-authorized reset or other approved disposition.
 
 ### Decision States
 
@@ -994,6 +1019,50 @@ If Docker is authoritative for the affected behavior, prefer Docker as the final
 - **Stage 02:** Requires **fresh explicit user approval** before Docker, persistent PostgreSQL/Qdrant changes, migrations, deployment changes, real browser/provider calls, paid APIs, or other live/side-effectful integration acceptance. Prior acceptance does not transfer authority to a new stage.
 - Never assume approval of PHASE_03 documentation, PLAN planning, or one Amendment authorizes commits, branch operations, pushes, merges, destructive cleanup, or provider spending.
 - Protect canonical user data and unrelated resources; use uniquely owned fixtures, exact cleanup inventories, and before/after preservation evidence for authorized live tests.
+- Stage 01 host cleanup, interpreter installation/removal and dependency installation are allowed only within explicit Amendment authorization; they do not authorize Docker or live datastore operations. Record changes and STOP for review before Stage 02.
+- Approval of a Stage 02 plan may cover its successive gates, candidate cutover, final promotion and exact cleanup in one authorization. Do not request redundant approval at each successful gate; STOP at material failures or scope/authority conflicts. Confirmed verification-only defects may be repaired/retried only within an explicitly approved bounded policy; preserve failures and require fresh relevant evidence.
+
+### Stage 02 — Retained Candidate Deployment (LOCKED)
+
+Approved workflow with Stage 01 configuration implemented under PLAN_02 Amendment 04; actual Stage 02 deployment and final audit closure are recorded in PLAN_02 CONTEXT. It supersedes earlier disposable-server/final-replacement workflows for future server deployment acceptance, not their recorded historical results. Current PHASE/PLAN/AMENDMENT scope still determines which tests and operations are required; scoped instructions MUST NOT weaken this contract. No Docker work is authorized solely by this policy.
+
+| Resource                           | Required convention                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------------------ |
+| Accepted server image              | `atlas-server:latest`                                                                      |
+| Amendment candidate image          | `atlas-server:phase-<NN>-plan-<NN>-am-<NN>` (zero-padded; hyphens, not `/`, in the tag)    |
+| Canonical server service/container | Compose service `server`; `atlas-server-1` under the existing `atlas` project              |
+| Datastore services                 | Existing `postgres` and `qdrant` services with their authorized persistent volumes/network |
+
+Example: PLAN_02 Amendment 04 builds `atlas-server:phase-03-plan-02-am-04`. `latest` is a movable image tag, not a distinct build or a container name.
+
+1. **Preflight:** Inspect exact current Docker context, service/image identities, effective configuration, Git/source/runtime inputs and datastore targets. Capture recoverable backups and logical baselines before authorized normal writes/migrations; preserve unrelated resources. Reserve synthetic fixture identities and a fresh evidence ledger. Approve the actual maintenance/cutover scope before stopping or replacing a server.
+2. **Build:** Retain the previous `atlas-server:latest` reference and immutable image ID/configuration for rollback. Build the reviewed source under the Amendment tag using available cache and approved pinned inputs. Do not overwrite `latest` during build. A genuinely absent previous image is valid only for a verified fresh installation or explicitly authorized reset; record the absence rather than invent rollback evidence.
+3. **Start the actual candidate:** Quiesce the previous server; replace its container only as approved. Use the canonical Compose server service, the Amendment-tagged image, normal effective production configuration/entrypoint and the approved PostgreSQL/Qdrant services. Verify actual image ID, service identities, targets and health. Run only approved existing migration/provisioning steps; fresh volumes may be initialized only under explicit authority. Retain prior image/configuration until successful acceptance; do not run conflicting server writers.
+4. **Accept the retained container:** Execute all required packaged and final native HTTP/runtime acceptance on the actual candidate server container, using its immutable packaged application/migrations and exact production dependency graph. Use isolated test-only settings/tooling and process-level side-effect controls as appropriate; no production-source overlay, mutation of installed production packages, live provider call without approval, or unrecorded configuration change. Design test tooling to work with this boundary. Use the same server container and actual datastore services throughout final acceptance. Do not create disposable/short-term server, PostgreSQL or Qdrant containers for acceptance, or substitute tests on another container for final deployment evidence. Approved disposable databases within the same PostgreSQL service remain allowed for migration reversal/recovery/native SQL tests; never downgrade the normal database to test reversibility.
+5. **Gate:** Require source/package/runtime parity, all applicable deterministic/native/HTTP/security/concurrency checks, approved schema and datastore integrity, exact fixture cleanup and healthy intended service configuration. Verify backups and preservation before promotion. The new topology does not waive earlier functional acceptance requirements. Failure blocks promotion; preserve previous image and recovery options, clean only ledger-owned fixtures, and restore a safe approved service state. No automatic destructive rollback or migration reversal.
+6. **Promote without recreation:** Retag the exact accepted candidate image ID as `atlas-server:latest` only after every applicable acceptance gate passes. Verify the `latest` tag and the unchanged accepted server container both resolve to that ID. Keep the same accepted container identity, configuration and datastore attachments; do not rebuild, restart/recreate solely for tag promotion, or run a second final-acceptance deployment. Configure future Compose invocation so a tag-reference/config-label difference alone cannot trigger accidental recreation; record tested start/stop/reuse commands in MANUAL. Image retagging does not rewrite the existing container's original image-reference metadata.
+7. **Consolidate:** Only after successful promotion/identity checks and exact reference inspection, remove obsolete Atlas server image references and the Amendment tag under the approved cleanup scope. Retain any shared/in-use image; report blockers rather than force removal. If candidate and predecessor have the same image ID, remove only redundant tags, never the accepted image. Final normal deployment has one accepted `atlas-server:latest` image/tag and one canonical server container referencing its image ID, plus the required PostgreSQL/Qdrant services. Verify intended final service state (running/healthy unless otherwise approved), fixture absence and preservation; record the final result before `VERIFIED` closure.
+
+Keep the execution workflow maintainable and reusable. Do not invent additional verification controllers or repeat an entire successful matrix solely because an image tag changed. Any exception requiring a materially different deployment topology or acceptance target needs explicit owner approval.
+
+### Preservation & Material STOP Conditions (LOCKED)
+
+This is the approved prospective preservation standard, not a blanket waiver of historical failures. Preserve each literal historical failure and owner disposition in CONTEXT; previous run-specific exceptions do not transfer automatically.
+
+| Surface                 | Required treatment                                                                                                                                                                                                                                                                                                           |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Canonical PostgreSQL    | Compare logical rows, schema/constraints/indexes, ownership/privileges and relevant database inventory; allow only explicitly authorized changes.                                                                                                                                                                            |
+| Qdrant                  | Compare collection/index/vector configuration, aliases and canonical point/payload/vector state; allow only ledgered fixtures or approved changes.                                                                                                                                                                           |
+| Docker deployment       | Protect retained image IDs, service identities, persistent volume attachments, effective network/service configuration and shared resources; account for specifically authorized replacement/provisioning.                                                                                                                   |
+| Build cache             | Reuse available cache; prohibit intentional pruning/deletion. Record accounting changes and missing IDs; legitimate builder garbage collection or mutable size/timestamp changes are not by themselves application acceptance failures. Investigate evidence of unauthorized deletion, corruption or unsafe reconstruction.  |
+| Mutable Docker metadata | Observe expected transient `ExecIDs`, runtime timestamps, endpoint state/IP allocation and default-bridge ID/creation-time changes. Do not require byte-identical snapshots of naturally mutable fields. Confirm intended connectivity/configuration, settled temporary executions and absence of unsafe persistent changes. |
+| Unrelated projects      | Do not modify Lightning or other projects; independent activity is outside Atlas equality comparisons. Protect shared resources and never use global cleanup.                                                                                                                                                                |
+| Evidence and recovery   | Preserve private historical artifacts, failure records and verified recovery assets. Keep authorized fixture creation/cleanup and actual acceptance outcomes independently auditable.                                                                                                                                        |
+
+- Distinguish stable configuration/data invariants from volatile observations; record raw discrepancies and their established or unestablished causes. Do not relabel a literal mismatch as an exact comparison PASS or infer causation from timing.
+- Stop for failed mandatory acceptance, unexplained material data/configuration drift, unsafe runtime state, unauthorized actions, unknown target/ownership, failed required recovery/cleanup, or unresolved evidence-integrity issues. Incidental mutable metadata alone is not a new STOP condition when protected invariants and actual acceptance remain established.
+- No global prune, force removal, unrelated-resource mutation, volume deletion, automatic normal-database rollback or reset without separate explicit approval. An owner-reported fresh install does not authorize additional destructive cleanup.
+- Where the owner authorizes initialization or reset, record the actual resource/data changes and establish the new baseline; never claim preservation of data or identities intentionally removed. Preserve historical evidence separately.
 
 ### Evidence Rules
 
@@ -1082,7 +1151,7 @@ smallest cohesive change
 Stage 01: focused checks + relevant local regression + static/build checks
 -> record evidence and STOP for human review
 -> separately approved Stage 02: runtime/database/API/browser/provider checks when applicable
--> Docker when triggered and explicitly authorized
+-> when server Docker deployment is required: build Amendment candidate, accept retained container, promote same image only after PASS (Section 11)
 ```
 
 ### Completion

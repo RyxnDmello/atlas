@@ -163,7 +163,7 @@ class CurrentTests(unittest.TestCase):
             for origin, allowed in (('https://atlas.example', True), ('https://denied.example', False)):
                 for method, header, supported in (('GET', 'Authorization', True),
                                                   ('POST', 'Content-Type', True),
-                                                  ('PUT', 'Authorization', False),
+                                                  ('PUT', 'Authorization', True),
                                                   ('PATCH', 'Authorization', True),
                                                   ('DELETE', 'Authorization', True),
                                                   ('GET', 'X-Unapproved', False)):

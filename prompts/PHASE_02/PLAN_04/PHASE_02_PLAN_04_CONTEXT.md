@@ -1781,3 +1781,97 @@ Earlier evidence references below mean the named historical entries above; they 
 - Client AGENTS received targeted Prettier formatting; final `bun run format:check` PASS. No application test rerun was needed for these documentation-only edits. Final UTF-8/LF/no-BOM/NUL/final-newline/trailing-whitespace, source/private-input hash, unchanged acceptance-identifier and Git checks are retained in `repository-final-review.json`.
 - Retained all thirteen PLAN sections and unchanged seventeen PLAN/fifteen PHASE acceptance criteria; individual final ledgers accompany the preserved historical pending/failed checkpoints. No planning-owned Amendment prompt was rewritten. Its original specification status is historical; this current-state CONTEXT records executed maturity.
 - Final branch/HEAD unchanged, index empty, `git -c core.safecrlf=false diff --check` PASS. No commit, staging, push, merge, branch operation or destructive Git action occurred. All original new Atlas services remain running; only this run's fixture/private/helper resources were cleaned as recorded above.
+
+## Documentation cleanup — 2026-12-10 — Relocated historical excerpts
+
+These excerpts were removed from governing documents to separate execution history from contracts and current status. They preserve their original wording, including superseded states, approvals and literal failures; they are not new execution results or reusable authority. The final acceptance entries above remain authoritative for their respective scopes. Identical paragraphs are stored once with their source documents; excerpts already present in this CONTEXT were not duplicated.
+
+Source: `AGENTS.md`
+
+```text
+- **Recorded acceptance:** 424 client tests, 329 packaged backend tests, 222 production-browser checks; 17 PLAN_04 and 15 PHASE_02 criteria reconciled.
+```
+
+Source: `AGENTS.md`
+
+```text
+- **Preservation qualification:** builder cache 111 → 73 records, 42 earlier IDs missing; cause unknown. Literal comparison **FAILED**; user explicitly accepted an exception, not a pass. Exact PostgreSQL/Qdrant cleanup and final approved restoration were verified.
+```
+
+Source: `client/AGENTS.md`, `server/AGENTS.md`
+
+```text
+- **Recorded final acceptance:** 424 client tests, 329 packaged backend tests, 222 production-browser checks; 17 PLAN_04 and 15 PHASE_02 criteria reconciled.
+```
+
+Source: `server/AGENTS.md`
+
+```text
+- **Preservation qualification:** Docker cache record comparison 111 → 73 (42 originals missing) literally FAILED; cause unknown and exception explicitly accepted. No failure was relabeled as a pass. Final approved PostgreSQL/Qdrant restoration/cleanup passed.
+```
+
+Source: `client/AGENTS.md`
+
+```text
+- **Preservation qualification:** Builder cache declined 111 → 73 records; 42 original IDs missing, cause unproven, literal comparison FAILED and user-accepted as an exception—not a pass. Canonical datastore cleanup was verified.
+```
+
+Source: `prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01.md`
+
+```text
+- Phase 2's recorded final acceptance included **424 client tests**, **329 packaged backend tests**, **222 production-browser checks** and an **accepted historical Docker builder-cache comparison failure**. Those counts are historical, not PLAN_01 results.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+- **Phase 2 final recorded evidence:** 424 client tests, 329 packaged backend tests, 222 production-browser checks, plus 17 PLAN_04 and 15 PHASE_02 acceptance criteria.
+```
+
+Source: `prompts/PHASE_03/PLAN_01/AMENDMENTS/01_FOLDER_SCOPE_RESOLUTION.md`
+
+```text
+- PHASE_02 PLAN_04 final acceptance recorded 329 packaged backend tests, 424 client tests and 222 production-browser checks. Generation in that final run was deterministic, not a fresh Gemini invocation. The historical Docker builder-cache comparison FAILED (42 baseline IDs missing) and was explicitly accepted as an exception; do not report it as a pass or assume that exception transfers to this PLAN.
+```
+
+Source: `prompts/PHASE_02/PLAN_04/AMENDMENTS/04_FILE_LIFECYCLE_UI.md`
+
+```text
+- Amendment 03 is IMPLEMENTED & VERIFIED: its recorded final client regression passed 309 tests/1,692 assertions/18 files and its separately approved production-built SPA/real FastAPI/PostgreSQL two-owner browser acceptance passed with exact resource preservation. Those are prerequisite records, NOT new Amendment 04 test executions.
+```
+
+Source: `prompts/PHASE_02/PLAN_04/AMENDMENTS/05_FILE_DETAIL_SELECTED_FILE_RAG.md`
+
+```text
+- **Verified prerequisites:** PLAN*04 Amendments **01–04** are recorded `IMPLEMENTED & VERIFIED` after their individually approved Stage 02 checks. Amendment 04's approved production-SPA/packaged-API acceptance passed **131 browser checks**, client full-suite **374 tests / 1,985 assertions / 19 files**, and exact synthetic fixture/resource preservation. These are \_prior evidence*, not new Amendment 05 executions. Reconfirm the current local checkout and evidence before implementation.
+```
+
+Source: `prompts/PHASE_02/PLAN_04/AMENDMENTS/05_FILE_DETAIL_SELECTED_FILE_RAG.md`
+
+```text
+Approved production-browser/packaged-API/two-owner checks passed 131 assertions/checks with exact cleanup and preservation. The uploaded PLAN/CONTEXT/MANUAL records are the execution handoff; local working-tree code supersedes older GitHub snapshots.
+```
+
+Source: `prompts/PHASE_02/PLAN_04/AMENDMENTS/05_FILE_DETAIL_SELECTED_FILE_RAG.md`
+
+```text
+- Amendment 04 backend packaging: canonical docker compose build server failed on an external ModelScope model-download read timeout; separately authorized current-source API-only image was built from retained dependencies/models and source parity checked. Do not claim a successful clean/cold dependency/model build, reconfigure infrastructure or take model-cache availability for granted.
+```
+
+### Additional relocated excerpts
+
+Source: `prompts/PHASE_02/PLAN_04/AMENDMENTS/06_DIRECTORY_ROUTING_DOCKER_REBUILD.md`
+
+```text
+- **Verified prerequisites:** PLAN_04 Amendments **01–05** are recorded `IMPLEMENTED & VERIFIED`. Amendment 05 scoped Stage 02 used a production-built SPA, current-source **native** API, real PostgreSQL/Qdrant, two owners and 50 browser checks with exact cleanup; generation was deterministic, not a real Gemini invocation. It did **not** establish final PLAN/PHASE acceptance or a clean packaged deployment. Treat prior evidence as historical until reconfirmed in the current local worktree.
+```
+
+### Original wording for revised summaries
+
+The following original lines complete the exact archive where a summary was revised in multiple steps. Their superseded status and scope statements are historical.
+
+Source: `prompts/PHASE_02/PLAN_04/AMENDMENTS/05_FILE_DETAIL_SELECTED_FILE_RAG.md`
+
+```text
+- Amendment 04: file rows now support one-file multipart upload, ready-file metadata edit, permanent deletion and explicit deleting retry. Existing 60-second folder keys and drive namespace invalidation remain authoritative. Approved production-browser/packaged-API/two-owner checks passed 131 assertions/checks with exact cleanup and preservation. The uploaded PLAN/CONTEXT/MANUAL records are the execution handoff; local working-tree code supersedes older GitHub snapshots.
+```

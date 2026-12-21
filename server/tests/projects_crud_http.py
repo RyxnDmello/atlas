@@ -12,19 +12,26 @@ from typing import Any, Callable, Literal
 from concurrent.futures import ThreadPoolExecutor
 
 from tests.projects_live import validate
+from tests.project_membership_http import target
 
 
 def serialization(engine: Engine, origin: str, token: str, database: str, project: UUID,
                   owner: UUID, method: Literal["PATCH", "DELETE"],
-                  checkpoint: Callable[[dict[str, Any]], None]) -> None:
+                  checkpoint: Callable[[dict[str, Any]], None], *,
+                  ledger: dict[str, Any] | None = None) -> None:
     """Observe a real PG lock wait before release, then assert committed HTTP ordering.
 
-    The database must be an isolated, ledger-owned namespace, never the normal
-    target. Supply a distinct existing synthetic Project for each invocation.
+    The database must be isolated or an explicitly identified retained runtime.
+    Supply a distinct existing synthetic, ledger-owned Project for each invocation.
     A bounded pg_stat_activity/pg_blocking_pids observation is required; elapsed
     sleep alone cannot pass. Any failure propagates to the acceptance gate.
     """
-    validate(database)
+    if ledger is None:
+        validate(database)
+    else:
+        target(origin, database, ledger)
+        if str(owner) not in ledger.get('owners', []) or str(project) not in ledger.get('projects', []):
+            raise ValueError('Probe fixture is not ledgered')
     if method not in {"PATCH", "DELETE"}:
         raise ValueError("Only mutation serialization is supported")
 
