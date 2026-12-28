@@ -167,6 +167,7 @@ This is the current-state snapshot. Chronological evidence belongs in PLAN **CON
 - **PLAN_02 persistence and CRUD:** Amendments 01 and 02 are `VERIFIED`; Amendment 02 retains its owner-approved default-bridge preservation exception. Schema head is `0003_projects`. See [PLAN_02 CONTEXT](prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_CONTEXT.md).
 - **PLAN_02 membership:** Amendment 03 is `VERIFIED` at its recorded acceptance boundary; its last accepted deployment exposed six membership operations, for 30 application operations. D-AM03.07 and D-AM03.08 are the approved inherited-schema deltas. The recorded packaging, cache and runtime-metadata dispositions apply to that acceptance only; see [PLAN_02 CONTEXT](prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_CONTEXT.md). PLAN_02 and PHASE_03 remain `BUILDING`.
 - **PLAN_02 Amendment 04 — Runtime Standardization & Deployment Reliability (`VERIFIED`; retained deployment and final audit accepted):** exact local/Docker Python and dependency parity, fresh schema/native regression and real OCR/embedding acceptance passed. The accepted image is deployed as latest on the retained canonical server; corrected final verification audit passed. Historical Amendments 01–03 retain their dispositions. See [PLAN_02 CONTEXT](prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_CONTEXT.md).
+- **PLAN_02 Amendment 05 — Drive Lifecycle & Project Concurrency (`VERIFIED`; Path A acceptance complete):** all mandatory lifecycle, compensation, native concurrency, inherited regression, raw-evidence, exact cleanup, protected-state and deployment gates passed. Missing L04/L05 and R04 artifacts were captured and validated before fixture removal; prior failures remain historical. The narrow DNS representation exception retains its literal FAIL and unestablished cause. Original Atlas stopped state restored; PLAN_02/PHASE_03 remain `BUILDING`. See [PLAN_02 CONTEXT](prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_CONTEXT.md).
 
 ### Phase Roadmap
 
@@ -178,7 +179,7 @@ This is the current-state snapshot. Chronological evidence belongs in PLAN **CON
 
 ### Development Destination
 
-- **Active direction:** PHASE_03 `BUILDING`; PLAN_01 `VERIFIED`; PLAN_02 `BUILDING` with Amendments 01–03 `VERIFIED`. Amendment 04 runtime standardization is `VERIFIED` after final Stage 02 audit closure and precedes lifecycle and integrated PLAN acceptance. The intended subsequent Amendments are 05 (lifecycle/concurrency) and 06 (integrated closure); assign their artifacts only at authorization. Recursive Project RAG and Projects UI remain outstanding.
+- **Active direction:** PHASE_03 `BUILDING`; PLAN_01 `VERIFIED`; PLAN_02 `BUILDING` with Amendments 01–03 `VERIFIED`. Amendment 04 runtime standardization is `VERIFIED` after final Stage 02 audit closure and precedes lifecycle and integrated PLAN acceptance. Amendment 05 lifecycle/concurrency is VERIFIED after complete Stage 02 Path A acceptance and evidence closure; integrated closure remains separate and requires explicit authorization. Recursive Project RAG and Projects UI remain outstanding.
 - **State:** PHASE_03 is `BUILDING`; PLAN_01 is `VERIFIED` after Amendment 05 integrated acceptance. Amendment 01's internal direct-folder resolver is `VERIFIED` through local, packaged and separately approved real PostgreSQL acceptance with exact cleanup and preservation evidence. See [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md).
 - **PLAN_01 Amendment 02:** `VERIFIED` for internal authorized multi-file retrieval. Evidence and evaluation limits: [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md).
 
@@ -1025,6 +1026,8 @@ If Docker is authoritative for the affected behavior, prefer Docker as the final
 ### Stage 02 — Retained Candidate Deployment (LOCKED)
 
 Approved workflow with Stage 01 configuration implemented under PLAN_02 Amendment 04; actual Stage 02 deployment and final audit closure are recorded in PLAN_02 CONTEXT. It supersedes earlier disposable-server/final-replacement workflows for future server deployment acceptance, not their recorded historical results. Current PHASE/PLAN/AMENDMENT scope still determines which tests and operations are required; scoped instructions MUST NOT weaken this contract. No Docker work is authorized solely by this policy.
+
+For an unchanged accepted deployment, an approved Amendment may select reuse instead of replacement after fresh Stage 02 identity/configuration/package/runtime parity passes. Reuse requires the same image/container and all acceptance/preservation gates, without build, restart, retag or removal solely for testing. Unexpected drift requires STOP; the replacement/promotion steps below apply only to an explicitly approved changed-input candidate.
 
 | Resource                           | Required convention                                                                        |
 | ---------------------------------- | ------------------------------------------------------------------------------------------ |

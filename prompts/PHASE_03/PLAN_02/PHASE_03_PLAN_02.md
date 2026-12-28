@@ -2,17 +2,17 @@
 
 Amendment 04 is `VERIFIED`; fresh Stage 02 functional acceptance, same-container promotion and corrected final audit passed. Exact runtime/package/source/model parity and the literal final harness failure are recorded in [CONTEXT](PHASE_03_PLAN_02_CONTEXT.md). Original criteria and historical Amendments 01–03 remain unchanged.
 
-| Field                  | PLAN Contract                                                                                                                           |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| PHASE                  | [PHASE_03 — Folder & Project RAG](../PHASE_03.md)                                                                                       |
-| PLAN                   | `PHASE_03_PLAN_02 — Projects Foundation & Membership`                                                                                   |
-| PLAN Status            | `BUILDING` — Amendments 01–03 independently `VERIFIED`; runtime standardization and lifecycle/integrated PLAN acceptance remain pending |
-| Verified Prerequisites | PHASE_01 single-file RAG; PHASE_02 authenticated Drive; PHASE_03_PLAN_01 single-level Folder RAG                                        |
-| Primary Outcome        | Authenticated Project CRUD and direct file/folder membership with verified relational integrity                                         |
-| Canonical Authority    | PostgreSQL identity, ownership, Projects, direct memberships, Drive metadata and file lifecycle                                         |
-| Retrieval Authority    | Preserve verified File/Folder RAG; no Project retrieval in this PLAN                                                                    |
-| Delivery Model         | Six cohesive capability workstreams; actual AMENDMENT IDs assigned chronologically when authorized                                      |
-| Execution Gate         | Approved focused AMENDMENT; Stage 01 local checks; separate approval for Stage 02/live checks                                           |
+| Field                  | PLAN Contract                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------------- |
+| PHASE                  | [PHASE_03 — Folder & Project RAG](../PHASE_03.md)                                                  |
+| PLAN                   | `PHASE_03_PLAN_02 — Projects Foundation & Membership`                                              |
+| PLAN Status            | `BUILDING` — Amendments 01–05 `VERIFIED`; independent integrated PLAN acceptance pending           |
+| Verified Prerequisites | PHASE_01 single-file RAG; PHASE_02 authenticated Drive; PHASE_03_PLAN_01 single-level Folder RAG   |
+| Primary Outcome        | Authenticated Project CRUD and direct file/folder membership with verified relational integrity    |
+| Canonical Authority    | PostgreSQL identity, ownership, Projects, direct memberships, Drive metadata and file lifecycle    |
+| Retrieval Authority    | Preserve verified File/Folder RAG; no Project retrieval in this PLAN                               |
+| Delivery Model         | Six cohesive capability workstreams; actual AMENDMENT IDs assigned chronologically when authorized |
+| Execution Gate         | Approved focused AMENDMENT; Stage 01 local checks; separate approval for Stage 02/live checks      |
 
 - **Role:** This PLAN defines the approved architectural destination, technical contracts, delivery boundaries and acceptance for PLAN_02. It is not an execution record or implementation authorization.
 - **Instructions:** [Root AGENTS](../../../AGENTS.md) · [Server AGENTS](../../../server/AGENTS.md) · [Client AGENTS](../../../client/AGENTS.md) for client regressions · [RAG SKILL](../../../.agents/skills/rag/SKILL.md) for affected RAG regressions, not primary Project CRUD guidance.
@@ -43,7 +43,7 @@ Amendment 04 is `VERIFIED`; fresh Stage 02 functional acceptance, same-container
 
 - PLAN_02 is **not complete** when only the schema exists, CRUD works in mocks, or membership endpoints have been registered.
 - All 11 new operations, native relational constraints, lifecycle/concurrency contracts and applicable Section 14 criteria must pass at their stated evidence boundaries. The supporting runtime-standardization workstream must also be independently verified before lifecycle and integrated closure.
-- PLAN_02 is `BUILDING` after verified persistence, CRUD and membership. Runtime standardization and independent lifecycle/integrated acceptance remain outstanding. Code existence alone does not justify `VERIFIED`.
+- PLAN_02 is `BUILDING` after verified persistence, CRUD and membership. Runtime standardization and lifecycle/concurrency are VERIFIED; independent integrated PLAN acceptance remains outstanding. Code existence alone does not justify `VERIFIED`.
 - Completion does **not** complete PHASE_03; PLAN_03 and PLAN_04 remain independent.
 
 ---
@@ -725,7 +725,7 @@ These are **six capability workstreams, not preassigned future AMENDMENT numbers
 | Lifecycle & Concurrency Acceptance               | Existing deletion/compensation integration; controlled concurrent races                              | Real-store lifecycle evidence; independent PostgreSQL sessions                               |
 | Integrated Acceptance & Closure                  | Full API/database workflow, regressions, exact preservation, documentation                           | All 26 PLAN criteria reconciled with actual evidence                                         |
 
-- Persistence, CRUD and direct membership are `VERIFIED` under Amendments 01–03, with their recorded dispositions. Runtime standardization is the approved custom Amendment 04 (`VERIFIED`; final Stage 02 audit passed); the intended lifecycle/concurrency and integrated closure Amendments shift to 05 and 06 respectively, with actual artifacts assigned at authorization. PLAN_02 remains `BUILDING`; see [CONTEXT](PHASE_03_PLAN_02_CONTEXT.md).
+- Persistence, CRUD and direct membership are `VERIFIED` under Amendments 01–03, with their recorded dispositions. Runtime standardization is the approved custom Amendment 04 (`VERIFIED`; final Stage 02 audit passed); Amendment 05 lifecycle/concurrency is VERIFIED after complete Stage 02 Path A acceptance and raw-evidence closure; independent integrated closure remains separate and requires explicit authorization. PLAN_02 remains `BUILDING`; see [CONTEXT](PHASE_03_PLAN_02_CONTEXT.md).
 - Lifecycle/concurrency workstream is primarily verification; any corrections must target observed defects under approved scope.
 
 ### Dependency Rules
@@ -983,9 +983,20 @@ The owner approved the following policy decisions, including the one-time local 
 - Preserve D-AM03.07 and D-AM03.08 exactly. The earlier embedded-requirements-text exception is historical only; fresh production package/dependency-input parity is mandatory. No new API/schema delta, provider/model change or dependency outside approved compatibility scope is inferred.
 - Exact Python version, package versions, resolved platform constraints and supported OCR integration remain implementation selections to establish with current evidence. If the proposed newest runtime is incompatible, return the supported alternatives for owner decision. The policy is not a claim of installability, and this PLAN is not authorization to execute Stage 01 or Stage 02.
 
+### Amendment 05 Approved Decisions — VERIFIED
+
+- [Amendment 05](AMENDMENTS/05_DRIVE_LIFECYCLE_AND_PROJECT_CONCURRENCY_ACCEPTANCE.md) is VERIFIED after complete Path A acceptance. Required lifecycle/failure/retry and R04 concurrency raw records are sufficient and validated before fixture cleanup; all A01–A29 pass with exact protected-state, deployment, evidence and documentation closure. Historical failures/cycles and the narrow DNS disposition remain unchanged; independent PLAN closure is separate. See CONTEXT.
+- D-AM05.01: prefer reuse of unchanged accepted image/container after fresh actual parity; drift requires STOP, not automatic rebuild.
+- D-AM05.02: real-store faults are process-local in the isolated packaged application; no persistent production hooks or global outages.
+- D-AM05.03: require native contention, exact worker/lock identity, both relevant orders and bounded waits.
+- D-AM05.04: original two and additional three cycles remain consumed historical records. The owner subsequently lifted the numerical verification-only repair limit solely for remaining AM05, with comprehensive evidence audit, smallest tooling corrections, preserved failures, deterministic verification and unchanged acceptance assertions. Material application/architecture/security/preservation failures and inability to make meaningful progress retain mandatory STOP; no authority transfers to future work.
+- D-AM05.05: Stage 01 permits demonstrated in-contract defect corrections; no application logic correction was required. Owner separately authorized restoration of exact accepted AM04 source/input bytes.
+- D-AM05.06: a Stage 02 application defect requires STOP, return to Stage 01 and fresh Stage 02 approval; no live patching/overlays.
+- Completed local and Stage 02 Path A acceptance, native lifecycle/concurrency results, exact cleanup and protected-state verification are recorded in [CONTEXT](PHASE_03_PLAN_02_CONTEXT.md) and [MANUAL](PHASE_03_PLAN_02_MANUAL.md). Amendment 05 is VERIFIED; PLAN_02/PHASE_03 remain BUILDING pending independent integrated acceptance.
+
 ### Completion & Handoff
 
-- PLAN_02 remains `BUILDING`: Amendments 01–03 are independently `VERIFIED` with their recorded dispositions; Amendment 04 is `VERIFIED` after final Stage 02 audit closure, followed by lifecycle/integrated PLAN acceptance. See [CONTEXT](PHASE_03_PLAN_02_CONTEXT.md).
+- PLAN_02 remains `BUILDING`: Amendments 01–03 are independently `VERIFIED` with their recorded dispositions; Amendments 04 and 05 are `VERIFIED` after their independent runtime and lifecycle/concurrency acceptance; integrated PLAN acceptance remains outstanding. See [CONTEXT](PHASE_03_PLAN_02_CONTEXT.md).
 - The approved File schema correction was deployed by existing `0003_projects`; fresh initialization of that existing chain requires separate Stage 02 approval. Unexpected schema reconciliation or additional migration execution still requires explicit approval.
 - Each authorized AMENDMENT follows Stage 01 implementation/local checks and mandatory human review **STOP**; Stage 02 requires separate approval.
 - Mark PLAN_02 `VERIFIED` only after the runtime-standardization milestone is independently verified and all 26 criteria are independently reconciled with actual evidence and approved preservation dispositions. Incomplete gates leave it `IMPLEMENTED` at most after coding is complete.
