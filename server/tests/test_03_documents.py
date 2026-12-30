@@ -5,6 +5,7 @@ import logging
 import unittest
 from uuid import uuid4
 from pathlib import Path
+from unittest.mock import patch
 from collections.abc import Sequence
 from PIL import Image, ImageDraw, ImageFont
 from fastapi import HTTPException, UploadFile
@@ -14,10 +15,15 @@ from pptx import Presentation
 from pptx.shapes.autoshape import Shape
 
 from reportlab.pdfgen import canvas
+from qdrant_client import QdrantClient
 from reportlab.lib.pagesizes import letter
+from qdrant_client.models import Distance, VectorParams
 
+from app.pipeline.storage import Storage
 from app.pipeline.chunking import MAX_CHUNK_TOKENS
 from app.pipeline.ingestion import ingest, validate
+
+from tests.test_05_upload_storage import Provider
 
 SERVER_ROOT = Path(__file__).resolve().parents[1]
 
@@ -226,6 +232,18 @@ async def upload(file):
 
 class DocumentUploadTests(unittest.IsolatedAsyncioTestCase):
     """Verify supported uploads, validation failures, and blank-page warnings."""
+
+    def setUp(self) -> None:
+        """Keep real extraction/chunking independent of an outer application lifespan."""
+        provider = Provider()
+        client = QdrantClient(":memory:", force_disable_check_same_thread=True)
+        self.addCleanup(client.close)
+        client.create_collection("document-extraction", vectors_config=VectorParams(
+            size=provider.dimension, distance=Distance.COSINE))
+        writer = Storage(provider, client, "document-extraction")
+        binding = patch("app.pipeline.ingestion.storage", return_value=writer)
+        binding.start()
+        self.addCleanup(binding.stop)
 
     async def test_supported_formats_upload_successfully(self) -> None:
         """Require supported formats to produce bounded chunks and readable OCR text."""

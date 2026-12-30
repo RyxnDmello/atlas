@@ -1,4 +1,4 @@
-from httpx import Response
+from httpx2 import Response
 from uuid import UUID, uuid4
 from time import perf_counter
 from unittest import TestCase
@@ -332,7 +332,7 @@ class UploadStorageTests(TestCase):
             with self.database.engine.connect() as connection:
                 for table in Base.metadata.sorted_tables:
                     digest.update(repr(connection.execute(
-                        select(table).order_by(table.c.id)).all()).encode())
+                        select(table).order_by(*table.primary_key.columns)).all()).encode())
             return digest.hexdigest()
 
         before = fingerprint()

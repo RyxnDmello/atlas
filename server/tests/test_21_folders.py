@@ -20,11 +20,10 @@ from app.core.cors import configure_cors
 from app.core.constants import constants
 
 from app.db.postgres import Database
+from app.routers.folders import router as folders
 
 from app.pipeline.auth.access import Access
 from app.pipeline.folders import create, listing, update
-
-from app.routers.folders import router as folders
 
 from app.schemas.constants import CorsConstants
 from app.schemas.files.response import FileResponse
@@ -172,23 +171,23 @@ class FolderApiTests(unittest.TestCase):
         self.not_found(self.request("GET", f"/folders/{self.root}", owner=1))
 
     def test_authentication_precedes_resource_queries_on_every_route(self):
-        paths = (("GET", "/folders", {}), ("GET", f"/folders/{self.foreign}", {}),
-                 ("POST", "/folders", {"json": {"name": "new"}}),
-                 ("PATCH", f"/folders/{self.foreign}", {"json": {"name": "new"}}))
+        paths = (("GET", "/folders", None), ("GET", f"/folders/{self.foreign}", None),
+                 ("POST", "/folders", {"name": "new"}),
+                 ("PATCH", f"/folders/{self.foreign}", {"name": "new"}))
         expired = Access().issue(self.owners[0])
         future = datetime.now(timezone.utc)+timedelta(days=3)
         with patch("app.pipeline.folders.postgres") as database:
-            for method, path, kwargs in paths:
+            for method, path, payload in paths:
                 for headers in ({}, {"Authorization": "Bearer malformed"}, {"Cookie": "atlas_refresh="+self.tokens[0]}):
                     response = self.client.request(
-                        method, path, headers=headers, **kwargs)
+                        method, path, headers=headers, json=payload)
                     self.assertEqual(response.status_code, 401)
                     self.assertEqual(response.json(), {
                                      "error": "Invalid access token", "code": "INVALID_ACCESS_TOKEN"})
                 with patch("jwt.api_jwt.datetime") as clock:
                     clock.now.return_value = future
                     response = self.client.request(
-                        method, path, headers={"Authorization": "Bearer "+expired}, **kwargs)
+                        method, path, headers={"Authorization": "Bearer "+expired}, json=payload)
                 self.assertEqual(response.status_code, 401)
             database.assert_not_called()
 
@@ -375,9 +374,9 @@ class FolderApiTests(unittest.TestCase):
                     response = client.options("/folders/"+str(self.root), headers={"Origin": origin,
                                                                                    "Access-Control-Request-Method": method, "Access-Control-Request-Headers": "Authorization, Content-Type"})
                     self.assertEqual(response.status_code, 200 if origin ==
-                                     "https://atlas.example" and method in {"GET", "POST", "PATCH", "DELETE"} else 400)
+                                     "https://atlas.example" else 400)
                     self.assertEqual(set(
-                        response.headers["access-control-allow-methods"].split(", ")), {"GET", "POST", "PATCH", "DELETE"})
+                        response.headers["access-control-allow-methods"].split(", ")), {"GET", "POST", "PATCH", "PUT", "DELETE"})
                     self.assertEqual(
                         response.headers["access-control-allow-credentials"], "true")
                     self.assertEqual(response.headers.get(

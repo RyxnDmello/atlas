@@ -149,9 +149,9 @@ def acceptance(database: Database, client: Client | TestClient, storage: Storage
                     response = client.options("/files/" + str(survivor), headers={"Origin": origin,
                                                                                   "Access-Control-Request-Method": method, "Access-Control-Request-Headers": "Authorization, Content-Type"})
                     assert response.status_code == (
-                        200 if origin in constants.cors.CORS_ORIGINS and method == "DELETE" else 400)
+                        200 if origin in constants.cors.CORS_ORIGINS else 400)
                     assert set(response.headers["access-control-allow-methods"].split(", ")) == {
-                        "GET", "POST", "PATCH", "DELETE"}
+                        "GET", "POST", "PATCH", "PUT", "DELETE"}
                     assert response.headers.get("access-control-allow-origin") == (
                         origin if origin in constants.cors.CORS_ORIGINS else None)
                     assert response.headers["access-control-allow-credentials"] == "true"

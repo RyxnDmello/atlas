@@ -1,30 +1,33 @@
 # WEB SERVER & API
-fastapi
-uvicorn
-pydantic
-python-dotenv
-email-validator
-python-multipart
+uvicorn==0.56.0
+fastapi==0.166.0
+pydantic==2.14.4
+starlette==1.10.0
+python-dotenv==1.2.4
+pydantic-core==2.50.5
+email-validator==2.4.0
+python-multipart==0.0.34
 
 # EXTRACTION & OCR
-docling
-rapidocr_onnxruntime
+docling==2.158.0
+rapidocr==3.10.1
+onnxruntime==1.32.0
 
 # TOKENIZATION & EMBEDDINGS
-transformers
-FlagEmbedding
+transformers==5.27.0
+FlagEmbedding==1.4.2
 
 # VECTOR DATABASE
-qdrant-client
+qdrant-client==1.20.0
 
 # GENERATION
-google-genai
+google-genai==3.9.0
 
 # CANONICAL DATABASE & MIGRATIONS
-alembic
-SQLAlchemy>=2,<3
-psycopg[binary]>=3,<4
+alembic==1.20.1
+SQLAlchemy==2.1.10
+psycopg[binary]==3.3.10
 
 # AUTHENTICATION CREDENTIALS
-PyJWT
-argon2-cffi
+PyJWT==2.15.1
+argon2-cffi==25.1.0

@@ -715,3 +715,16 @@ Ignored task logs include `.venv/amendment03_full_review.log`, `amendment03_pyri
 
 - Final matrix validation passed: 159 unique active PASS rows (61 requirements, 63 PLAN acceptance criteria, 35 Amendment gates), with all 124 PLAN contract texts matching after normalizing terminal list semicolons/periods; the separate legacy adapter is SUPERSEDED. The first validator incorrectly compared that list punctuation verbatim and was corrected; no contract or production test failed. Requested shortened filename is present and its old name absent.
 - After the seven documentation updates, the private final source/log audit passed over all 26 current changed/new files and 13 Amendment 06 logs. Git diff whitespace checks passed with existing LF/CRLF advisories only. No runtime changes followed the final preservation comparison, no acceptance gaps remain, and final verified/backend versus unverified/phase and unbuilt/client statuses agree across the current-state documents.
+
+## Documentation cleanup — 2026-12-10 — Relocated historical excerpts
+
+These excerpts were removed from governing documents to separate execution history from contracts and current status. They preserve their original wording, including superseded states, approvals and literal failures; they are not new execution results or reusable authority. The final acceptance entries above remain authoritative for their respective scopes. Identical paragraphs are stored once with their source documents; excerpts already present in this CONTEXT were not duplicated.
+
+Source: `prompts/PHASE_02/PLAN_02/AMENDMENTS/06_INTEGRATED_ACCEPTANCE_PLAN_CLOSURE.md`
+
+```text
+The latest Amendment 05 acceptance included 312 packaged full-suite tests and
+real PostgreSQL/Qdrant owner/ready query/ask acceptance, deterministic nonempty native SSE
+with trusted citations, running HTTP security/isolation, and exact baseline restoration.
+Treat those numbers as historical observed evidence, not guarantees about this run.
+```

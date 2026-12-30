@@ -11,5 +11,5 @@ def configure_cors(app: FastAPI) -> None:
         allow_credentials=True,
         allow_origins=constants.cors.CORS_ORIGINS,
         allow_headers=["Content-Type", "Authorization"],
-        allow_methods=["POST", "GET", "PATCH", "DELETE"],
+        allow_methods=["POST", "GET", "PATCH", "PUT", "DELETE"],
     )

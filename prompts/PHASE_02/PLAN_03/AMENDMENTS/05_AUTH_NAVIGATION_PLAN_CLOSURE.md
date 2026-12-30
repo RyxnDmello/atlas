@@ -18,7 +18,7 @@ Atlas: PHASE_02 / PLAN_03 / Amendment 05 — Auth Navigation & PLAN Closure.
 Evidence-backed current state from the latest PLAN_03 CONTEXT/MANUAL (confirm against actual repository before implementation):
 - PHASE_01: IMPLEMENTED & VERIFIED; PHASE_02_PLAN_01 and PLAN_02: IMPLEMENTED & VERIFIED.
 - PLAN_03 Amendments 01, 02, 03 and 04: IMPLEMENTED & VERIFIED, including separately approved Chromium/live FastAPI acceptance in their respective scopes.
-- Amendment 04 final recorded client checks: 148 auth tests and 209 total tests, zero failures; frozen Bun install, lint, strict typecheck, formatting, static export and Git diff checks passed. These numbers are the HISTORICAL baseline, not Amendment 05 verification or fixed expected test totals.
+- Amendment 04 prerequisite acceptance is recorded in [CONTEXT](../PHASE_02_PLAN_03_CONTEXT.md); historical counts are not Amendment 05 verification or fixed expected totals.
 - Amendment 04 live evidence includes real login and logout, canonical Zustand profile, unverified-account verification handoff, direct/static-route reload, encrypted access-token restoration, confirmed/unconfirmed logout, signout marker, local storage/key cleanup and full exact synthetic fixture/datastore/resource preservation.
 - PLAN_03 and PHASE_02 remain IMPLEMENTED, UNVERIFIED. /dashboard, root authentication routing and protected navigation remain NOT YET BUILT; PLAN_04 drive dashboard remains NOT YET BUILT.
 - Last inspected working branch: phase-02/plan-03; this is historical, not a substitute for checking the current worktree.

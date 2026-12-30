@@ -2,7 +2,7 @@
 # ====================[ DOCKERFILE ]====================
 # ======================================================
 
-FROM python:3.12-slim
+FROM python:3.14.11-slim@sha256:4f5e968fa5626f4e8cd05b669f930d985d25643c98017d71e4a013f42c5debe0
 
 # ======================================================
 # ===================[ ENVIRONMENT ]====================
@@ -22,14 +22,11 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libglib2.0-0 libgl1 libxcb1 \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.txt .
+COPY requirements.txt requirements-cpu.txt constraints.txt ./
 
-RUN pip install --no-cache-dir \
-    --extra-index-url https://download.pytorch.org/whl/cpu \
-    torch==2.14.1+cpu \
-    torchvision==0.29.1+cpu
-
-RUN pip install --no-cache-dir -r requirements.txt
+RUN python -m pip install --no-cache-dir -c constraints.txt pip==26.3.1 setuptools==84.2.1 wheel==0.48.0 \
+    && python -m pip install --no-cache-dir -c constraints.txt -r requirements-cpu.txt -r requirements.txt \
+    && python -m pip check
 
 # ======================================================
 # ======================[ CACHE ]=======================

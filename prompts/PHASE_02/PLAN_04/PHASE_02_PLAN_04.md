@@ -73,7 +73,7 @@ flowchart LR
 
 ### Implementation authority and evidence discipline
 
-- Treat verified PLAN_01/02/03 CONTEXT/MANUAL as **recorded prerequisite evidence**, not fresh test results. PLAN_03's final Stage 02 ledger records 20/20 acceptance, 246 client tests, browser/live checks and pre/post preservation; these counts are historical, not numerical targets for Vite.
+- Treat verified PLAN_01/02/03 CONTEXT/MANUAL as recorded prerequisite evidence, not fresh test results or numeric targets for Vite; see [CONTEXT](../PLAN_03/PHASE_02_PLAN_03_CONTEXT.md).
 - Preserve PLAN_03 Amendment 02's final auth architecture; the earlier grouped auth controller/`useSession` design from Amendment 01 was **SUPERSEDED**. In particular retain `credential_action` error origin, per-endpoint operation-prefixed hooks and QueryProvider-owned startup.
 - At execution time the live repository, actual tests/runtime, authoritative documentation and current approved AGENTS/PHASE supersede uploaded planning snapshots. Inspect only relevant files, not the entire tree.
 - The replacement `client/` is verified by Amendment 01. Metadata GET and folder/query consolidation are verified under Amendment 02 after approved Stage 02; `/dashboard` is historical and retired. File lifecycle is verified after Amendment 04 Stage 02; file detail/Ask is verified under Amendment 05 scoped Stage 02 acceptance.

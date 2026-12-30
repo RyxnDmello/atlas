@@ -1191,3 +1191,231 @@ Amendment05 status/checklist reconciled separately from actual gate evidence. No
 - Corrected only that sentence to state completed Stage02 runtime acceptance and exact preservation. Appended this record and the corresponding MANUAL note; all other inherited changes remain preserved. No application/generated-route/configuration changes, runtime/store/Docker operations, provider calls or Git mutations.
 - Scoped client AGENTS Prettier check and full client `bun run format:check` PASS. Final eight-document status review finds no remaining active local-only/runtime-pending claims for Folder Chat. All30 checked Amendment gates and30 PASS rows, all21 PLAN PASS rows/criterion IDs and19 PHASE IDs remain intact; root diff --check PASS.
 - This correction completes the documentation-consistency requirement using the already recorded acceptance evidence: Amendment05 and PLAN01 remain independently VERIFIED; PHASE03 remains BUILDING and Projects PENDING. Historical failed attempts, the overwritten browser-report qualification and Amendment04's accepted literal bridge failure remain unchanged. No new runtime verification is claimed, and the6-generation/8-count allowance remains exhausted.
+
+## Documentation cleanup — 2026-12-10 — Relocated historical excerpts
+
+These excerpts were removed from governing documents to separate execution history from contracts and current status. They preserve their original wording, including superseded states, approvals and literal failures; they are not new execution results or reusable authority. The final acceptance entries above remain authoritative for their respective scopes. Identical paragraphs are stored once with their source documents; excerpts already present in this CONTEXT were not duplicated.
+
+Source: `prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01.md`
+
+```text
+- **Later PLANS:** Project entities/membership, recursive Project RAG and Projects UI remain `PENDING`; this PLAN provides only a reusable multi-file RAG foundation.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`, `prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01.md`
+
+```text
+- Cached SDK 3.4.0/configured `gemini-3.8-flash`: six stable counts (248, 4,628, 11,578 twice each); two bounded Interactions calls reported exactly matching input usage on the small/large samples. Sample parity is observed evidence, not a universal future guarantee. No further provider calls were made.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`, `prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01.md`
+
+```text
+- Stage 02: 241 packaged backend tests, 431 client tests, 169 instrumented actual HTTP assertions, 36 production-browser assertions and 12 normal-container checks passed. Normal rebuilt server image/container retained; original stopped states restored. PostgreSQL/Qdrant exact cleanup, original images/cache and application resources preserved. **Literal default Docker bridge identity comparison remains FAILED (ID/creation time only), cause unestablished. The exception is accepted under user-delegated judgment and the approved closure plan: Atlas uses its unchanged separate network. A23 is accepted with this exception; Amendment 04 is VERIFIED.** CONTEXT/MANUAL contain exact evidence, qualifiers and failures.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`, `prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01.md`, `server/AGENTS.md`
+
+```text
+- Amendment 05 and PLAN_01 are VERIFIED after approved Stage 02: 321 packaged tests, 476 client tests, 167 deterministic real-store ASGI assertions, 26 normal native HTTP checks, live production-browser Folder/File/two-owner acceptance, 45 provider-injected production replay assertions, 8 additional browser checks and 4 actual development StrictMode assertions. Exact datastore and Docker preservation passed; PHASE_03 remains BUILDING for Projects. See PLAN_01 CONTEXT/MANUAL for evidence boundaries and harness failures.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`, `prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01.md`
+
+```text
+- Amendment 05 and PLAN_01 are independently VERIFIED after all 30 Amendment and 21 PLAN criteria passed at their stated evidence boundaries. PHASE_03 remains BUILDING for Project PLANS. Earlier Amendment 04 literal bridge failure and accepted exception remain historical; this run needed no new exception.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`, `prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01.md`
+
+```text
+- Bottom-of-folder composer and `/drive/:id/chat` are VERIFIED; consume-once memory handoff, visit/session isolation and independent exchanges reuse authenticated File/Folder POST-SSE. Eight canonical SPA routes; 19 backend operations unchanged.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`, `prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01.md`
+
+```text
+### Amendment 04 — `VERIFIED`, Stage 02 accepted preservation exception (2026-11-29)
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`, `prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01.md`
+
+```text
+### Amendment 05 — `VERIFIED`, approved Stage 02 (2026-11-30)
+```
+
+Source: `AGENTS.md`
+
+```text
+- **Amendment 05 — `VERIFIED`, Stage 02:** Amendment 05 and PLAN_01 are VERIFIED after approved Stage 02: 321 packaged tests, 476 client tests, 167 deterministic real-store ASGI assertions, 26 normal native HTTP checks, live production-browser Folder/File/two-owner acceptance, 45 provider-injected production replay assertions, 8 additional browser checks and 4 actual development StrictMode assertions. Exact datastore and Docker preservation passed; PHASE_03 remains BUILDING for Projects. See PLAN_01 CONTEXT/MANUAL for evidence boundaries and harness failures.
+```
+
+Source: `server/AGENTS.md`
+
+```text
+- No backend application, request/response schema, configuration, migration or dependency changed. Application operation count remains 19; Folder question-only/global 12/max 100, File default 5/range 1–20 and exact-input 12,000-token ceiling remain authoritative.
+```
+
+Source: `server/AGENTS.md`
+
+```text
+- Approved Stage 02 established retained image/container/source/configuration parity: all 87 app files match before/after; normal container unchanged, no rebuild/recreation or app mounts. Full PG/global-role/Qdrant and Docker preservation passed; no new preservation exception.
+```
+
+Source: `server/AGENTS.md`
+
+```text
+- Cached SDK 3.4.0/configured model live sample counts matched Interactions usage (248/11,578). Runtime checks passed: 241 packaged tests, 169 actual HTTP, 36 production-browser, 12 normal-container checks. Normal accepted image/container retained; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; the literal identity comparison remains FAILED. Folder UI/chat and PLAN_01 are VERIFIED under Amendment 05 with fresh exact preservation; Projects PENDING; PHASE_03 BUILDING.
+```
+
+Source: `prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01.md`
+
+```text
+- The last inspected remote reference was `phase-02/plan-04`. Local worktree, `master` integration, branches and runtime state require fresh read-only inspection before implementation.
+```
+
+Source: `prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02.md`
+
+```text
+- PLAN_01 Amendment 05 recorded 321 packaged backend tests, 476 client tests, 167 deterministic real-store ASGI assertions, 26 native HTTP checks and production-browser acceptance.
+```
+
+Source: `prompts/PHASE_03/PLAN_01/AMENDMENTS/03_UNIFIED_CITATIONS_GROUNDING.md`
+
+```text
+- Amendment 02 Stage 02 used a cached local-digest source-copy server rebuild (NOT a clean dependency/model rebuild), passed 108 packaged backend tests and real PostgreSQL/Qdrant retrieval. Its persistent harness initially failed on detached ORM cleanup objects, then succeeded via immutable-UUID exact-ledger recovery. Both failure and full after-state preservation remain recorded. No live Gemini, public Folder Ask, multi-file answer accuracy or browser acceptance was claimed.
+```
+
+Source: `prompts/PHASE_03/PLAN_01/AMENDMENTS/04_FOLDER_ASK_API_FILE_CHAT_ROUTING.md`
+
+```text
+- **Verified prerequisites:** Amendments 01 (`Folder Scope`), 02 (`Authorized Multi-File Retrieval`), and 03 (`Unified Citations & Grounding`) are `VERIFIED` in the latest uploaded PLAN_01 CONTEXT/MANUAL. Amendment 03's approved Stage 02 passed a cached server-image rebuild, 178 packaged backend tests, real two-owner PostgreSQL/Qdrant/internal grounding, File Ask HTTP, production-SPA citation smoke, exact cleanup and preservation. These are inherited **recorded** checks; revalidate the actual checkout and targeted regressions.
+```
+
+### Additional relocated excerpts
+
+Source: `AGENTS.md`
+
+```text
+- **Amendment 02:** `VERIFIED`; internal authorized multi-file retrieval has local, packaged, real PostgreSQL/Qdrant, cached BGE-M3 semantic/capacity and exact cleanup/preservation evidence. Numeric policy was outstanding at that completion; Amendment 04 now has the user-approved 12,000-token default. At that completion public Folder Ask was pending; Amendment 04 runtime API checks passed; the default-bridge preservation exception is accepted and documented.
+```
+
+Source: `AGENTS.md`
+
+```text
+- **Amendment 03:** `VERIFIED`; canonical source binding, request-local indexes, shared internal multi-file grounding, unified eight-field File Ask citations and client compatibility passed applicable local, packaged, real-store/HTTP/browser acceptance. Generation was deterministic; Folder API and File route passed Amendment 04 runtime checks; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. Folder UI/chat and PLAN_01 are VERIFIED under Amendment 05; Project RAG and Projects UI remain PENDING and PHASE_03 BUILDING. See [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02).
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+- **Amendment 02:** `VERIFIED` at the internal retrieval/evaluation boundary. Numeric policy was outstanding at that completion; Amendment 04 now has the user-approved 12,000-token default. No public Folder Ask was delivered by Amendment 02. PLAN_01 is now VERIFIED under Amendment 05; PHASE_03 remains BUILDING.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+- **Amendment 03:** `VERIFIED`; canonical source binding, request-local grounding, unified eight-field File Ask citations and client compatibility passed applicable local, packaged, real-store/HTTP/browser and preservation acceptance. Generation was deterministic; at that completion public Folder Ask/new routes were pending; Amendment 04 runtime checks passed for the Folder API and File route; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. See [CONTEXT](PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02).
+```
+
+Source: `prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01.md`
+
+```text
+- **Amendment 02:** `VERIFIED`; internal authorized multi-file retrieval has local, packaged, real-store, cached BGE-M3 semantic/capacity and exact cleanup/preservation evidence. At that completion public Folder Ask/new routes remained pending. Amendment 04 API/File route/token policy passed runtime checks; the preservation exception is accepted; Amendment 05 completed integrated PLAN acceptance; PLAN_01 is VERIFIED and PHASE_03 remains BUILDING.
+```
+
+Source: `prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01.md`
+
+```text
+- **Amendment 03:** `VERIFIED`; canonical source binding, request-local grounding, unified eight-field File Ask citations and client compatibility passed applicable local, packaged, real-store/HTTP/browser and preservation acceptance. Generation was deterministic; at that completion public Folder Ask/new routes were pending; Amendment 04 runtime checks passed for the Folder API and File route; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. See [CONTEXT](PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02).
+```
+
+Source: `AGENTS.md`
+
+```text
+- **Amendment 04 — `VERIFIED` with a documented preservation exception:** Folder API and sole `/drive/file/:id/chat` route passed packaged, real-store/HTTP and production-browser checks. Approved exact-input ceiling defaults to 12,000 (schema/Compose/private `.env`); sample live provider parity passed. Normal new image/container retained, original stopped states restored. Exact datastore cleanup and original images/cache passed; literal default Docker bridge identity changed, cause unestablished; the exception is accepted under the user-delegated assessment and approved closure plan. The literal comparison remains FAILED. Folder UI/chat and PLAN_01 are VERIFIED under Amendment 05 with fresh exact preservation; Project RAG and Projects UI remain PENDING and PHASE_03 BUILDING.
+```
+
+Source: `server/AGENTS.md`
+
+```text
+- **Current boundary:** Amendments 01–03 are `VERIFIED` for internal direct-folder resolution, authorized multi-file retrieval/evaluation, immutable source binding and shared grounding, unified eight-field File Ask citations and client compatibility. Local, packaged, separately approved real-store/HTTP/browser and exact preservation evidence is in [CONTEXT](../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md). Earlier generation was deterministic; Amendment 05 separately verified bounded live generation. PLAN_01 is VERIFIED; PHASE_03 remains BUILDING. 12,000 input-token default is approved and runtime checks passed; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. Project CRUD passed packaged/native acceptance and is deployed under PLAN_02 Amendment 02; Amendment 02 is VERIFIED with the accepted bridge-ID preservation exception.
+```
+
+Source: `client/AGENTS.md`
+
+```text
+- **Verified client boundary:** Amendment 03 unified eight-field File Ask validation/rendering, escaped canonical filename/original chunk details and focused production-browser/session isolation acceptance; see [CONTEXT](../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02). Amendment 04 sole File chat route passed 36 production-browser checks; the default-bridge preservation exception is accepted and documented. Folder UI/chat and PLAN_01 are VERIFIED after Amendment 05 production-browser/runtime acceptance and exact preservation.
+```
+
+Source: `client/AGENTS.md`
+
+```text
+- **File route runtime checks passed:** Sole nested source route `drive/file/$id/chat/route.tsx`, generated links, deep-link/reload/history, readiness, streamed citations, account switching and public logout flow passed production-SPA acceptance. No automatic Ask replay; Folder composer/chat is VERIFIED under Amendment 05 after completed Stage 02 runtime acceptance and exact preservation checks. Amendment 04 is VERIFIED with an accepted default-bridge preservation exception.
+```
+
+Source: `server/AGENTS.md`
+
+```text
+- `GeminiFlashProvider.preflight` counts the exact assembled Unicode input/model before SSE/generation. Default 12,000 is approved and forwarded through Compose/private `.env`; 11,999/12,000/12,001 boundaries passed actual HTTP with deterministic SDK instrumentation. Excess => approved 413 GENERATION_INPUT_LIMIT_EXCEEDED; count failure => sanitized 502. No clipping or heuristic.
+```
+
+Source: `prompts/PHASE_03/PHASE_03.md`
+
+```text
+- **Evidence:** PHASE_01/02 results are historical. [PLAN_01 CONTEXT](PLAN_01/PHASE_03_PLAN_01_CONTEXT.md) records verified internal resolution/retrieval, local/packaged/real-store acceptance, BGE-M3 semantic/capacity measurements and exact preservation. Folder API/File route runtime checks passed; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception; Folder UI/chat and PLAN_01 are VERIFIED under Amendment 05; Projects and PHASE-wide product acceptance remain outstanding; Amendment 03 verified shared grounding, File Ask citation migration and focused browser compatibility.
+```
+
+Source: `.agents/skills/rag/SKILL.md`
+
+```text
+- Deterministic guard tests and actual HTTP cover below/equal/above 12,000. Cached SDK 3.4.0/configured gemini-3.8-flash counts matched actual Interactions input usage on two measured synthetic samples (248 and 11,578), not a universal parity guarantee. Six counts/two capped generations consumed the provider allowance. Amendment is VERIFIED with an accepted default-bridge preservation exception.
+```
+
+Source: `.agents/skills/rag/SKILL.md`
+
+```text
+Project endpoints remain pending.
+```
+
+### Status alignment excerpts
+
+Source: `prompts/PHASE_03/PHASE_03.md`, `prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01.md`
+
+```text
+- Public `POST /folders/{folder_id}/ask` and sole File browser route `/drive/file/:id/chat` passed packaged, actual HTTP and production-SPA acceptance. Old File route is removed without alias/redirect. At Amendment 04 completion, Folder composer/chat and Projects were PENDING; Amendment 05 has now VERIFIED Folder Chat and integrated PLAN_01 acceptance; PHASE_03 remains BUILDING.
+```
+
+Source: `AGENTS.md`
+
+```text
+**Verified foundation; Folder API and UI `VERIFIED`, Project integration `PENDING`:**
+```
+
+### Original wording for revised summaries
+
+The following original lines complete the exact archive where a summary was revised in multiple steps. Their superseded status and scope statements are historical.
+
+Source: `AGENTS.md`
+
+```text
+- **Amendment 03:** `VERIFIED`; canonical source binding, request-local indexes, shared internal multi-file grounding, unified eight-field File Ask citations and client compatibility passed applicable local, packaged, real-store/HTTP/browser acceptance. Generation was deterministic; Folder API and File route passed Amendment 04 runtime checks; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. Folder UI/chat and PLAN_01 are VERIFIED under Amendment 05; Projects remain PENDING and PHASE_03 BUILDING. See [PLAN_01 CONTEXT](prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02).
+```
+
+Source: `AGENTS.md`
+
+```text
+- **Amendment 04 — `VERIFIED` with a documented preservation exception:** Folder API and sole `/drive/file/:id/chat` route passed packaged, real-store/HTTP and production-browser checks. Approved exact-input ceiling defaults to 12,000 (schema/Compose/private `.env`); sample live provider parity passed. Normal new image/container retained, original stopped states restored. Exact datastore cleanup and original images/cache passed; literal default Docker bridge identity changed, cause unestablished; the exception is accepted under the user-delegated assessment and approved closure plan. The literal comparison remains FAILED. Folder UI/chat and PLAN_01 are VERIFIED under Amendment 05 with fresh exact preservation; Projects remain PENDING and PHASE_03 BUILDING.
+```
+
+Source: `AGENTS.md`
+
+```text
+**Verified foundation; Folder API and UI `VERIFIED`, Project integration `PENDING`:** File Ask and internal resolution/retrieval/grounding are VERIFIED. Public Folder API passed runtime checks under Amendment 04; Amendment 04 is VERIFIED with an accepted default-bridge preservation exception. PLAN_01 integrated acceptance verified Folder UI/chat under Amendment 05. Project membership belongs to PLAN_02; Project Ask scope resolution belongs to PLAN_03.
+```
+
+Source: `.agents/skills/rag/SKILL.md`
+
+```text
+_The values are synthetic; the eight-field response is implemented and verified for File Ask. Folder endpoint is VERIFIED; runtime checks passed, with an accepted Amendment 04 default-bridge preservation exception. Project endpoints remain pending._
+```

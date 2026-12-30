@@ -24,8 +24,8 @@ from app.errors.postgres import PostgresOperationError
 from tests.test_19_current import bearer
 from tests.registration_live import counts
 from tests.login_live import fixture, snapshot
-from tests.postgres_live import migrate, schema
 from tests.test_15_registration import application
+from tests.postgres_live import migrate, schema, installed_revision
 
 
 def fingerprint(database: Database) -> str:
@@ -125,7 +125,7 @@ def main() -> None:
         schema(engine)
         schema(source)
         assert (counts(configured), fingerprint(configured)) == baseline
-        print(json.dumps({**result, 'head': '0002_drive',
+        print(json.dumps({**result, 'head': installed_revision(engine),
               'configured_data': 'preserved'}, sort_keys=True))
     finally:
         if disposable is not None:

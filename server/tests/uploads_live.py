@@ -23,6 +23,7 @@ from app.pipeline.extraction import TextExtractionError
 from app.main import app
 
 from tests.folders_acceptance import actors
+from tests.postgres_live import installed_revision
 from tests.uploads_acceptance import acceptance, scope
 
 
@@ -189,7 +190,7 @@ def main() -> None:
             result = acceptance(database, client, storage(), [])
             faults(database, client)
         print(json.dumps({**result, "real_failure_compensation": "passed",
-              "head": "0002_drive"}, sort_keys=True))
+              "head": installed_revision(database.engine)}, sort_keys=True))
     finally:
         if database is not None:
             database.close()

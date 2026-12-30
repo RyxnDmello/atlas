@@ -37,7 +37,7 @@ class IntegratedAcceptanceTests(unittest.TestCase):
             connection.execute(
                 text('CREATE TABLE alembic_version (version_num VARCHAR(32) NOT NULL)'))
             connection.execute(
-                text("INSERT INTO alembic_version VALUES ('0002_drive')"))
+                text("INSERT INTO alembic_version VALUES ('0003_projects')"))
         qdrant = self.stack.enter_context(closing(QdrantClient(
             ":memory:", force_disable_check_same_thread=True)))
         provider = Provider()

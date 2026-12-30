@@ -5,11 +5,10 @@ from uuid import uuid4
 from pydantic import ValidationError
 from collections.abc import Iterator
 from unittest.mock import Mock, patch
-from datetime import datetime, timedelta, timezone
-from contextlib import ExitStack, closing, contextmanager
-
 from fastapi import FastAPI, UploadFile
 from fastapi.testclient import TestClient
+from datetime import datetime, timedelta, timezone
+from contextlib import ExitStack, closing, contextmanager
 
 from qdrant_client import QdrantClient
 from qdrant_client.http.models import Distance, PointStruct, VectorParams
@@ -480,9 +479,9 @@ class FileMutationTests(unittest.TestCase):
                 response = self.client.options("/files/" + str(self.target), headers={"Origin": origin,
                                                                                       "Access-Control-Request-Method": method, "Access-Control-Request-Headers": "Authorization, Content-Type"})
                 self.assertEqual(response.status_code, 200 if origin ==
-                                 "https://atlas.example" and method != "PUT" else 400)
+                                 "https://atlas.example" else 400)
                 self.assertEqual(set(response.headers["access-control-allow-methods"].split(
-                    ", ")), {"GET", "POST", "PATCH", "DELETE"})
+                    ", ")), {"GET", "POST", "PATCH", "PUT", "DELETE"})
                 self.assertEqual(response.headers.get(
                     "access-control-allow-origin"), origin if origin == "https://atlas.example" else None)
                 self.assertEqual(

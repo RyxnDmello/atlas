@@ -3,6 +3,7 @@
 .env.*
 venv/
 .venv/
+.evidence/
 
 # CACHE
 __pycache__/

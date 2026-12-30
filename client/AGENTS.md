@@ -103,18 +103,19 @@ Use the root file's four statuses for every PHASE, PLAN, AMENDMENT and capabilit
 
 ### Development Destination
 
-- **Active direction:** PHASE_03; **first milestone:** `PHASE_03_PLAN_01 — Single-Level Folder RAG` (`VERIFIED`).
-- **Verified client boundary:** Amendment 03 unified eight-field File Ask validation/rendering, escaped canonical filename/original chunk details and focused production-browser/session isolation acceptance; see [CONTEXT](../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md#amendment-03---2026-11-27---stage-02). Amendment 04 sole File chat route passed 36 production-browser checks; the default-bridge preservation exception is accepted and documented. Folder UI/chat and PLAN_01 are VERIFIED after Amendment 05 production-browser/runtime acceptance and exact preservation.
+- **Active direction:** PHASE_03 `BUILDING`; PLAN_01 and PLAN_02 `VERIFIED` after AM06 final acceptance. Client preservation passed without browser, fresh client execution or client implementation. PLAN_03/04 remain `PENDING`; STOP for owner review. See [PLAN_02 CONTEXT](../prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_CONTEXT.md).
+- **Verified client boundary:** PLAN_01 is `VERIFIED`: unified eight-field citations, escaped canonical metadata, sole File chat route and Folder composer/chat. Evidence and recorded preservation dispositions: [PLAN_01 CONTEXT](../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md).
 - **PLAN_01 client scope:** File chat route migration; Folder page Ask field; Folder chat destination; unified citation validation/rendering for File and Folder Ask; session-safe navigation.
-- **Future:** `PHASE_03_PLAN_02` Project domain APIs (server-owned), `PLAN_03` Project RAG (server-owned), `PLAN_04` Projects UI and PHASE acceptance—all `PENDING`.
+- **PLAN_02 Amendment 04 — Runtime Standardization & Deployment Reliability (`VERIFIED`; retained deployment and final audit accepted):** server-only runtime/deployment work; Bun, client dependencies, SPA, auth/HTTP/SSE and browser contracts are unchanged. No Project UI or client migration. See [PLAN_02 CONTEXT](../prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_CONTEXT.md).
+- **Future:** PLAN_03 Project RAG and PLAN_04 Projects UI/PHASE acceptance remain `PENDING`. Preserve the verified client. AM06 completed independent server-only PLAN_02 acceptance using source/compatibility preservation evidence without browser or fresh client commands. Evidence: [PLAN_02 CONTEXT](../prompts/PHASE_03/PLAN_02/PHASE_03_PLAN_02_CONTEXT.md).
 - **Baseline:** Phase 2 and PLANs 01–04 are `VERIFIED`; the Next.js client and `/dashboard` are retired.
-- **Remote reference:** `phase-02/plan-04` last inspected; recheck actual Git state. No branch/commit operations without approval.
+- **Git reference:** Recheck actual local Git state against the approved PLAN/AMENDMENT. No branch/commit operations without approval.
 
 ### Integration Gate
 
 - Backend contracts precede client integration; never invent Project or Folder Ask DTOs from UI assumptions.
 - Amendment 04 verified File Ask routing; Amendment 03 verified its citation schema/index migration. Preserve all other verified File Ask contracts.
-- Stage 01 implementation stops for review; real browser/backend or Docker work needs new Stage 02 approval.
+- Stage 01 implementation stops for review; real browser/backend or Docker work needs new Stage 02 approval. When server deployment is in scope, inherit root §11 retained-candidate acceptance/promotion; do not provision a separate temporary backend for final browser acceptance.
 
 ---
 
@@ -199,9 +200,9 @@ flowchart TD
 | `PLAN_03` | Historical Next.js auth workflows and protected navigation; later retired.       |
 | `PLAN_04` | Current Vite SPA, folder/file workflows, selected-file Ask and Phase acceptance. |
 
-- **Recorded final acceptance:** 424 client tests, 329 packaged backend tests, 222 production-browser checks; 17 PLAN_04 and 15 PHASE_02 criteria reconciled.
+- **Acceptance evidence:** [PHASE_02 PLAN_04 CONTEXT](../prompts/PHASE_02/PLAN_04/PHASE_02_PLAN_04_CONTEXT.md).
 - **Provider qualification:** Final Phase 2 Ask acceptance used deterministic generation, not a fresh Gemini call.
-- **Preservation qualification:** Builder cache declined 111 → 73 records; 42 original IDs missing, cause unproven, literal comparison FAILED and user-accepted as an exception—not a pass. Canonical datastore cleanup was verified.
+- **Preservation qualification:** PHASE_02 retains an owner-approved historical builder-cache exception. The literal failed comparison and unestablished cause remain in [CONTEXT](../prompts/PHASE_02/PLAN_04/PHASE_02_PLAN_04_CONTEXT.md); the exception does not transfer to later work.
 
 #### Completion Boundary
 
@@ -235,7 +236,7 @@ flowchart TD
 
 ### Runtime & Trust Boundaries
 
-- No Next.js server, TanStack Start, SSR, BFF, API proxy or frontend Docker service.
+- No Next.js server, TanStack Start, SSR, BFF, API proxy or frontend Docker service. Server Python/dependency standardization is owned by server AGENTS and does not authorize a client toolchain or dependency upgrade.
 - `VITE_ATLAS_API_BASE_URL` is public build-time configuration; changing it requires rebuilding `dist/`.
 - Browser routes/history fallback must work for nested UUID chat paths without masking missing assets as HTML success.
 - Auth restoration gates private reads; account/route/session changes abort and retire requests before publishing stale data.
@@ -249,7 +250,7 @@ flowchart TD
 - **Ask session:** route-local question/answer lifecycle, POST-SSE transport, source rendering and abort cleanup.
 - **Schemas:** Zod validates forms, API response bodies and SSE event payloads before state mutation.
 
-### PHASE_03 Planned Client Flow
+### PHASE_03 Verified File & Folder Chat Flow
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#1e1e2e', 'primaryColor': '#45475a', 'primaryTextColor': '#cdd6f4', 'primaryBorderColor': '#89b4fa', 'lineColor': '#a6adc8', 'secondaryColor': '#313244', 'tertiaryColor': '#181825', 'fontFamily': 'Inter, sans-serif'}}}%%
@@ -263,7 +264,7 @@ flowchart TD
     FolderSSE --> Cite["Unified eight-field citations"]
     FileSSE --> Cite
     class Drive,FileLink,OldLink client;
-    class Composer,FolderChat,FileChat,FolderSSE,Cite planned;
+    class Composer,FolderChat,FileChat,FolderSSE,Cite verified;
     class FileSSE verified;
     class Missing denied;
     classDef client fill:#2b3046,stroke:#89b4fa,stroke-width:1px,color:#cdd6f4;
@@ -279,7 +280,7 @@ flowchart TD
 - **No implicit replay:** direct chat load, reload, Back/Forward or auth restoration must not automatically resubmit a consumed question.
 - **Chat-style UI:** visual sequence of questions/answers; no persistent conversation table or model memory is approved.
 - **Shared sources:** render trusted file identity/name and excerpt for both Ask scopes only after validated completion; never trust model-authored metadata.
-- **File route runtime checks passed:** Sole nested source route `drive/file/$id/chat/route.tsx`, generated links, deep-link/reload/history, readiness, streamed citations, account switching and public logout flow passed production-SPA acceptance. No automatic Ask replay; Folder composer/chat is VERIFIED under Amendment 05 after completed Stage 02 runtime acceptance and exact preservation checks. Amendment 04 is VERIFIED with an accepted default-bridge preservation exception.
+- **Verified File route:** Use `drive/file/$id/chat/route.tsx` for links, deep links, reload and history; preserve readiness, streamed citations, session retirement and no automatic Ask replay. Folder composer/chat is `VERIFIED` under PLAN_01 Amendment 05. Evidence: [PLAN_01 CONTEXT](../prompts/PHASE_03/PLAN_01/PHASE_03_PLAN_01_CONTEXT.md).
 
 ---
 
@@ -331,7 +332,7 @@ client/
 - `services/auth/` and `stores/auth.ts` preserve the verified single session/token owner.
 - `schemas/` owns Zod trust-boundary validation; `utils/stream/` pure SSE processing.
 - Do not recreate retired `client-legacy/`, Next.js routes or `/dashboard`.
-- Future Projects UI folders/routes belong to a later approved PLAN; do not scaffold them during PLAN_01.
+- Future Projects UI folders/routes belong to PLAN_04; do not scaffold Project routes, navigation, components, hooks, schemas or API integration during backend-only PLAN_02/03.
 
 ---
 
@@ -534,7 +535,7 @@ Write nonempty object literals across multiple lines, one property per line, inc
 
 #### Streamed Ask
 
-- Use native browser `fetch()` for verified `POST /files/{file_id}/ask` and planned `POST /folders/{folder_id}/ask` once approved and implemented.
+- Use native browser `fetch()` for verified `POST /files/{file_id}/ask` and `POST /folders/{folder_id}/ask`.
 - Do not force Axios around the SSE stream.
 - Do not wrap the live SSE stream in TanStack Query.
 - Do not use EventSource because the endpoint is POST.
@@ -755,13 +756,13 @@ Inherit root verification and Stage 01/02 approval boundaries.
 - **Privacy:** logout, account switch, stale folder/file ID, pending auth restoration and late stream/network responses cannot publish another scope's content.
 - **Provenance:** verify one eight-field citation schema/rendering path for File and Folder Ask, request-local indexes, distinct files with equal `chunk_index`, trusted source names/excerpts and deliberate legacy schema supersession.
 - **Fallback/errors:** verify both exact fallback sentences with empty citations and successful terminal completion; oversized scope and dependency failures must remain explicit errors.
-- **Real browser acceptance:** requires separately approved Stage 02 and the actual built SPA; Vite dev/preview alone is insufficient.
-- **Resources:** preserve existing PostgreSQL/Qdrant/other services; no incidental Docker rebuild or destructive cleanup.
+- **Real browser acceptance:** requires separately approved Stage 02 and the actual built SPA; Vite dev/preview alone is insufficient. Where the backend is rebuilt, use the actual retained candidate server with its normal approved API configuration, real PostgreSQL/Qdrant services and exact synthetic fixture ledger. Do not replace that server after acceptance or claim browser acceptance from a disposable backend. For client-only tasks, reuse the approved existing backend without unnecessary rebuild.
+- **Resources:** inherit root §11 preservation and material STOP policy; preserve canonical PostgreSQL/Qdrant data, protected volumes and unrelated resources. No incidental Docker rebuild or destructive cleanup. Runtime metadata observations are not a client correctness substitute.
 
 ### Evidence
 
 - Stage 01 ends after actual local commands/results and a review STOP.
-- Stage 02 needs fresh approval for production browser/live backend/provider/other effects.
+- Stage 02 needs fresh approval for production browser/live backend/provider/other effects. If backend deployment is authorized, retain the tested canonical server container through image promotion; do not repeat successful browser acceptance solely because the image tag changes. Document actual API origin and server identity when relevant.
 - Codex records results, failures and reproducible procedures in the current PLAN's CONTEXT/MANUAL.
 - `git diff --check` and exact changed-path review precede completion.
 
@@ -787,7 +788,7 @@ Inherit root verification and Stage 01/02 approval boundaries.
 ### Verification & Completion
 
 - Stage 01: actual targeted/full Bun checks, static/build verification and diff review; update CONTEXT/MANUAL; STOP.
-- Stage 02: only with fresh approval, real production SPA/history host, browser, two-owner/session and integration evidence.
+- Stage 02: only with fresh approval, real production SPA/history host, browser, two-owner/session and integration evidence as applicable. Follow the root retained-candidate workflow for any authorized backend deployment; preserve existing client-only acceptance boundaries.
 - Record every failure and unrun check; `IMPLEMENTED` is not `VERIFIED`.
 
 ---

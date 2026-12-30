@@ -7,6 +7,7 @@ from app.routers.auth import router as auth
 from app.routers.files import router as files
 from app.routers.system import router as system
 from app.routers.folders import router as folders
+from app.routers.projects import router as projects
 
 from app.errors.api import ApiError
 from app.errors.handlers import cast_handle_api_error, cast_handle_unexpected_error
@@ -19,6 +20,7 @@ app.include_router(auth)
 app.include_router(files)
 app.include_router(system)
 app.include_router(folders)
+app.include_router(projects)
 
 app.add_exception_handler(ApiError, cast_handle_api_error())
 app.add_exception_handler(Exception, cast_handle_unexpected_error())

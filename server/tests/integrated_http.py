@@ -14,6 +14,7 @@ from app.pipeline.embeddings.bge_m3 import get_bge_m3_embedder
 
 from tests.files_acceptance import vectors
 from tests.folders_acceptance import fingerprint
+from tests.postgres_live import installed_revision
 from tests.integrated_acceptance import acceptance
 
 
@@ -39,7 +40,7 @@ def main() -> None:
         assert fingerprint(database) == before
         assert vectors(services) == points
         print(json.dumps({**result, "canonical_and_vector_state": "preserved",
-              "head": "0002_drive"}, sort_keys=True))
+              "head": installed_revision(database.engine)}, sort_keys=True))
     finally:
         qdrant.close()
         database.close()

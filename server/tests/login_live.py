@@ -29,7 +29,7 @@ from app.errors.postgres import PostgresOperationError
 from app.errors.auth import CredentialError, InvalidCredentialsError, VerificationRequiredError
 
 from tests.registration_live import counts
-from tests.postgres_live import migrate, schema
+from tests.postgres_live import migrate, schema, installed_revision
 
 
 def fixture(database: Database, *, verified: bool = True, verification: bool = False,
@@ -222,7 +222,7 @@ def main() -> None:
         schema(engine)
         schema(source)
         assert counts(Database(source, sessionmaker(bind=source))) == baseline
-        print(json.dumps({**result, "head": "0002_drive",
+        print(json.dumps({**result, "head": installed_revision(engine),
               "configured_data": "preserved"}, sort_keys=True))
     finally:
         if disposable is not None:

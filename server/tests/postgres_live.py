@@ -18,7 +18,7 @@ from alembic.autogenerate import compare_metadata
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.dialects.postgresql.base import PGInspector
 from sqlalchemy.orm import Session as OrmSession, sessionmaker
-from sqlalchemy import DateTime, Engine, MetaData, create_engine, inspect, text
+from sqlalchemy import DateTime, Engine, MetaData, UniqueConstraint, create_engine, inspect, text
 
 from app.core.constants import constants
 from app.db.postgres import Database, prepare, url
@@ -26,16 +26,48 @@ from app.db.postgres import Database, prepare, url
 from app.models.postgres import Base, User, Verification, Session
 
 
-def schema(engine: Engine, revision: str = "0002_drive") -> None:
-    """Assert unchanged identity at the explicit revision or current folder/file schema head."""
-    assert revision in {"0001_identity", "0002_drive"}
+def installed_revision(engine: Engine) -> str:
+    """Report the actual installed revision rather than a historical hard-coded head."""
+    with engine.connect() as connection:
+        revision = connection.execute(
+            text("SELECT version_num FROM alembic_version")).scalar_one()
+    assert revision in {"0001_identity", "0002_drive", "0003_projects"}
+
+    return revision
+
+
+def expected_metadata(revision: str) -> MetaData:
+    """Retain exact predecessor inventories without mutating current ORM metadata."""
+    assert revision in {"0001_identity", "0002_drive", "0003_projects"}
+    names = {"users", "verifications", "sessions"}
+    if revision != "0001_identity":
+        names.update({"folders", "files"})
+    if revision == "0003_projects":
+        names.update({"projects", "project_files", "project_folders"})
+    metadata = MetaData(naming_convention=Base.metadata.naming_convention)
+    for name in sorted(names):
+        Base.metadata.tables[name].to_metadata(metadata)
+    if revision == "0002_drive":
+        table = metadata.tables["files"]
+        constraint = next(item for item in table.constraints if isinstance(
+            item, UniqueConstraint) and item.name == "uq_files_id_owner_id")
+        table.constraints.remove(constraint)
+
+    return metadata
+
+
+def schema(engine: Engine, revision: str = "0003_projects") -> None:
+    """Compare installed schema with exact identity, Drive or Project revision metadata."""
+    metadata = expected_metadata(revision)
     inspector = inspect(engine)
     assert isinstance(inspector, PGInspector)
     tables = {
         "alembic_version", "users", "verifications", "sessions",
     }
-    if revision == "0002_drive":
+    if revision != "0001_identity":
         tables.update({"folders", "files"})
+    if revision == "0003_projects":
+        tables.update({"projects", "project_files", "project_folders"})
     assert set(inspector.get_table_names()) == tables
     expected = {
         "users": {
@@ -66,7 +98,7 @@ def schema(engine: Engine, revision: str = "0002_drive") -> None:
             table)["constrained_columns"] == ["id"]
     enums = {item["name"]: item["labels"] for item in inspector.get_enums()}
     expected_enums = {"verification_type": ["auth", "reset", "forgot"]}
-    if revision == "0002_drive":
+    if revision != "0001_identity":
         expected_enums["file_status"] = ["processing", "ready", "deleting"]
     assert enums == expected_enums
     for table, columns in (("users", ["email"]), ("verifications", ["user_id", "type"]), ("sessions", ["token_hash"])):
@@ -85,11 +117,6 @@ def schema(engine: Engine, revision: str = "0002_drive") -> None:
     with engine.connect() as connection:
         assert connection.execute(
             text("SELECT version_num FROM alembic_version")).scalar_one() == revision
-        metadata = Base.metadata
-        if revision == "0001_identity":
-            metadata = MetaData()
-            for name in ("users", "verifications", "sessions"):
-                Base.metadata.tables[name].to_metadata(metadata)
         assert compare_metadata(MigrationContext.configure(
             connection), metadata) == []
 

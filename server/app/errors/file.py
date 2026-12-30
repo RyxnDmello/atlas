@@ -13,3 +13,10 @@ class FileNotReadyError(ApiError):
 
     def __init__(self) -> None:
         super().__init__("File is not ready", "FILE_NOT_READY")
+
+
+class FileDeletingError(ApiError):
+    """Reject attachment while canonical file deletion is in progress."""
+
+    def __init__(self) -> None:
+        super().__init__("File is being deleted", "FILE_DELETING")

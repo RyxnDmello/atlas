@@ -1,11 +1,12 @@
 # HTTP TEST CLIENT
-httpx
+httpx==0.29.0
+httpx2==2.18.1
 
 # IMAGE FIXTURES
-Pillow
+Pillow==13.0.0
 
 # PDF FIXTURES
-reportlab
+reportlab==5.1.3
 
 # POWERPOINT FIXTURES
-python-pptx
+python-pptx==1.0.2

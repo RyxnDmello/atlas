@@ -22,7 +22,8 @@ class CanonicalMetadataTests(TestCase):
 
     def test_inventory_columns_types_nullability_and_defaults(self) -> None:
         self.assertEqual(set(Base.metadata.tables), {
-            "users", "verifications", "sessions", "folders", "files"})
+            "users", "verifications", "sessions", "folders", "files",
+            "projects", "project_files", "project_folders"})
         expected = {
             Folder: {"id", "owner_id", "parent_id", "name", "description", "created_at", "updated_at"},
             File: {"id", "owner_id", "folder_id", "name", "description", "original_name",
@@ -83,13 +84,14 @@ class CanonicalMetadataTests(TestCase):
             })
             unique = {item.name: tuple(item.columns.keys()) for item in table.constraints
                       if isinstance(item, UniqueConstraint)}
-            self.assertEqual(unique, {"uq_folders_id_owner_id": (
-                "id", "owner_id")} if model is Folder else {})
+            self.assertEqual(unique, {f"uq_{table.name}_id_owner_id": (
+                "id", "owner_id")})
             checks = {item.name: str(item.sqltext) for item in table.constraints
                       if isinstance(item, CheckConstraint)}
             self.assertEqual(checks, {"ck_files_size_bytes_nonnegative":
                                       "size_bytes >= 0"} if model is File else {})
-            self.assertEqual(len(table.constraints), 4)
+            self.assertEqual(len(table.constraints),
+                             4 if model is Folder else 5)
             self.assertTrue(all(item.name for item in table.constraints))
             self.assertEqual({item.name: (tuple(item.columns.keys()), item.unique)
                               for item in table.indexes}, {
@@ -106,12 +108,12 @@ class MetadataMigrationTests(TestCase):
 
     def test_single_head_and_linear_identity_dependency(self) -> None:
         script = ScriptDirectory.from_config(self.config(io.StringIO()))
-        self.assertEqual(script.get_heads(), ["0002_drive"])
+        self.assertEqual(script.get_heads(), ["0003_projects"])
         revision = script.get_revision("0002_drive")
         assert revision is not None
         self.assertEqual(revision.down_revision, "0001_identity")
         self.assertEqual([item.revision for item in script.walk_revisions()],
-                         ["0002_drive", "0001_identity"])
+                         ["0003_projects", "0002_drive", "0001_identity"])
 
     def test_offline_upgrade_is_additive_and_dependency_safe(self) -> None:
         buffer = io.StringIO()
