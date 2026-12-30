@@ -6,7 +6,7 @@ Amendment 04 is `VERIFIED`; fresh Stage 02 functional acceptance, same-container
 | ---------------------- | -------------------------------------------------------------------------------------------------- |
 | PHASE                  | [PHASE_03 — Folder & Project RAG](../PHASE_03.md)                                                  |
 | PLAN                   | `PHASE_03_PLAN_02 — Projects Foundation & Membership`                                              |
-| PLAN Status            | `BUILDING` — Amendments 01–05 `VERIFIED`; independent integrated PLAN acceptance pending           |
+| PLAN Status            | `VERIFIED` — Amendments 01–06 and all26 original PLAN criteria independently accepted              |
 | Verified Prerequisites | PHASE_01 single-file RAG; PHASE_02 authenticated Drive; PHASE_03_PLAN_01 single-level Folder RAG   |
 | Primary Outcome        | Authenticated Project CRUD and direct file/folder membership with verified relational integrity    |
 | Canonical Authority    | PostgreSQL identity, ownership, Projects, direct memberships, Drive metadata and file lifecycle    |
@@ -43,7 +43,7 @@ Amendment 04 is `VERIFIED`; fresh Stage 02 functional acceptance, same-container
 
 - PLAN_02 is **not complete** when only the schema exists, CRUD works in mocks, or membership endpoints have been registered.
 - All 11 new operations, native relational constraints, lifecycle/concurrency contracts and applicable Section 14 criteria must pass at their stated evidence boundaries. The supporting runtime-standardization workstream must also be independently verified before lifecycle and integrated closure.
-- PLAN_02 is `BUILDING` after verified persistence, CRUD and membership. Runtime standardization and lifecycle/concurrency are VERIFIED; independent integrated PLAN acceptance remains outstanding. Code existence alone does not justify `VERIFIED`.
+- PLAN_02 is `VERIFIED` after persistence, CRUD, direct membership, runtime standardization, lifecycle/concurrency and AM06 independent integrated acceptance. Exact evidence and qualifications belong to CONTEXT and separate sealed ledgers; code existence alone does not justify verification.
 - Completion does **not** complete PHASE_03; PLAN_03 and PLAN_04 remain independent.
 
 ---
@@ -725,7 +725,7 @@ These are **six capability workstreams, not preassigned future AMENDMENT numbers
 | Lifecycle & Concurrency Acceptance               | Existing deletion/compensation integration; controlled concurrent races                              | Real-store lifecycle evidence; independent PostgreSQL sessions                               |
 | Integrated Acceptance & Closure                  | Full API/database workflow, regressions, exact preservation, documentation                           | All 26 PLAN criteria reconciled with actual evidence                                         |
 
-- Persistence, CRUD and direct membership are `VERIFIED` under Amendments 01–03, with their recorded dispositions. Runtime standardization is the approved custom Amendment 04 (`VERIFIED`; final Stage 02 audit passed); Amendment 05 lifecycle/concurrency is VERIFIED after complete Stage 02 Path A acceptance and raw-evidence closure; independent integrated closure remains separate and requires explicit authorization. PLAN_02 remains `BUILDING`; see [CONTEXT](PHASE_03_PLAN_02_CONTEXT.md).
+- Persistence, CRUD and direct membership retain Amendments 01–03 verification and scoped dispositions. Runtime standardization (AM04), lifecycle/concurrency (AM05) and independent integrated closure (AM06) are `VERIFIED`; PLAN_02 is `VERIFIED`. See [CONTEXT](PHASE_03_PLAN_02_CONTEXT.md).
 - Lifecycle/concurrency workstream is primarily verification; any corrections must target observed defects under approved scope.
 
 ### Dependency Rules
@@ -923,6 +923,8 @@ The owner-reported removal of Atlas containers, images and volumes makes this a 
 
 ### Decision Ledger
 
+- **AM06 D-AM06.01–14 are LOCKED:** verification-first closure, independently audited historical reuse, mandatory fresh integrated/native/migration/RAG checks, backend-only/client-preservation boundary, dynamic approved Path A/B, verification-only repair autonomy, separate all-26 reconciliation and final sealing. Exact decisions and approval boundaries: [Amendment 06](AMENDMENTS/06_INTEGRATED_PLAN_ACCEPTANCE_AND_CLOSURE.md). AM06 and PLAN_02 are `VERIFIED`: all A01–A29 and independent AC-01–26 PASS after final02.7 deployment/restoration/docs/audit/post-writer seal verification. Same Path A immutable deployment retained; original stopped states restored. PHASE_03 `BUILDING`; PLAN_03/04 `PENDING`. STOP for owner review; no Git or next-PLAN authority follows.
+
 | Decision Area                               | State                                                      | PLAN_02 Boundary                                                                               |
 | ------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | Project Domain Model (Discussion 01)        | `LOCKED`                                                   | Independent UUID, one owner, metadata, empty/duplicate-name allowed                            |
@@ -955,7 +957,7 @@ The owner-reported removal of Atlas containers, images and volumes makes this a 
 - Amendment 03 is `VERIFIED`; all six direct membership operations were deployed, for 30 application operations. Its accepted eight-table catalog and `0003_projects` migration remain the required baseline; fresh deployment evidence is pending.
 - D-AM03.08 (`LOCKED`): require `format: binary` at `FileUpload.properties.file`; retain D-AM03.07. No other inherited operation or schema differences are approved.
 - The existing-image acceptance retains the owner-approved embedded requirements-text exception, two historical missing-cache-ID exception, AM03 default-bridge exception, Lightning exclusion and simplified runtime-metadata policy. These dispositions do not authorize future resource changes. Exact definitions, authority and literal failures remain in [CONTEXT](PHASE_03_PLAN_02_CONTEXT.md); reproduction belongs in [MANUAL](PHASE_03_PLAN_02_MANUAL.md).
-- Independent PLAN lifecycle/integrated acceptance remains pending; recursive Project RAG and UI remain PLAN_03/04 work.
+- Historical AM03 acceptance did not close independent PLAN lifecycle/integrated acceptance. AM05/AM06 now complete those gates; recursive Project RAG and UI remain PLAN_03/04 work.
 
 ### Amendment 04 Approved Decisions — VERIFIED
 
@@ -992,11 +994,11 @@ The owner approved the following policy decisions, including the one-time local 
 - D-AM05.04: original two and additional three cycles remain consumed historical records. The owner subsequently lifted the numerical verification-only repair limit solely for remaining AM05, with comprehensive evidence audit, smallest tooling corrections, preserved failures, deterministic verification and unchanged acceptance assertions. Material application/architecture/security/preservation failures and inability to make meaningful progress retain mandatory STOP; no authority transfers to future work.
 - D-AM05.05: Stage 01 permits demonstrated in-contract defect corrections; no application logic correction was required. Owner separately authorized restoration of exact accepted AM04 source/input bytes.
 - D-AM05.06: a Stage 02 application defect requires STOP, return to Stage 01 and fresh Stage 02 approval; no live patching/overlays.
-- Completed local and Stage 02 Path A acceptance, native lifecycle/concurrency results, exact cleanup and protected-state verification are recorded in [CONTEXT](PHASE_03_PLAN_02_CONTEXT.md) and [MANUAL](PHASE_03_PLAN_02_MANUAL.md). Amendment 05 is VERIFIED; PLAN_02/PHASE_03 remain BUILDING pending independent integrated acceptance.
+- Completed local and Stage 02 Path A acceptance, native lifecycle/concurrency results, exact cleanup and protected-state verification are recorded in [CONTEXT](PHASE_03_PLAN_02_CONTEXT.md) and [MANUAL](PHASE_03_PLAN_02_MANUAL.md). Amendment 05 is VERIFIED at its historical boundary; AM06 now completes independent PLAN_02 closure. PHASE_03 remains BUILDING.
 
 ### Completion & Handoff
 
-- PLAN_02 remains `BUILDING`: Amendments 01–03 are independently `VERIFIED` with their recorded dispositions; Amendments 04 and 05 are `VERIFIED` after their independent runtime and lifecycle/concurrency acceptance; integrated PLAN acceptance remains outstanding. See [CONTEXT](PHASE_03_PLAN_02_CONTEXT.md).
+- PLAN_02 is `VERIFIED`: Amendments 01–06 independently accepted, all26 original criteria reconciled, original stopped service states restored, final audit and post-writer seal independently verified. Historical failures/dispositions remain unchanged. See [CONTEXT](PHASE_03_PLAN_02_CONTEXT.md).
 - The approved File schema correction was deployed by existing `0003_projects`; fresh initialization of that existing chain requires separate Stage 02 approval. Unexpected schema reconciliation or additional migration execution still requires explicit approval.
 - Each authorized AMENDMENT follows Stage 01 implementation/local checks and mandatory human review **STOP**; Stage 02 requires separate approval.
 - Mark PLAN_02 `VERIFIED` only after the runtime-standardization milestone is independently verified and all 26 criteria are independently reconciled with actual evidence and approved preservation dispositions. Incomplete gates leave it `IMPLEMENTED` at most after coding is complete.
